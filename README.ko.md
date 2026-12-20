@@ -14,7 +14,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/lzhgus/daydreamer?style=social)](https://github.com/lzhgus/daydreamer/stargazers)
 
 <p align="center">
-  <img src=".github/assets/hero-break.jpg" alt="따뜻한 종이 질감 위에 “Time to daydream”이 표시된 휴식 화면" width="720">
+  <img src=".github/assets/hero.gif" alt="Daydreamer 2.0 데모" width="720">
 </p>
 
 <p align="center">

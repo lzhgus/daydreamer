@@ -14,7 +14,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/lzhgus/daydreamer?style=social)](https://github.com/lzhgus/daydreamer/stargazers)
 
 <p align="center">
-  <img src=".github/assets/hero-break.jpg" alt="暖色纸纹上写着“Time to daydream”的休息画面" width="720">
+  <img src=".github/assets/hero.gif" alt="Daydreamer 2.0 演示" width="720">
 </p>
 
 <p align="center">

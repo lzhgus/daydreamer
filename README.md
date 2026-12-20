@@ -14,7 +14,7 @@ A native menu bar app that reminds you to look away, softens your screen, and ke
 [![GitHub stars](https://img.shields.io/github/stars/lzhgus/daydreamer?style=social)](https://github.com/lzhgus/daydreamer/stargazers)
 
 <p align="center">
-  <img src=".github/assets/hero-break.jpg" alt="Break screen reading “Time to daydream” over a warm paper texture" width="720">
+  <img src=".github/assets/hero.gif" alt="Daydreamer 2.0 demo" width="720">
 </p>
 
 <p align="center">
