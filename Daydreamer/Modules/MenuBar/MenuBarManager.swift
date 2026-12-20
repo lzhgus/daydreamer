@@ -135,7 +135,10 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
 
         Defaults.publisher(.appLanguage, options: [])
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.updateActivityDisplay() }
+            .sink { [weak self] change in
+                L10n.syncSystemLanguagePreference(change.newValue)
+                self?.updateActivityDisplay()
+            }
             .store(in: &cancellables)
     }
 
@@ -165,6 +168,8 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
 
     private func updateDisplay(state: TimerState) {
         guard let button = statusItem.button else { return }
+        let isPausedByFocus = appState.isPausedForFocusFilter
+        button.toolTip = isPausedByFocus ? L10n.string("Paused by Focus") : nil
 
         // Respect "Icon only" display option
         guard Defaults[.menuBarDisplayOption] == .iconAndText else {
@@ -183,7 +188,7 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
         case .onBreak(let remaining):
             button.title = " 💤 " + L10n.format("%llds", Int(remaining))
         case .paused:
-            button.title = " ⏸"
+            button.title = isPausedByFocus ? " ⏸ " + L10n.string("Paused by Focus") : " ⏸"
         }
     }
 }

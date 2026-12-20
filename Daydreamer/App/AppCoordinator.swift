@@ -19,6 +19,11 @@ final class AppCoordinator {
 
     private let budget = BreakBudgetManager()
     private let officeHours = OfficeHoursScheduler()
+    private let plannedBreakScheduler = PlannedBreakScheduler()
+    private var plannedBreaks: PlannedBreakCoordinator!
+    private let focusFilter = FocusFilterCoordinator.shared
+    /// The user started the timer by hand although the current Focus pauses it.
+    private var isFocusFilterOverridden = false
     private let idleReturnBanner = IdleReturnBanner()
     /// Lazy so that hosting unit tests, which never calls `start()`, doesn't open the user's database.
     private lazy var stats = StatsStore.shared
@@ -39,6 +44,7 @@ final class AppCoordinator {
     func start() {
         let config = currentBreakConfig()
         timerService = MainTimerService(appState: appState, eventBus: eventBus, config: config)
+        plannedBreaks = PlannedBreakCoordinator(scheduler: plannedBreakScheduler, timerService: timerService, appState: appState)
         paperController = PaperController()
         menuBarManager = MenuBarManager(appState: appState, paperController: paperController, budget: budget, stats: stats)
         breakWindowManager = BreakWindowManager(appState: appState, eventBus: eventBus)
@@ -51,11 +57,12 @@ final class AppCoordinator {
         if Defaults[.breakBackgroundMode] == .scene { MetalBreakSceneRenderer.prewarm() }
         preBreakNotifier = PreBreakNotifier()
         preBreakNotifier.budget = budget
-        preBreakNotifier.onStartNow = { [weak self] in self?.timerService.startBreakNow() }
+        preBreakNotifier.onStartNow = { [weak self] in self?.plannedBreaks.startNextBreak() }
         preBreakNotifier.onSnooze = { [weak self] duration in self?.snooze(by: duration) }
         preBreakNotifier.onSkip = { [weak self] in
             guard let self, Defaults[.skipDifficulty] != .hardcore, self.budget.useSkip() else { return }
             self.preBreakNotifier.dismiss()
+            self.plannedBreaks.skipAwaitedBreak()
             self.timerService.skipPreBreak()
             self.budget.beginNewCycle()
             self.recordStat(.breakSkipped)
@@ -121,6 +128,10 @@ final class AppCoordinator {
         // The menu bar item already works during onboarding, so the timer may be running.
         if !appState.isRunning { startTimer() }
         officeHours.start()
+        plannedBreakScheduler.start()
+        focusFilter.onChange = { [weak self] _ in self?.focusFilterChanged() }
+        applyFocusFilter()
+        Task { await focusFilter.syncWithSystem() }
     }
 
     private func everySecond() {
@@ -168,8 +179,10 @@ final class AppCoordinator {
             breakWindowManager.closeAll()
             activityManager.stop()
             appState.timeSinceLastBreak = 0
+            plannedBreaks.clearPending()
         } else {
             officeHours.userStartedTimer()
+            isFocusFilterOverridden = true
             startTimer()
             applyOfficeHours()
         }
@@ -184,6 +197,7 @@ final class AppCoordinator {
 
     private func snooze(by duration: TimeInterval) {
         guard appState.isWorking, budget.useSnooze() else { return }
+        plannedBreaks.snoozeAwaitedBreak(by: duration)
         timerService.postpone(by: duration)
     }
 
@@ -203,29 +217,65 @@ final class AppCoordinator {
         switch officeHours.status {
         case .closed:
             // A break in progress may finish; this runs again when it does.
-            guard appState.isRunning, !appState.isOnBreak, !appState.isPausedForOfficeHours else { return }
-            activityManager.stop()
-            preBreakNotifier.dismiss()
-            idleReturnBanner.dismiss()
-            nudgeBanner.dismiss()
-            timerService.resume() // Smart Pause may hold the timer already; take it over
-            timerService.pause(reason: .officeHours)
+            guard appState.isRunning, !appState.isOnBreak, !appState.isPausedForOfficeHours,
+                  focusFilter.currentBehavior != .run // a Focus can keep Daydreamer running after hours
+            else { return }
+            suspendTimer(reason: .officeHours)
         case .open:
             guard !appState.isRunning || appState.isPausedForOfficeHours else { return }
             appState.timeSinceLastBreak = 0
             startTimer()
+            applyFocusFilter()
         case .disabled:
             guard appState.isPausedForOfficeHours else { return }
-            timerService.resume()
-            activityManager.start()
+            resumeTimer()
+            applyFocusFilter()
         case .stoppedByUser:
             break
         }
     }
 
+    /// Pause the timer and stop monitoring activities, until a schedule or Focus lets them run again.
+    private func suspendTimer(reason: PauseReason) {
+        activityManager.stop()
+        preBreakNotifier.dismiss()
+        idleReturnBanner.dismiss()
+        nudgeBanner.dismiss()
+        timerService.resume() // Smart Pause may hold the timer already; take it over
+        timerService.pause(reason: reason)
+    }
+
+    private func resumeTimer() {
+        timerService.resume()
+        activityManager.start()
+    }
+
+    private func focusFilterChanged() {
+        isFocusFilterOverridden = false
+        applyFocusFilter()
+        if focusFilter.currentBehavior == .noChange { applyOfficeHours() }
+    }
+
+    private func applyFocusFilter() {
+        let behavior = focusFilter.currentBehavior
+        if behavior == .pause && isFocusFilterOverridden { return }
+        switch behavior.action(for: appState) {
+        case .none:
+            break
+        case .pause:
+            suspendTimer(reason: .focusFilter)
+        case .start:
+            officeHours.userStartedTimer()
+            appState.timeSinceLastBreak = 0
+            startTimer()
+        case .resume:
+            resumeTimer()
+        }
+    }
+
     private func startBreakNow() {
         if !appState.isRunning { toggleTimer() }
-        timerService.startBreakNow()
+        plannedBreaks.startNextBreak()
     }
 
     private func toggleFocusOn() {
@@ -303,6 +353,10 @@ final class AppCoordinator {
             preBreakNotifier.resetDismissFlag()
             budget.beginNewCycle()
             applyOfficeHours()
+            if focusFilter.currentBehavior == .pause { applyFocusFilter() }
+            // Off if the break was started during a suspension that ended before the break did.
+            if appState.isWorking { activityManager.start() }
+            plannedBreaks.workResumed()
 
         case .preBreakStarted(let countdown):
             if Defaults[.showPreBreakReminder] {
@@ -311,13 +365,21 @@ final class AppCoordinator {
             }
 
         case .breakPostponed:
+            preBreakNotifier.dismiss()
             recordStat(.postpone)
+
+        case .timerTick where !timerService.isInPreBreakPhase:
+            preBreakNotifier.dismiss() // the break moved further away, e.g. to wait for a planned one
+
+        case .resumed:
+            plannedBreaks.workResumed()
 
         case .paused(reason: .smartPause):
             nudgeBanner.dismiss() // don't let it linger into a call or video
 
         case .naturalBreakTaken:
             recordStat(.naturalBreak)
+            plannedBreaks.clearPending()
             nudgeScheduler.breakFinished()
             preBreakNotifier.dismiss()
             preBreakNotifier.resetDismissFlag()
@@ -353,11 +415,12 @@ final class AppCoordinator {
             keys: .smartPauseEnabled, .smartPauseMeetings, .smartPauseVideo, .smartPauseFullscreen,
             .smartPauseGaming, .smartPauseCalendar, .smartPauseDeepFocusApps, .deepFocusAppRules,
             .dictationAppBundleIDs, .smartPauseCooldown, .idlePauseEnabled, .idleThreshold,
+            .smartIdleReadingDetection,
             options: []
         )
         .receive(on: DispatchQueue.main)
         .sink { [weak self] _ in
-            guard let self, self.appState.isRunning, !self.appState.isPausedForOfficeHours else { return }
+            guard let self, self.appState.isRunning, !self.appState.isSuspended else { return }
             self.activityManager.restart()
         }
         .store(in: &cancellables)

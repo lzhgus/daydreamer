@@ -28,10 +28,14 @@ extension Defaults.Keys {
     static let officeHoursEndHour = Key<Int>("officeHoursEndHour", default: 18)
     static let officeHoursWeekdays = Key<[Int]>("officeHoursWeekdays", default: [2, 3, 4, 5, 6])
 
+    static let plannedBreaks = Key<[PlannedBreak]>("plannedBreaks", default: [])
+
     static let showPreBreakReminder = Key<Bool>("showPreBreakReminder", default: true)
     static let preBreakReminderAdvance = Key<TimeInterval>("preBreakReminderAdvance", default: 60)
     static let preBreakReminderDuration = Key<TimeInterval>("preBreakReminderDuration", default: 10)
     static let playReminderSound = Key<Bool>("playReminderSound", default: true)
+    static let preBreakEdgeGlowEnabled = Key<Bool>("preBreakEdgeGlowEnabled", default: true)
+    static let preBreakMouseHuggerEnabled = Key<Bool>("preBreakMouseHuggerEnabled", default: false)
 
     static let focusOnEnabled = Key<Bool>("focusOnEnabled", default: false)
     static let focusIntensity = Key<Double>("focusIntensity", default: 0.6)
@@ -59,6 +63,8 @@ extension Defaults.Keys {
     /// Being away this long counts as a natural break (never less than the break length).
     static let idleResetThreshold = Key<TimeInterval>("idleResetThreshold", default: 300)
     static let idleAskOnReturn = Key<Bool>("idleAskOnReturn", default: true)
+    /// Wait longer before pausing while the user only scrolls now and then.
+    static let smartIdleReadingDetection = Key<Bool>("smartIdleReadingDetection", default: true)
 
     // Scenes & Appearance
     static let selectedScene = Key<String>("selectedScene", default: BuiltInScenes.paperDusk.id)

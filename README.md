@@ -9,11 +9,13 @@ A free, open-source macOS menu bar app that reminds you to rest your eyes and he
 | | |
 |---|---|
 | **Break reminders** | Configurable work and break lengths, long breaks, and a heads-up before each break. Breaks wait until you stop typing or dragging. |
+| **Planned breaks** | Breaks at fixed times, such as lunch, on the days you choose. They wait up to 15 minutes for a call or video to end. |
 | **Skip policy** | Skip freely, skip after a short wait, or never. |
 | **Daily budget** | Optional limits on how often you can snooze or skip breaks. |
 | **Smart Pause** | Pauses the countdown during calls, video playback, fullscreen apps, games, or when you step away. Optionally also during calendar meetings and while you use apps you choose. Dictation apps aren't mistaken for calls. |
 | **Natural breaks** | Time away from the Mac counts as a break, whether it's asleep, locked or just idle. You can undo it when you return from being idle. |
 | **Office hours** | Optionally run only during the hours and days you work. |
+| **Focus filter** | Pause or run Daydreamer while a macOS Focus is on. Set it up in System Settings → Focus → Focus Filters. |
 | **Nudges** | Optional small reminders to blink, sit up straight, or anything you add, such as drinking water. They stay out of the way during breaks, calls and videos. |
 | **Screen Score** | Today's screen time, breaks and longest streak, plus a 7-day trend. |
 | **Quick Look** | Click the menu bar icon for the countdown, stats, and paper, lamp and Focus controls. Right-click for a short menu. |

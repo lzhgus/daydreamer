@@ -26,6 +26,8 @@ enum PauseReason {
     case smartPause(detector: String)
     case idle
     case officeHours
+    /// A macOS Focus with a Daydreamer filter is on.
+    case focusFilter
 }
 
 final class EventBus {

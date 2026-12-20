@@ -50,6 +50,7 @@
 "until your next break" = "until your next break";
 "left in this break" = "left in this break";
 "Outside office hours" = "Outside office hours";
+"Paused by Focus" = "Paused by Focus";
 "Timer paused" = "Timer paused";
 "Ignore till next break" = "Ignore till next break";
 "Daydreamer is off" = "Daydreamer is off";
@@ -206,6 +207,14 @@
 "Every" = "Every";
 "Every %lld breaks" = "Every %lld breaks";
 "Duration" = "Duration";
+"Planned Breaks" = "Planned Breaks";
+"Planned break" = "Planned break";
+"Breaks at a fixed time, such as lunch. A regular break due shortly before is left out." = "Breaks at a fixed time, such as lunch. A regular break due shortly before is left out.";
+"Add Planned Break" = "Add Planned Break";
+"Time" = "Time";
+"Repeat" = "Repeat";
+"Every day" = "Every day";
+"Weekdays" = "Weekdays";
 "Break Skip Difficulty" = "Break Skip Difficulty";
 "Difficulty" = "Difficulty";
 "Easy — Skip freely" = "Easy — Skip freely";
@@ -227,6 +236,8 @@
 "Show reminder" = "Show reminder";
 "%@ before" = "%@ before";
 "Play a sound when the reminder appears" = "Play a sound when the reminder appears";
+"Glow at the screen edges in the last seconds" = "Glow at the screen edges in the last seconds";
+"Show a countdown next to the pointer" = "Show a countdown next to the pointer";
 
 /* Settings: Focus */
 "Enable Focus On" = "Enable Focus On";
@@ -330,9 +341,13 @@
 "Idle Detection" = "Idle Detection";
 "Pause when I step away" = "Pause when I step away";
 "Pause after" = "Pause after";
+"Wait longer while I'm reading" = "Wait longer while I'm reading";
+"If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most." = "If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most.";
 "Count as a natural break after" = "Count as a natural break after";
 "Tell me what happened when I return, with an undo button" = "Tell me what happened when I return, with an undo button";
 "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length.";
+"Focus Filter" = "Focus Filter";
+"To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters." = "To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters.";
 
 /* Settings: Wellness */
 "Nudges" = "Nudges";
@@ -406,6 +421,11 @@
 "Turns dimming of background windows on or off." = "Turns dimming of background windows on or off.";
 "Get Today's Eye Health Summary" = "Get Today's Eye Health Summary";
 "Returns today's screen time, breaks and Screen Score." = "Returns today's screen time, breaks and Screen Score.";
+"Set Daydreamer Behavior" = "Set Daydreamer Behavior";
+"Pauses or runs Daydreamer while this Focus is on." = "Pauses or runs Daydreamer while this Focus is on.";
+"No change" = "No change";
+"Pause Daydreamer" = "Pause Daydreamer";
+"Run Daydreamer" = "Run Daydreamer";
 "Start or Stop" = "Start or Stop";
 "Toggle Paper" = "Toggle Paper";
 "Toggle Focus" = "Toggle Focus";

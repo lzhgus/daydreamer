@@ -50,6 +50,7 @@
 "until your next break" = "다음 휴식까지";
 "left in this break" = "이번 휴식 남음";
 "Outside office hours" = "업무 시간 외";
+"Paused by Focus" = "집중 모드로 일시 정지됨";
 "Timer paused" = "타이머 일시 정지됨";
 "Ignore till next break" = "다음 휴식까지 무시";
 "Daydreamer is off" = "Daydreamer가 꺼져 있음";
@@ -206,6 +207,14 @@
 "Every" = "간격";
 "Every %lld breaks" = "휴식 %lld회마다";
 "Duration" = "시간";
+"Planned Breaks" = "예약 휴식";
+"Planned break" = "예약 휴식";
+"Breaks at a fixed time, such as lunch. A regular break due shortly before is left out." = "점심시간처럼 정해진 시각에 쉽니다. 직전에 예정된 일반 휴식은 생략됩니다.";
+"Add Planned Break" = "예약 휴식 추가";
+"Time" = "시각";
+"Repeat" = "반복";
+"Every day" = "매일";
+"Weekdays" = "평일";
 "Break Skip Difficulty" = "휴식 걸러뛰기 난이도";
 "Difficulty" = "난이도";
 "Easy — Skip freely" = "쉬움 — 자유롭게 걸러뛰기";
@@ -227,6 +236,8 @@
 "Show reminder" = "미리 알림 표시";
 "%@ before" = "%@ 전";
 "Play a sound when the reminder appears" = "미리 알림이 나타날 때 사운드 재생";
+"Glow at the screen edges in the last seconds" = "마지막 몇 초 동안 화면 가장자리를 은은하게 밝히기";
+"Show a countdown next to the pointer" = "포인터 옆에 카운트다운 표시";
 
 /* Settings: Focus */
 "Enable Focus On" = "집중 모드 사용";
@@ -330,9 +341,13 @@
 "Idle Detection" = "자리 비움 감지";
 "Pause when I step away" = "자리를 비울 때 일시 정지";
 "Pause after" = "일시 정지까지 시간";
+"Wait longer while I'm reading" = "읽는 중에는 더 오래 기다리기";
+"If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most." = "가끔 스크롤만 하면 일시 정지까지의 시간이 최대 두 배(최장 5분)로 늘어납니다.";
 "Count as a natural break after" = "자연스러운 휴식으로 기록하기까지 시간";
 "Tell me what happened when I return, with an undo button" = "돌아왔을 때 기록 내용을 알리고 실행 취소 버튼 표시";
 "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "짧게 자리를 비우면 타이머가 멈춘 지점부터 재개됩니다. 자리를 비운 시간이 휴식 시간보다 짧으면 휴식으로 기록되지 않습니다.";
+"Focus Filter" = "집중 모드 필터";
+"To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters." = "집중 모드 중에 Daydreamer를 일시 정지하거나 실행하려면 시스템 설정 → 집중 모드 → 집중 모드 필터에서 Daydreamer를 추가하세요.";
 
 /* Settings: Wellness */
 "Nudges" = "건강 알림";
@@ -406,6 +421,11 @@
 "Turns dimming of background windows on or off." = "배경 윈도우 어둡게를 켜거나 끕니다.";
 "Get Today's Eye Health Summary" = "오늘의 눈 건강 요약 가져오기";
 "Returns today's screen time, breaks and Screen Score." = "오늘의 스크린 타임, 휴식 및 스크린 점수를 반환합니다.";
+"Set Daydreamer Behavior" = "Daydreamer 동작 설정";
+"Pauses or runs Daydreamer while this Focus is on." = "이 집중 모드가 켜져 있는 동안 Daydreamer를 일시 정지하거나 실행합니다.";
+"No change" = "변경 안 함";
+"Pause Daydreamer" = "Daydreamer 일시 정지";
+"Run Daydreamer" = "Daydreamer 실행";
 "Start or Stop" = "시작 또는 정지";
 "Toggle Paper" = "페이퍼 전환";
 "Toggle Focus" = "집중 전환";

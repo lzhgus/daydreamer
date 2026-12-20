@@ -24,9 +24,6 @@ struct GeneralSettingsView: View {
                 Picker(L10n.string("Language"), selection: $appLanguage) {
                     ForEach(AppLanguage.allCases, id: \.self) { Text($0.displayName).tag($0) }
                 }
-                .onChange(of: appLanguage) { _, newValue in
-                    L10n.syncSystemLanguagePreference(newValue)
-                }
             }
             Section(L10n.string("Menu Bar")) {
                 Picker(L10n.string("Display"), selection: $menuBarDisplay) {

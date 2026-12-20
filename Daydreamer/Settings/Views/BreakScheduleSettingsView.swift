@@ -14,6 +14,8 @@ struct BreakScheduleSettingsView: View {
     @Default(.showPreBreakReminder) var showPreBreakReminder
     @Default(.preBreakReminderAdvance) var preBreakAdvance
     @Default(.playReminderSound) var playReminderSound
+    @Default(.preBreakEdgeGlowEnabled) var edgeGlowEnabled
+    @Default(.preBreakMouseHuggerEnabled) var mouseHuggerEnabled
 
     @Default(.maxSnoozesPerBreak) var maxSnoozesPerBreak
     @Default(.dailySnoozeLimit) var dailySnoozeLimit
@@ -113,6 +115,8 @@ struct BreakScheduleSettingsView: View {
                 }
             }
 
+            PlannedBreaksSection()
+
             // MARK: - Skip Difficulty
             Section(L10n.string("Break Skip Difficulty")) {
                 Picker(L10n.string("Difficulty"), selection: $skipDifficulty) {
@@ -140,13 +144,10 @@ struct BreakScheduleSettingsView: View {
                     hourPicker(L10n.string("Start"), selection: $officeHoursStartHour)
                     hourPicker(officeHoursEndHour <= officeHoursStartHour ? L10n.string("End (next day)") : L10n.string("End"), selection: $officeHoursEndHour)
                     LabeledContent(L10n.string("Days")) {
-                        HStack(spacing: 4) {
-                            ForEach(orderedWeekdays, id: \.self) { day in
-                                Toggle(weekdaySymbols[day - 1], isOn: weekdayBinding(day))
-                                    .toggleStyle(.button)
-                                    .controlSize(.small)
-                            }
-                        }
+                        WeekdayToggles(selection: Binding(
+                            get: { Set(officeHoursWeekdays) },
+                            set: { officeHoursWeekdays = $0.sorted() }
+                        ))
                     }
                     Text(L10n.string("If you stop Daydreamer during office hours, it stays off until the next period starts."))
                         .font(.caption)
@@ -164,6 +165,8 @@ struct BreakScheduleSettingsView: View {
                         Text(L10n.format("%@ before", L10n.duration(120))).tag(TimeInterval(120))
                     }
                     Toggle(L10n.string("Play a sound when the reminder appears"), isOn: $playReminderSound)
+                    Toggle(L10n.string("Glow at the screen edges in the last seconds"), isOn: $edgeGlowEnabled)
+                    Toggle(L10n.string("Show a countdown next to the pointer"), isOn: $mouseHuggerEnabled)
                 }
             }
         }
@@ -183,30 +186,6 @@ struct BreakScheduleSettingsView: View {
         Picker(title, selection: selection) {
             ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
         }
-    }
-
-    private var weekdaySymbols: [String] {
-        var calendar = Calendar.current
-        calendar.locale = L10n.locale
-        return calendar.shortWeekdaySymbols
-    }
-
-    /// Weekday numbers starting from the user's first day of the week.
-    private var orderedWeekdays: [Int] {
-        (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
-    }
-
-    private func weekdayBinding(_ day: Int) -> Binding<Bool> {
-        Binding(
-            get: { officeHoursWeekdays.contains(day) },
-            set: { isOn in
-                if isOn {
-                    officeHoursWeekdays.append(day)
-                } else if officeHoursWeekdays.count > 1 { // with no days the timer would never run
-                    officeHoursWeekdays.removeAll { $0 == day }
-                }
-            }
-        )
     }
 
     // MARK: - Init & Sync
@@ -237,6 +216,133 @@ struct BreakScheduleSettingsView: View {
     private func syncCustomLong() {
         let total = TimeInterval(customLongMin * 60 + customLongSec)
         if total > 0 { longBreakDuration = total }
+    }
+}
+
+// MARK: - Weekdays
+
+/// Weekdays in Calendar numbering (1 = Sunday).
+private enum Weekdays {
+    static var symbols: [String] {
+        var calendar = Calendar.current
+        calendar.locale = L10n.locale
+        return calendar.shortWeekdaySymbols
+    }
+
+    /// Starting from the user's first day of the week.
+    static var ordered: [Int] {
+        (0..<7).map { (Calendar.current.firstWeekday - 1 + $0) % 7 + 1 }
+    }
+
+    static func summary(_ days: Set<Int>) -> String {
+        if days.count == 7 { return L10n.string("Every day") }
+        if days == PlannedBreak.workdays { return L10n.string("Weekdays") }
+        return ordered.filter(days.contains).map { symbols[$0 - 1] }.joined(separator: " ")
+    }
+}
+
+/// At least one day stays selected.
+private struct WeekdayToggles: View {
+    @Binding var selection: Set<Int>
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Weekdays.ordered, id: \.self) { day in
+                Toggle(Weekdays.symbols[day - 1], isOn: Binding(
+                    get: { selection.contains(day) },
+                    set: { isOn in
+                        if isOn {
+                            selection.insert(day)
+                        } else if selection.count > 1 {
+                            selection.remove(day)
+                        }
+                    }
+                ))
+                .toggleStyle(.button)
+                .controlSize(.small)
+            }
+        }
+    }
+}
+
+// MARK: - Planned Breaks
+
+private struct PlannedBreaksSection: View {
+    private static let durations: [TimeInterval] = [5, 10, 15, 20, 30, 45, 60, 90, 120].map { $0 * 60 }
+
+    @Default(.plannedBreaks) private var plannedBreaks
+
+    @State private var isAdding = false
+    @State private var title = ""
+    @State private var time = Calendar.current.startOfDay(for: Date())
+    @State private var duration: TimeInterval = 15 * 60
+    @State private var weekdays = PlannedBreak.workdays
+
+    var body: some View {
+        Section(L10n.string("Planned Breaks")) {
+            Text(L10n.string("Breaks at a fixed time, such as lunch. A regular break due shortly before is left out."))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            ForEach(plannedBreaks) { row($0) }
+            if isAdding {
+                form
+            } else {
+                Button(L10n.string("Add Planned Break"), action: beginAdding)
+            }
+        }
+    }
+
+    private func row(_ item: PlannedBreak) -> some View {
+        HStack {
+            Toggle(isOn: isEnabled(item)) {
+                Text(item.displayTitle)
+                Text([String(format: "%02d:%02d", item.hour, item.minute), Weekdays.summary(item.weekdays), L10n.duration(item.duration)]
+                    .joined(separator: " · "))
+            }
+            Button { plannedBreaks.removeAll { $0.id == item.id } } label: { Image(systemName: "trash") }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(L10n.format("Remove %@", item.displayTitle))
+        }
+    }
+
+    /// Looked up by ID, so it can't write to a deleted break.
+    private func isEnabled(_ item: PlannedBreak) -> Binding<Bool> {
+        Binding(
+            get: { plannedBreaks.first { $0.id == item.id }?.isEnabled ?? false },
+            set: { isOn in
+                guard let index = plannedBreaks.firstIndex(where: { $0.id == item.id }) else { return }
+                plannedBreaks[index].isEnabled = isOn
+            }
+        )
+    }
+
+    @ViewBuilder private var form: some View {
+        TextField(L10n.string("Title"), text: $title, prompt: Text(L10n.string("Planned break")))
+        DatePicker(L10n.string("Time"), selection: $time, displayedComponents: .hourAndMinute)
+        Picker(L10n.string("Duration"), selection: $duration) {
+            ForEach(Self.durations, id: \.self) { Text(L10n.duration($0)).tag($0) }
+        }
+        LabeledContent(L10n.string("Repeat")) { WeekdayToggles(selection: $weekdays) }
+        HStack {
+            Spacer()
+            Button(L10n.string("Cancel")) { isAdding = false }
+            Button(L10n.string("Add"), action: add)
+        }
+    }
+
+    private func beginAdding() {
+        title = ""
+        time = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date()) ?? Date()
+        duration = 15 * 60
+        weekdays = PlannedBreak.workdays
+        isAdding = true
+    }
+
+    private func add() {
+        let start = Calendar.current.dateComponents([.hour, .minute], from: time)
+        let item = PlannedBreak(title: title, hour: start.hour ?? 12, minute: start.minute ?? 0, duration: duration, weekdays: weekdays)
+        plannedBreaks = (plannedBreaks + [item]).sorted { ($0.hour, $0.minute) < ($1.hour, $1.minute) }
+        isAdding = false
     }
 }
 

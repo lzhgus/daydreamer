@@ -50,6 +50,7 @@
 "until your next break" = "次の休憩まで";
 "left in this break" = "この休憩の残り";
 "Outside office hours" = "勤務時間外";
+"Paused by Focus" = "集中モードにより一時停止中";
 "Timer paused" = "タイマーを一時停止中";
 "Ignore till next break" = "次の休憩まで無視";
 "Daydreamer is off" = "Daydreamerは停止中";
@@ -206,6 +207,14 @@
 "Every" = "間隔";
 "Every %lld breaks" = "%lld回の休憩ごと";
 "Duration" = "時間";
+"Planned Breaks" = "定時の休憩";
+"Planned break" = "定時の休憩";
+"Breaks at a fixed time, such as lunch. A regular break due shortly before is left out." = "昼食など、決まった時刻の休憩です。直前の通常の休憩は省略されます。";
+"Add Planned Break" = "定時の休憩を追加";
+"Time" = "時刻";
+"Repeat" = "繰り返し";
+"Every day" = "毎日";
+"Weekdays" = "平日";
 "Break Skip Difficulty" = "休憩スキップの難易度";
 "Difficulty" = "難易度";
 "Easy — Skip freely" = "やさしい — 自由にスキップ";
@@ -227,6 +236,8 @@
 "Show reminder" = "リマインダーを表示";
 "%@ before" = "%@前";
 "Play a sound when the reminder appears" = "リマインダー表示時にサウンドを再生";
+"Glow at the screen edges in the last seconds" = "直前の数秒間、画面の端をほのかに光らせる";
+"Show a countdown next to the pointer" = "ポインタの横にカウントダウンを表示";
 
 /* Settings: Focus */
 "Enable Focus On" = "集中モードを有効にする";
@@ -330,9 +341,13 @@
 "Idle Detection" = "離席の検出";
 "Pause when I step away" = "離席したら一時停止";
 "Pause after" = "一時停止までの時間";
+"Wait longer while I'm reading" = "読んでいる間は長めに待つ";
+"If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most." = "ときどきスクロールするだけのときは、一時停止までの時間を最大2倍（上限5分）に延ばします。";
 "Count as a natural break after" = "自然な休憩として記録するまでの時間";
 "Tell me what happened when I return, with an undo button" = "戻ったときに状況を通知し、取り消せるようにする";
 "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "短い離席の場合、タイマーは停止した位置から再開します。離席が休憩時間より短い場合は、休憩として記録されません。";
+"Focus Filter" = "集中モードフィルタ";
+"To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters." = "集中モード中にDaydreamerを一時停止または実行するには、「システム設定」→「集中モード」→「集中モードフィルタ」でDaydreamerを追加してください。";
 
 /* Settings: Wellness */
 "Nudges" = "ナッジ";
@@ -406,6 +421,11 @@
 "Turns dimming of background windows on or off." = "背景ウインドウの減光をオンまたはオフにします。";
 "Get Today's Eye Health Summary" = "今日の目の健康サマリーを取得";
 "Returns today's screen time, breaks and Screen Score." = "今日のスクリーンタイム、休憩、スクリーンスコアを返します。";
+"Set Daydreamer Behavior" = "Daydreamerの動作を設定";
+"Pauses or runs Daydreamer while this Focus is on." = "この集中モード中にDaydreamerを一時停止または実行します。";
+"No change" = "変更しない";
+"Pause Daydreamer" = "Daydreamerを一時停止";
+"Run Daydreamer" = "Daydreamerを実行";
 "Start or Stop" = "開始または停止";
 "Toggle Paper" = "ペーパーを切り替える";
 "Toggle Focus" = "集中を切り替える";

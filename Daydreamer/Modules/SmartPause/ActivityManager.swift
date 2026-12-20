@@ -47,7 +47,9 @@ final class ActivityManager {
         self.eventBus = eventBus
     }
 
+    /// Does nothing while already running.
     func start() {
+        guard detectors.isEmpty else { return }
         for detector in makeDetectors?() ?? enabledDetectors() {
             addDetector(detector)
         }
@@ -81,6 +83,7 @@ final class ActivityManager {
         }
         if Defaults[.idlePauseEnabled] {
             idleDetector.threshold = Defaults[.idleThreshold]
+            idleDetector.detectsReading = Defaults[.smartIdleReadingDetection]
             enabled.append(idleDetector)
         }
         enabled.append(screenLockDetector)

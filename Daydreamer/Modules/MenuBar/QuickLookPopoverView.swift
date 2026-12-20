@@ -131,7 +131,7 @@ private struct QuickLookStatusSection: View {
                 countdown(remaining, caption: L10n.string("left in this break"))
             case .paused:
                 let activity = appState.currentActivity
-                headline(appState.isPausedForOfficeHours ? L10n.string("Outside office hours") : activity?.pauseDescription ?? L10n.string("Timer paused"))
+                headline(pauseHeadline)
                 if let activity {
                     Button(L10n.string("Ignore till next break")) { actions.ignoreActivity(activity.type) }
                         .buttonStyle(WarmButtonStyle())
@@ -146,6 +146,12 @@ private struct QuickLookStatusSection: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    private var pauseHeadline: String {
+        if appState.isPausedForOfficeHours { return L10n.string("Outside office hours") }
+        if appState.isPausedForFocusFilter { return L10n.string("Paused by Focus") }
+        return appState.currentActivity?.pauseDescription ?? L10n.string("Timer paused")
     }
 
     private func countdown(_ remaining: TimeInterval, caption: String) -> some View {
