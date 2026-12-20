@@ -23,11 +23,31 @@ final class PaperOverlayWindow: NSPanel {
     private let rowLayer = CAReplicatorLayer() // columns of `tileLayer`
     private let tileLayer = CALayer()
     private let lampLayer = CAGradientLayer()
+    /// The lamp being shown. Nil when off.
+    private var lamp: DeskLampConfig?
+    /// Counts texture reveals, so only the latest one removes the mask.
+    private var revealGeneration = 0
+
+    /// How a new texture replaces the one on screen.
+    enum TextureChange: Equatable {
+        case immediate
+        case crossfade
+        /// Uncovered from top to bottom.
+        case wipe
+    }
+
+    static let wipeDuration: TimeInterval = 0.42
+    static let crossfadeDuration: TimeInterval = 0.25
+    static let bloomDuration: TimeInterval = 0.45
+    /// Size of the light when the lamp starts to glow, as a fraction of its full radius.
+    static let bloomStart: CGFloat = 0.18
+    private static let easeOutCubic = CAMediaTimingFunction(controlPoints: 0.215, 0.61, 0.355, 1)
 
     init(for screen: NSScreen, keepMenuBarClean: Bool, hideInScreenshots: Bool) {
         self.hideInScreenshots = hideInScreenshots
         super.init(
-            contentRect: screen.frame,
+            // Views and layers use window coordinates; refit places the window in global ones.
+            contentRect: NSRect(origin: .zero, size: screen.frame.size),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -44,7 +64,7 @@ final class PaperOverlayWindow: NSPanel {
         animationBehavior = .none
         alphaValue = 0 // faded in by setVisible
 
-        let view = NSView()
+        let view = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
         view.wantsLayer = true
         contentView = view
         rowLayer.addSublayer(tileLayer)
@@ -76,6 +96,7 @@ final class PaperOverlayWindow: NSPanel {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        paperLayer.mask = nil // made for the old size
         let bounds = NSRect(origin: .zero, size: frame.size)
         // One tile pixel per display pixel keeps the grain crisp on Retina and standard screens.
         let side = CGFloat(PaperTextureGenerator.tileSize) / screen.backingScaleFactor
@@ -92,25 +113,117 @@ final class PaperOverlayWindow: NSPanel {
         CATransaction.commit()
     }
 
-    func apply(_ content: PaperOverlayContent, duration: TimeInterval) {
+    func apply(
+        _ content: PaperOverlayContent, duration: TimeInterval,
+        reduceMotion: Bool = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    ) {
         if let tile = content.tile, tile !== tileLayer.contents as AnyObject? {
-            // Nothing to crossfade from when the paper is just being switched on.
-            tileLayer.transition("contents", to: tile, duration: tileLayer.contents == nil ? 0 : duration)
+            // Nothing to replace when the paper is just being switched on.
+            let isPaperVisible = tileLayer.contents != nil && paperLayer.opacity > 0
+            let change = Self.textureChange(isPaperVisible: isPaperVisible, duration: duration, reduceMotion: reduceMotion)
+            tileLayer.transition("contents", to: tile, duration: change == .crossfade ? Self.crossfadeDuration : 0)
+            if change == .wipe { revealPaper() }
         }
         paperLayer.transition("opacity", to: content.tile == nil ? 0 : content.tileOpacity, duration: duration)
-
-        if let lamp = content.lamp {
-            let anchor = lamp.position.anchor
-            let edge = CGPoint(x: anchor.x + lamp.radius.width, y: anchor.y + lamp.radius.height)
-            let (red, green, blue) = lamp.rgb
-            let colors = DeskLampConfig.stopAlphas.map { CGColor(srgbRed: red, green: green, blue: blue, alpha: $0) }
-            lampLayer.transition("startPoint", to: NSValue(point: anchor), duration: duration)
-            lampLayer.transition("endPoint", to: NSValue(point: edge), duration: duration)
-            lampLayer.transition("colors", to: colors, duration: duration)
-            lampLayer.transition("locations", to: lamp.locations.map { NSNumber(value: $0) }, duration: duration)
-        }
-        lampLayer.transition("opacity", to: content.lamp?.intensity ?? 0, duration: duration)
+        setLamp(content.lamp, duration: duration, reduceMotion: reduceMotion)
     }
+
+    // MARK: - Texture
+
+    static func textureChange(isPaperVisible: Bool, duration: TimeInterval, reduceMotion: Bool) -> TextureChange {
+        guard isPaperVisible, duration > 0 else { return .immediate }
+        return reduceMotion ? .crossfade : .wipe
+    }
+
+    /// Whether a texture is being uncovered. The mask costs an extra compositing pass, so it must not linger.
+    var isRevealingPaper: Bool { paperLayer.mask != nil }
+
+    /// Uncover the paper from top to bottom, behind a soft edge.
+    private func revealPaper() {
+        revealGeneration += 1
+        let generation = revealGeneration
+        let size = paperLayer.bounds.size
+        let feather = size.height * 0.35
+
+        // Opaque as high as the paper, with the feathered edge below it.
+        let mask = CAGradientLayer()
+        mask.frame = NSRect(x: 0, y: -feather, width: size.width, height: size.height + feather)
+        mask.startPoint = CGPoint(x: 0.5, y: 0)
+        mask.endPoint = CGPoint(x: 0.5, y: 1)
+        mask.colors = [0, 1, 1].map { CGColor(gray: 0, alpha: $0) }
+        mask.locations = [0, NSNumber(value: feather / max(mask.frame.height, 1)), 1]
+
+        let slide = CABasicAnimation(keyPath: "position.y")
+        slide.fromValue = mask.position.y + mask.frame.height // just above the paper
+        slide.toValue = mask.position.y
+        slide.duration = Self.wipeDuration
+        slide.timingFunction = CAMediaTimingFunction(name: .easeOut)
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { [weak self] in
+            guard let self, self.revealGeneration == generation else { return }
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            self.paperLayer.mask = nil
+            CATransaction.commit()
+        }
+        mask.add(slide, forKey: "reveal")
+        paperLayer.mask = mask
+        CATransaction.commit()
+    }
+
+    // MARK: - Lamp
+
+    /// Where the light ends, with its radius scaled by `scale`.
+    static func lampEdge(_ lamp: DeskLampConfig, scale: CGFloat = 1) -> CGPoint {
+        let anchor = lamp.position.anchor
+        return CGPoint(x: anchor.x + lamp.radius.width * scale, y: anchor.y + lamp.radius.height * scale)
+    }
+
+    /// Switching on blooms out of the bulb and switching off gathers back into it.
+    /// A lit lamp glides to its new settings. With Reduce Motion the light only fades.
+    private func setLamp(_ new: DeskLampConfig?, duration: TimeInterval, reduceMotion: Bool) {
+        guard new != lamp else { return } // keeps a running animation going
+        let old = lamp
+        lamp = new
+
+        guard let new else {
+            if let old, !reduceMotion {
+                lampLayer.transition("endPoint", to: NSValue(point: Self.lampEdge(old, scale: Self.bloomStart)), duration: duration)
+            }
+            lampLayer.transition("opacity", to: 0, duration: duration)
+            return
+        }
+
+        // Switched back on while still fading out, it glides on from there.
+        let isDark = old == nil && (lampLayer.presentation() ?? lampLayer).opacity < 0.05
+        let blooms = isDark && duration > 0 && !reduceMotion
+        let glide = isDark || reduceMotion ? 0 : duration
+        if reduceMotion && !isDark && duration > 0 {
+            let fade = CATransition()
+            fade.type = .fade
+            fade.duration = duration
+            lampLayer.add(fade, forKey: "fade")
+        }
+
+        let (red, green, blue) = new.rgb
+        let colors = DeskLampConfig.stopAlphas.map { CGColor(srgbRed: red, green: green, blue: blue, alpha: $0) }
+        lampLayer.transition("startPoint", to: NSValue(point: new.position.anchor), duration: glide)
+        lampLayer.transition("colors", to: colors, duration: glide)
+        lampLayer.transition("locations", to: new.locations.map { NSNumber(value: $0) }, duration: glide)
+        let edge = NSValue(point: Self.lampEdge(new))
+        if blooms {
+            let start = NSValue(point: Self.lampEdge(new, scale: Self.bloomStart))
+            lampLayer.transition("endPoint", from: start, to: edge, duration: Self.bloomDuration, timing: Self.easeOutCubic)
+            lampLayer.transition("opacity", to: new.intensity, duration: Self.bloomDuration, timing: Self.easeOutCubic)
+        } else {
+            lampLayer.transition("endPoint", to: edge, duration: glide)
+            lampLayer.transition("opacity", to: new.intensity, duration: duration)
+        }
+    }
+
+    // MARK: - Visibility
 
     private var isShown = false
 
@@ -118,7 +231,12 @@ final class PaperOverlayWindow: NSPanel {
     func setVisible(_ visible: Bool, duration: TimeInterval) {
         guard visible != isShown else { return }
         isShown = visible
-        if visible { orderFrontRegardless() }
+        if visible {
+            orderFrontRegardless()
+        } else {
+            // So the lamp lights up again the next time the window is shown.
+            setLamp(nil, duration: duration, reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
+        }
         guard duration > 0 else {
             alphaValue = visible ? 1 : 0
             if !visible { orderOut(nil) }
@@ -136,9 +254,12 @@ final class PaperOverlayWindow: NSPanel {
 }
 
 private extension CALayer {
-    /// Sets a property, animating from whatever is on screen now.
-    func transition(_ key: String, to value: Any, duration: TimeInterval) {
-        let current = presentation()?.value(forKey: key) ?? self.value(forKey: key)
+    /// Sets a property, animating from `start` or else from whatever is on screen now.
+    func transition(
+        _ key: String, from start: Any? = nil, to value: Any, duration: TimeInterval,
+        timing: CAMediaTimingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+    ) {
+        let current = start ?? presentation()?.value(forKey: key) ?? self.value(forKey: key)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         setValue(value, forKey: key)
@@ -149,7 +270,7 @@ private extension CALayer {
         animation.fromValue = current
         animation.toValue = value
         animation.duration = duration
-        animation.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        animation.timingFunction = timing
         add(animation, forKey: key)
     }
 }

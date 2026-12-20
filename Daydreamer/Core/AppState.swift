@@ -77,6 +77,17 @@ final class AppState: ObservableObject {
     /// Paused by a schedule or Focus rather than by what the user is doing, so activities aren't monitored.
     var isSuspended: Bool { isPausedForOfficeHours || isPausedForFocusFilter }
 
+    /// A planned break so long that even Strict mode lets the user end it.
+    var isOnLongPlannedBreak: Bool {
+        guard activeBreakTitle != nil, case .onBreak(let remaining) = timerState else { return false }
+        return elapsedInBreak + remaining > 5 * 60
+    }
+
+    /// Call once a second.
+    func countTimeSinceLastBreak() {
+        if isRunning && !isSuspended { timeSinceLastBreak += 1 }
+    }
+
     var isWorking: Bool {
         if case .working = timerState { return true }
         return false

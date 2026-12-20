@@ -22,8 +22,17 @@ final class MainTimerService {
 
     /// When a planned break starts that is close enough to the given time to replace a regular one.
     var upcomingPlannedBreak: ((_ date: Date, _ workDuration: TimeInterval) -> Date?)?
-    /// The regular break is left out in favor of a planned one at this time.
-    private var awaitedPlannedBreak: Date?
+    /// When the next planned break after the given time starts.
+    var nextPlannedBreak: ((_ date: Date) -> Date?)?
+    /// Starts a planned break that came due but had to wait, if it can start now. Returns whether there
+    /// was one, in which case no regular break may start.
+    var startPendingPlannedBreak: (() -> Bool)?
+    /// Time away was just credited as a natural break.
+    var onNaturalBreak: (() -> Void)?
+    /// While set, the countdown leads up to the planned break at this time and `targetDate` equals it.
+    private(set) var awaitedPlannedBreak: Date?
+    /// When the regular break would be due if the planned one fell through.
+    private var regularTargetDate: Date?
 
     private let appState: AppState
     private let eventBus: EventBus
@@ -121,7 +130,10 @@ final class MainTimerService {
 
     func pause(reason: PauseReason) {
         guard appState.isWorking else { return }
-        pausedWorkRemaining = workRemaining
+        let wasAwaiting = awaitedPlannedBreak != nil
+        stopAwaitingPlannedBreak()
+        // The regular break may be overdue by now. Leave time for its reminder after the pause.
+        pausedWorkRemaining = wasAwaiting ? max(workRemaining, reminderAdvance) : workRemaining
         timer?.cancel()
         timer = nil
         appState.timerState = .paused(reason: reason)
@@ -140,7 +152,7 @@ final class MainTimerService {
     func startBreakNow(customDuration: TimeInterval? = nil, title: String? = nil) {
         guard !appState.isOnBreak else { return }
         idlePeriod = nil
-        awaitedPlannedBreak = nil
+        stopAwaitingPlannedBreak()
         appState.lastIdleDecision = nil
         appState.activeBreakTitle = title
         currentBreakDuration = customDuration ?? config.breakDuration(forCount: appState.breakCount + 1)
@@ -165,7 +177,7 @@ final class MainTimerService {
         guard appState.isWorking else { return }
         // The break may already be overdue (delayWhileTyping), so never add to a past date.
         targetDate = max(targetDate, workClock).addingTimeInterval(seconds)
-        awaitedPlannedBreak?.addTimeInterval(seconds)
+        if awaitedPlannedBreak != nil { awaitedPlannedBreak = targetDate }
         snoozedAdvance = seconds / 2
         appState.timerState = .working(remaining: remainingWork)
         eventBus.send(AppEvent.breakPostponed(by: seconds))
@@ -201,6 +213,7 @@ final class MainTimerService {
         case .paused(reason: .officeHours):
             break // time away outside office hours isn't a break from work
         case .working, .paused, .preBreak:
+            stopAwaitingPlannedBreak() // it happens by the clock, so it doesn't move with the work countdown
             if away >= config.breakDuration && !breakEndedWhileOffline {
                 creditNaturalBreak()
             } else {
@@ -222,8 +235,8 @@ final class MainTimerService {
             // Still paused (e.g. smart pause cooldown) — resume() will start a full cycle.
             pausedWorkRemaining = config.workDuration
             snoozedAdvance = nil
-            awaitedPlannedBreak = nil
         }
+        onNaturalBreak?()
         eventBus.send(AppEvent.naturalBreakTaken)
     }
 
@@ -259,6 +272,7 @@ final class MainTimerService {
 
     private func finishIdle() {
         guard let period = idlePeriod else { return }
+        stopAwaitingPlannedBreak() // the decision is about the regular countdown
         let away = now().timeIntervalSince(period.since)
         var previous = (remaining: workRemaining, timeSinceBreak: appState.timeSinceLastBreak)
         let kind: LastIdleDecision.Kind
@@ -289,6 +303,7 @@ final class MainTimerService {
     @discardableResult
     func flipLastIdleDecision() -> Bool {
         guard var decision = appState.lastIdleDecision, decision.canFlip(at: now()), !appState.isOnBreak else { return false }
+        stopAwaitingPlannedBreak()
         let counting = decision.kind == .resumedTimer
         let sign: Double = counting ? 1 : -1
         workRemaining = max(0, workRemaining + sign * (decision.workDuration - decision.previousRemaining))
@@ -298,6 +313,7 @@ final class MainTimerService {
         appState.lastIdleDecision = decision
         if counting {
             snoozedAdvance = nil
+            onNaturalBreak?()
             eventBus.send(AppEvent.naturalBreakTaken)
         }
         return true
@@ -331,14 +347,11 @@ final class MainTimerService {
     }
 
     private func workTick() {
-        if remainingWork <= reminderAdvance, !isAwaitingPlannedBreak,
-           let planned = upcomingPlannedBreak?(now(), config.workDuration) {
-            // Before the reminder appears, so there is only one for both breaks.
-            awaitedPlannedBreak = planned
-            targetDate = planned
-        }
+        let isPlannedBreakPending = startPendingPlannedBreak?() ?? false
+        guard appState.isWorking else { return } // it just started
+        if !isPlannedBreakPending { followPlannedBreaks() }
         let remaining = remainingWork
-        if remaining <= 0 && !isAwaitingPlannedBreak && !shouldDelayForInput {
+        if remaining <= 0 && !isPlannedBreakPending && !isAwaitingPlannedBreak && !shouldDelayForInput(since: targetDate) {
             startBreakNow()
             return
         }
@@ -347,6 +360,39 @@ final class MainTimerService {
         if remaining <= reminderAdvance {
             eventBus.send(AppEvent.preBreakStarted(countdown: remaining))
         }
+    }
+
+    /// Count down to a planned break once it is the next one to remind about, for as long as it stays planned.
+    private func followPlannedBreaks() {
+        if let awaited = awaitedPlannedBreak {
+            let isStillPlanned = now() < awaited
+                ? nextPlannedBreak?(now()).map { abs($0.timeIntervalSince(awaited)) < 1 } ?? false
+                : isAwaitingPlannedBreak
+            if isStillPlanned { return }
+            stopAwaitingPlannedBreak()
+        }
+        // Before the reminder appears, so there is only one for both breaks.
+        guard let planned = plannedBreakBeforeRegularOne ?? plannedBreakReplacingRegularOne else { return }
+        regularTargetDate = targetDate
+        awaitedPlannedBreak = planned
+        targetDate = planned
+    }
+
+    private var plannedBreakBeforeRegularOne: Date? {
+        guard let planned = nextPlannedBreak?(now()), planned <= targetDate,
+              planned.timeIntervalSince(now()).rounded() <= reminderAdvance else { return nil }
+        return planned
+    }
+
+    private var plannedBreakReplacingRegularOne: Date? {
+        remainingWork <= reminderAdvance ? upcomingPlannedBreak?(now(), config.workDuration) : nil
+    }
+
+    /// Count down to the regular break again. The next tick picks the planned one back up if it's still close.
+    private func stopAwaitingPlannedBreak() {
+        if let regularTargetDate { targetDate = regularTargetDate }
+        regularTargetDate = nil
+        awaitedPlannedBreak = nil
     }
 
     private func breakTick() {
@@ -373,7 +419,7 @@ final class MainTimerService {
 
     private func beginWork() {
         snoozedAdvance = nil
-        awaitedPlannedBreak = nil
+        stopAwaitingPlannedBreak()
         appState.lastIdleDecision = nil
         workStartedAt = now()
         targetDate = workClock.addingTimeInterval(config.workDuration)
@@ -401,9 +447,10 @@ final class MainTimerService {
 
     // MARK: - Delay While Typing
 
-    private var shouldDelayForInput: Bool {
+    /// Whether a break due at `date` should wait a little longer for the user to finish typing.
+    func shouldDelayForInput(since date: Date) -> Bool {
         config.delayWhileTyping
-            && workClock.timeIntervalSince(targetDate) < Self.maxInputDelay
+            && workClock.timeIntervalSince(date) < Self.maxInputDelay
             && isUserInputActive()
     }
 

@@ -6,8 +6,13 @@ struct BreakSkipController {
     /// Skipping is off because today's skips are used up, not because the user chose Strict.
     let isOutOfSkips: Bool
 
-    init(difficulty: SkipDifficulty, skipDelay: TimeInterval = 3, isOutOfSkips: Bool = false) {
-        self.difficulty = isOutOfSkips ? .hardcore : difficulty
+    /// Strict mode treats a long planned break like Balanced, so nobody is locked out for a whole lunch hour.
+    init(difficulty: SkipDifficulty, skipDelay: TimeInterval = 3, isOutOfSkips: Bool = false, isLongPlannedBreak: Bool = false) {
+        if isOutOfSkips {
+            self.difficulty = .hardcore
+        } else {
+            self.difficulty = difficulty == .hardcore && isLongPlannedBreak ? .balanced : difficulty
+        }
         self.skipDelay = skipDelay
         self.isOutOfSkips = isOutOfSkips
     }

@@ -4,6 +4,9 @@ import Defaults
 import UniformTypeIdentifiers
 
 struct PaperSettingsView: View {
+    /// Shows hover previews on screen. Without it, the cards only change settings.
+    var paperController: PaperController?
+
     @Default(.paperEnabled) var paperEnabled
     @Default(.paperLightPreset) var lightPreset
     @Default(.paperDarkPreset) var darkPreset
@@ -35,6 +38,7 @@ struct PaperSettingsView: View {
         }
         .formStyle(.grouped)
         .navigationTitle(L10n.string("Paper"))
+        .onDisappear { paperController?.setPreview(nil) }
         .onChange(of: themeMode) { editing = PaperController.currentAppearance() }
         .onChange(of: colorScheme) { editing = PaperController.currentAppearance() }
     }
@@ -70,6 +74,7 @@ struct PaperSettingsView: View {
                         onSelect: { selectedPreset.wrappedValue = preset },
                         onTogglePin: { togglePin(preset) }
                     )
+                    .onHover { paperController?.hover(.texture(preset, editing), isHovering: $0) }
                 }
             }
             SettingsSlider(percent: L10n.string("Strength"), value: intensity)
@@ -115,11 +120,18 @@ struct PaperSettingsView: View {
     private var lampSection: some View {
         Section(L10n.string("Desk Lamp")) {
             Toggle(L10n.string("Enable desk lamp"), isOn: $lampEnabled)
-            if lampEnabled {
-                Picker(L10n.string("Preset"), selection: lampPreset) {
-                    if lampPreset.wrappedValue == nil { Text(L10n.string("Custom")).tag(DeskLampPreset?.none) }
-                    ForEach(DeskLampPreset.allCases) { Text($0.name).tag(DeskLampPreset?.some($0)) }
+            let selected = DeskLampPreset.matching(lamp)
+            LabeledContent(L10n.string("Preset"), value: selected?.name ?? L10n.string("Custom"))
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                ForEach(DeskLampPreset.allCases) { preset in
+                    DeskLampCard(preset: preset, isSelected: preset == selected) {
+                        lamp = preset.config
+                        lampEnabled = true
+                    }
+                    .onHover { paperController?.hover(.lamp(preset.config), isHovering: $0) }
                 }
+            }
+            if lampEnabled {
                 Picker(L10n.string("Position"), selection: $lamp.position) {
                     ForEach(DeskLampPosition.allCases, id: \.self) { Text($0.name).tag($0) }
                 }
@@ -129,13 +141,6 @@ struct PaperSettingsView: View {
                 Toggle(L10n.string("Only in dark theme"), isOn: $lampDarkModeOnly)
             }
         }
-    }
-
-    private var lampPreset: Binding<DeskLampPreset?> {
-        Binding(
-            get: { DeskLampPreset.matching(lamp) },
-            set: { if let preset = $0 { lamp = preset.config } }
-        )
     }
 
     // MARK: - Behavior
@@ -185,6 +190,61 @@ struct PaperSettingsView: View {
 
 // MARK: - Components
 
+private extension View {
+    /// Shape and selection border shared by the texture and lamp cards.
+    func swatchFrame(isSelected: Bool) -> some View {
+        frame(height: 72)
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .strokeBorder(isSelected ? DaydreamerTheme.accentReadable : Color.secondary.opacity(0.25), lineWidth: isSelected ? 2 : 1)
+            )
+            .contentShape(Rectangle())
+    }
+}
+
+private struct DeskLampCard: View {
+    let preset: DeskLampPreset
+    let isSelected: Bool
+    let onSelect: () -> Void
+
+    var body: some View {
+        Button(action: onSelect) {
+            VStack(alignment: .leading, spacing: 4) {
+                ZStack {
+                    DaydreamerTheme.charcoal
+                    glow
+                }
+                .swatchFrame(isSelected: isSelected)
+                Text(preset.name)
+                    .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PlainFeedbackButtonStyle())
+        .accessibilityLabel(preset.name)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// The light on a small dark screen, stronger than the real one so it reads at this size.
+    private var glow: some View {
+        let lamp = preset.config
+        let anchor = lamp.position.anchor
+        let color = Color(red: lamp.rgb.red, green: lamp.rgb.green, blue: lamp.rgb.blue)
+        let stops = zip(DeskLampConfig.stopAlphas, lamp.locations).map {
+            Gradient.Stop(color: color.opacity($0 * 1.8), location: $1)
+        }
+        return EllipticalGradient(
+            stops: stops,
+            center: UnitPoint(x: anchor.x, y: 1 - anchor.y), // layers start at the bottom, SwiftUI at the top
+            endRadiusFraction: (lamp.radius.width + lamp.radius.height) / 2
+        )
+        .opacity(lamp.intensity * 2)
+    }
+}
+
 private struct PaperTextureCard: View {
     let preset: PaperTexturePreset
     let appearance: PaperAppearance
@@ -225,13 +285,7 @@ private struct PaperTextureCard: View {
                     .opacity(0.6)
             }
         }
-        .frame(height: 72)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
-        .overlay(
-            RoundedRectangle(cornerRadius: 8)
-                .strokeBorder(isSelected ? DaydreamerTheme.accentReadable : Color.secondary.opacity(0.25), lineWidth: isSelected ? 2 : 1)
-        )
-        .contentShape(Rectangle())
+        .swatchFrame(isSelected: isSelected)
     }
 
     private var pinButton: some View {

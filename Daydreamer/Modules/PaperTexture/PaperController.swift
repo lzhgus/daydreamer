@@ -2,11 +2,52 @@ import AppKit
 import Combine
 import Defaults
 
+/// Shown instead of the stored settings while the pointer rests on a texture or lamp.
+enum PaperPreviewOverride: Equatable {
+    case texture(PaperTexturePreset, PaperAppearance)
+    case lamp(DeskLampConfig)
+}
+
+/// What belongs on screen, before any texture is rendered.
+struct PaperPlan: Equatable {
+    struct Texture: Equatable {
+        var preset: PaperTexturePreset
+        var appearance: PaperAppearance
+        var opacity: Double
+    }
+
+    /// Nil when the paper is off.
+    var texture: Texture?
+    /// Nil when the lamp is off.
+    var lamp: DeskLampConfig?
+
+    var isEmpty: Bool { texture == nil && lamp == nil }
+
+    /// A preview replaces its own half, even if that is off, and leaves the other as it is.
+    func previewing(
+        _ preview: PaperPreviewOverride?, intensity: (PaperTexturePreset, PaperAppearance) -> Double
+    ) -> PaperPlan {
+        var plan = self
+        switch preview {
+        case .texture(let preset, let appearance):
+            plan.texture = Texture(preset: preset, appearance: appearance, opacity: intensity(preset, appearance))
+        case .lamp(let config):
+            plan.lamp = config
+        case nil:
+            break
+        }
+        return plan
+    }
+}
+
 /// Decides what the paper overlay shows, from settings, theme, frontmost app and breaks.
 /// Entirely event-driven: no polling and no Accessibility permission.
 @MainActor
 final class PaperController {
     private static let fadeDuration: TimeInterval = 0.35
+    private static let previewFadeDuration: TimeInterval = 0.22
+    /// How long the pointer must rest before the preview changes, so passing over cards doesn't flicker.
+    private static let hoverDelay = Duration.milliseconds(120)
 
     /// The app the user is working in. Never Daydreamer itself.
     private(set) var frontmostApp: NSRunningApplication?
@@ -18,6 +59,12 @@ final class PaperController {
             if isSuspended != oldValue { refresh(duration: isSuspended ? 0 : Self.fadeDuration) }
         }
     }
+
+    /// Never stored.
+    private(set) var previewOverride: PaperPreviewOverride?
+    /// What the pointer is on. Becomes the preview after `hoverDelay`.
+    private var hovered: PaperPreviewOverride?
+    private var hoverTask: Task<Void, Never>?
 
     private let overlays = PaperOverlayManager()
     private let generator = PaperTextureGenerator.shared
@@ -53,6 +100,35 @@ final class PaperController {
             Defaults[key].removeAll { $0 == id }
         } else {
             Defaults[key].append(id)
+        }
+    }
+
+    // MARK: - Preview
+
+    /// Show something other than the stored settings, at once. Nil goes back to them.
+    func setPreview(_ override: PaperPreviewOverride?) {
+        hoverTask?.cancel()
+        hoverTask = nil
+        hovered = override
+        guard override != previewOverride else { return }
+        previewOverride = override
+        refresh(duration: Self.previewFadeDuration)
+    }
+
+    /// Preview whatever the pointer rests on. Call with every hover change of every card.
+    func hover(_ override: PaperPreviewOverride, isHovering: Bool) {
+        if isHovering {
+            hovered = override
+        } else if hovered == override {
+            hovered = nil
+        } else {
+            return // the pointer is already on another card
+        }
+        hoverTask?.cancel()
+        hoverTask = Task { [weak self] in
+            try? await Task.sleep(for: Self.hoverDelay)
+            guard !Task.isCancelled, let self else { return }
+            self.setPreview(self.hovered)
         }
     }
 
@@ -128,28 +204,41 @@ final class PaperController {
 
     // MARK: - Display
 
+    /// What the stored settings ask for.
+    private var storedPlan: PaperPlan {
+        guard isAllowedInFrontmostApp else { return PaperPlan() }
+        let appearance = Self.currentAppearance()
+        let preset = Self.preset(for: appearance)
+        let isLampOn = Defaults[.deskLampEnabled] && (appearance == .dark || !Defaults[.deskLampDarkModeOnly])
+        return PaperPlan(
+            texture: Defaults[.paperEnabled]
+                ? .init(preset: preset, appearance: appearance, opacity: Self.intensity(of: preset, for: appearance))
+                : nil,
+            lamp: isLampOn ? Defaults[.deskLampConfig] : nil
+        )
+    }
+
+    /// The stored settings with the preview on top.
+    var plan: PaperPlan {
+        storedPlan.previewing(previewOverride) { Self.intensity(of: $0, for: $1) }
+    }
+
     private func refresh(duration: TimeInterval) {
         loadTask?.cancel()
         scheduleNextThemeChange()
 
-        let appearance = Self.currentAppearance()
-        let paperOn = Defaults[.paperEnabled]
-        let lampOn = Defaults[.deskLampEnabled] && (appearance == .dark || !Defaults[.deskLampDarkModeOnly])
-        guard !isSuspended, paperOn || lampOn, isAllowedInFrontmostApp else {
+        let plan = plan
+        guard !isSuspended, !plan.isEmpty else {
             overlays.hide(duration: duration)
             return
         }
 
-        let preset = Self.preset(for: appearance)
-        var content = PaperOverlayContent(
-            tile: nil,
-            tileOpacity: Self.intensity(of: preset, for: appearance),
-            lamp: lampOn ? Defaults[.deskLampConfig] : nil
-        )
-        guard paperOn else {
+        var content = PaperOverlayContent(tile: nil, tileOpacity: plan.texture?.opacity ?? 0, lamp: plan.lamp)
+        guard let texture = plan.texture else {
             overlays.show(content, duration: duration)
             return
         }
+        let (preset, appearance) = (texture.preset, texture.appearance)
         if let tile = generator.cachedTile(preset, appearance) {
             content.tile = tile
             overlays.show(content, duration: duration)

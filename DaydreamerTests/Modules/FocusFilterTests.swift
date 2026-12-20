@@ -83,4 +83,21 @@ final class FocusFilterTests: XCTestCase {
         timerService.resume()
         XCTAssertTrue(appState.isWorking)
     }
+
+    func test_timeSinceLastBreak_standsStillWhileSuspended() {
+        appState.countTimeSinceLastBreak()
+        XCTAssertEqual(appState.timeSinceLastBreak, 0, "Not running")
+        timerService.start()
+        appState.countTimeSinceLastBreak()
+        XCTAssertEqual(appState.timeSinceLastBreak, 1)
+        for reason in [PauseReason.focusFilter, .officeHours] {
+            timerService.pause(reason: reason)
+            appState.countTimeSinceLastBreak()
+            timerService.resume()
+        }
+        XCTAssertEqual(appState.timeSinceLastBreak, 1)
+        timerService.pause(reason: .smartPause(detector: "Video"))
+        appState.countTimeSinceLastBreak()
+        XCTAssertEqual(appState.timeSinceLastBreak, 2, "Still at the screen")
+    }
 }

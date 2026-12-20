@@ -38,6 +38,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     let onPreviewBreak: () -> Void
+    var paperController: PaperController?
     @State var selectedTab: SettingsTab = .general
     @Namespace private var selection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -117,7 +118,7 @@ struct SettingsView: View {
         case .general: GeneralSettingsView()
         case .breakSchedule: BreakScheduleSettingsView()
         case .focusOn: FocusOnSettingsView()
-        case .paper: PaperSettingsView()
+        case .paper: PaperSettingsView(paperController: paperController)
         case .smartPause: SmartPauseSettingsView()
         case .wellness: WellnessSettingsView()
         case .scenes: ScenesSettingsView(onPreviewBreak: onPreviewBreak)
