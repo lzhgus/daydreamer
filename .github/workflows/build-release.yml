@@ -32,9 +32,7 @@ jobs:
       APP_NAME: Daydreamer
       APP: build/export/Daydreamer.app
       SIGN_ID: Developer ID Application
-      APPLE_ID: ${{ secrets.APPLE_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      NOTARIZE_PASSWORD: ${{ secrets.NOTARIZE_PASSWORD }}
     defaults:
       run:
         shell: bash # with -e and -o pipefail
@@ -67,7 +65,7 @@ jobs:
       - name: Check publishing secrets
         if: github.event_name == 'push'
         env:
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN_2027 || secrets.HOMEBREW_TAP_TOKEN }}
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           for name in HOMEBREW_TAP_TOKEN SPARKLE_PRIVATE_KEY; do
@@ -174,6 +172,9 @@ jobs:
           SCRIPT
 
       - name: Notarize app
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          NOTARIZE_PASSWORD: ${{ secrets.NOTARIZE_PASSWORD_2027 || secrets.NOTARIZE_PASSWORD }}
         run: |
           ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/notarize.zip"
           bash "$RUNNER_TEMP/notarize.sh" "$RUNNER_TEMP/notarize.zip" "$APP"
@@ -195,6 +196,9 @@ jobs:
           codesign --force --sign "$SIGN_ID" --timestamp "$DMG"
 
       - name: Notarize DMG
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          NOTARIZE_PASSWORD: ${{ secrets.NOTARIZE_PASSWORD_2027 || secrets.NOTARIZE_PASSWORD }}
         run: |
           bash "$RUNNER_TEMP/notarize.sh" "$DMG" "$DMG"
           spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
@@ -238,7 +242,7 @@ jobs:
       - name: Update Homebrew tap
         if: github.event_name == 'push'
         env:
-          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN_2027 || secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           SHA256="$(shasum -a 256 "$DMG" | cut -d ' ' -f 1)"
           git clone --depth 1 "https://x-access-token:$HOMEBREW_TAP_TOKEN@github.com/lzhgus/homebrew-tap.git" \
@@ -276,6 +280,7 @@ jobs:
             ]
           end
           CASK
+          sed -i '' 's/^          //' Casks/daydreamer.rb
           ruby -c Casks/daydreamer.rb
 
           git config user.name "github-actions[bot]"
