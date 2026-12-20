@@ -223,6 +223,32 @@ final class PlannedBreakTests: XCTestCase {
         XCTAssertFalse(timerService.isAwaitingPlannedBreak)
     }
 
+    func test_plannedBreak_deletedWhileSnoozed_postponesTheRegularOneToo() {
+        // The regular break was due at 11:55, before lunch: it takes over the snoozed time.
+        workUntilFiveToTwelve()
+        advance(19 * 60)
+        coordinator.snoozeAwaitedBreak(by: 300)
+        timerService.postpone(by: 300)
+        advance(7 * 60) // 12:01
+        breaks = []
+        advance(1)
+        XCTAssertEqual(appState.timerState, .working(remaining: 4 * 60 - 1), "Not started without a reminder")
+        advance(4 * 60 - 1)
+        XCTAssertEqual(appState.timerState, .onBreak(remaining: 20))
+        timerService.stop()
+
+        // The regular break was due at 12:10, after lunch: it moves by as much.
+        breaks = [lunch]
+        clock = march(3, 11, 50)
+        workUntilTenPastTwelve()
+        advance(9 * 60)
+        coordinator.snoozeAwaitedBreak(by: 300)
+        timerService.postpone(by: 300)
+        breaks = []
+        advance(1)
+        XCTAssertEqual(appState.timerState, .working(remaining: 16 * 60 - 1))
+    }
+
     func test_plannedBreak_staysOnTheClockWhenTheScreenSleepsBriefly() {
         workUntilTenPastTwelve()
         advance(9 * 60)
