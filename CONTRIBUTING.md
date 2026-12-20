@@ -4,7 +4,7 @@ Bug reports and pull requests are welcome. For a larger feature, please open an 
 
 ## Set up
 
-Follow [Build](README.md#build) in the README. `Daydreamer.xcodeproj` is generated and not checked in: change `project.yml`, then run `xcodegen generate` again. Do the same after adding or removing files.
+Follow [Build from Source](README.md#build-from-source) in the README. `Daydreamer.xcodeproj` is generated and not checked in: change `project.yml`, then run `xcodegen generate` again. Do the same after adding or removing files.
 
 To sign with your own certificate, for example so macOS remembers the Accessibility permission between builds, put this in a file outside the repository and pass it with `xcodebuild -xcconfig <file>`:
 
@@ -33,21 +33,23 @@ Daydreamer is in six languages: English (`en`), Simplified Chinese (`zh-Hans`), 
 
 - Keep each one to a single change, and follow the style of the code around it.
 - Add a test for new logic. Run the [tests](README.md#test) and make sure there are no new warnings; CI runs the tests too.
-- Keep Daydreamer local: no analytics, and no network requests.
+- Keep Daydreamer local: no analytics, and no network requests other than Sparkle's update check in Release builds.
 - Never commit certificates, passwords or team IDs.
 
 ## Releases
 
-For maintainers. To try out the packaging without an Apple developer account or publishing anything:
+For maintainers. Push a version tag, always higher than the last one:
 
 ```bash
-./scripts/release.sh --skip-notarize 2.0.0 1
+git tag v2.1.0 && git push origin v2.1.0
 ```
 
-The ZIP and DMG end up in `build/releases`. A real release is signed, notarized and published with `gh release create`. Push the commit first, then:
+`.github/workflows/build-release.yml` then builds, signs and notarizes the app, publishes the GitHub release, and updates the Homebrew cask and the Sparkle appcast on the `gh-pages` branch. The secrets it needs are listed at the top of that file. GitHub Pages has to serve the `gh-pages` branch for updates to reach users.
+
+To try out the packaging without an Apple developer account or publishing anything:
 
 ```bash
-export SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)"
-export APPLE_ID=... TEAM_ID=... NOTARIZE_PASSWORD=... GITHUB_REPO=owner/daydreamer
-./scripts/release.sh 2.0.0 1
+./scripts/release.sh --skip-notarize 2.1.0 1
 ```
+
+The ZIP and DMG end up in `build/releases`. Don't publish with that script: it doesn't update the cask or the appcast.

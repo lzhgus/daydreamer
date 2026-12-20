@@ -178,6 +178,8 @@ final class MainTimerService {
         // The break may already be overdue (delayWhileTyping), so never add to a past date.
         targetDate = max(targetDate, workClock).addingTimeInterval(seconds)
         if awaitedPlannedBreak != nil { awaitedPlannedBreak = targetDate }
+        // Should the planned break be deleted, the regular one must not come before the snooze is over.
+        regularTargetDate = regularTargetDate.map { max($0.addingTimeInterval(seconds), targetDate) }
         snoozedAdvance = seconds / 2
         appState.timerState = .working(remaining: remainingWork)
         eventBus.send(AppEvent.breakPostponed(by: seconds))

@@ -182,6 +182,7 @@
 "Startup" = "Startup";
 "Launch at login" = "Launch at login";
 "Language" = "Language / 语言";
+"Check for Updates..." = "Check for Updates...";
 "Menu Bar" = "Menu Bar";
 "Display" = "Display";
 "Icon only" = "Icon only";

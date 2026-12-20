@@ -41,14 +41,16 @@ final class AppCoordinator {
     /// Skip policy of the current break, fixed when the break starts.
     private var currentSkipController = BreakSkipController(difficulty: .balanced)
 
-    func start() {
+    func start(onCheckForUpdates: (() -> Void)? = nil) {
         let config = currentBreakConfig()
         timerService = MainTimerService(appState: appState, eventBus: eventBus, config: config)
         plannedBreaks = PlannedBreakCoordinator(scheduler: plannedBreakScheduler, timerService: timerService, appState: appState)
         paperController = PaperController()
         menuBarManager = MenuBarManager(appState: appState, paperController: paperController, budget: budget, stats: stats)
         breakWindowManager = BreakWindowManager(appState: appState, eventBus: eventBus)
-        settingsWindowController = SettingsWindowController(appState: appState, paperController: paperController) { [weak self] in
+        settingsWindowController = SettingsWindowController(
+            appState: appState, paperController: paperController, onCheckForUpdates: onCheckForUpdates
+        ) { [weak self] in
             guard let self, !self.appState.isOnBreak else { return }
             self.breakPreview.show()
         }

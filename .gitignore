@@ -19,5 +19,8 @@ build/
 # macOS
 .DS_Store
 
+# Python
+__pycache__/
+
 # Generated
 Daydreamer.xcodeproj
