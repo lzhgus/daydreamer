@@ -1,0 +1,326 @@
+name: Build & Release
+
+# Pushing a tag such as v2.1.0 builds, signs, notarizes and publishes that version.
+# Running it by hand only builds, and optionally creates a draft release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: Create a draft GitHub release
+        type: boolean
+        default: false
+
+# Required secrets:
+#   BUILD_CERTIFICATE_BASE64   Developer ID Application certificate, exported as .p12 and base64-encoded
+#   P12_PASSWORD               password of that .p12
+#   KEYCHAIN_PASSWORD          any string, protects the temporary keychain
+#   APPLE_ID                   Apple ID used for notarization
+#   APPLE_TEAM_ID              its developer team, e.g. YOUR_TEAM_ID
+#   NOTARIZE_PASSWORD          app-specific password from account.apple.com
+#   HOMEBREW_TAP_TOKEN         token that can push to lzhgus/homebrew-tap
+#   SPARKLE_PRIVATE_KEY        EdDSA key matching SUPublicEDKey in Info.plist
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      APP_NAME: Daydreamer
+      APP: build/export/Daydreamer.app
+      SIGN_ID: Developer ID Application
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      NOTARIZE_PASSWORD: ${{ secrets.NOTARIZE_PASSWORD }}
+    defaults:
+      run:
+        shell: bash # with -e and -o pipefail
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Determine version
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            # Sparkle compares build numbers, so use the version as the build number too: it only goes up.
+            if ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
+              echo "::error::Tag must look like v2.1.0, not $GITHUB_REF_NAME"
+              exit 1
+            fi
+            BUNDLE_VERSION="$VERSION"
+          else
+            VERSION="dev-$(git rev-parse --short HEAD)"
+            BUNDLE_VERSION=0.0.0
+          fi
+          {
+            echo "VERSION=$VERSION"
+            echo "BUNDLE_VERSION=$BUNDLE_VERSION"
+            echo "ZIP=build/releases/$APP_NAME-$VERSION.zip"
+            echo "DMG=build/releases/$APP_NAME-$VERSION.dmg"
+          } | tee -a "$GITHUB_ENV"
+
+      # Otherwise a missing one would only show once the release is already public.
+      - name: Check publishing secrets
+        if: github.event_name == 'push'
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          for name in HOMEBREW_TAP_TOKEN SPARKLE_PRIVATE_KEY; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is not set"; exit 1; }
+          done
+
+      - name: Install tools
+        run: brew install xcodegen create-dmg
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Resolve Swift packages
+        run: >
+          xcodebuild -resolvePackageDependencies
+          -project Daydreamer.xcodeproj
+          -scheme Daydreamer
+          -clonedSourcePackagesDirPath build/SourcePackages
+
+      - name: Import signing certificate
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          CERTIFICATE="$RUNNER_TEMP/certificate.p12"
+          KEYCHAIN="$RUNNER_TEMP/app-signing.keychain-db"
+          printf '%s' "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o "$CERTIFICATE"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$CERTIFICATE" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          rm "$CERTIFICATE"
+          # Let codesign use the key without asking.
+          security set-key-partition-list -S apple-tool:,apple:,codesign: \
+            -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+
+      - name: Archive
+        run: |
+          mkdir -p build/export build/releases
+          xcodebuild archive \
+            -project Daydreamer.xcodeproj \
+            -scheme Daydreamer \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/Daydreamer.xcarchive \
+            -clonedSourcePackagesDirPath build/SourcePackages \
+            -quiet \
+            MARKETING_VERSION="$BUNDLE_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUNDLE_VERSION" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="$SIGN_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            ENABLE_HARDENED_RUNTIME=YES \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO
+          ditto "build/Daydreamer.xcarchive/Products/Applications/$APP_NAME.app" "$APP"
+
+          ARCHITECTURES="$(lipo -info "$APP/Contents/MacOS/$APP_NAME")"
+          echo "$ARCHITECTURES"
+          [[ "$ARCHITECTURES" == *arm64* && "$ARCHITECTURES" == *x86_64* ]] \
+            || { echo "::error::Not a universal binary"; exit 1; }
+
+      # Sparkle comes signed by its own developers, which notarization rejects. Innermost code goes first.
+      - name: Sign
+        run: |
+          SIGN=(codesign --force --sign "$SIGN_ID" --options runtime --timestamp)
+          SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+
+          find "$SPARKLE" -type f -perm +111 \
+            \( -name Autoupdate -o -name Updater -o -name Downloader -o -name Installer \) -print0 |
+            xargs -0 -n 1 "${SIGN[@]}" --preserve-metadata=entitlements
+          find "$SPARKLE" -type d -name '*.xpc' -print0 |
+            xargs -0 -n 1 "${SIGN[@]}" --preserve-metadata=entitlements
+          find "$SPARKLE" -type d -name Updater.app -print0 |
+            xargs -0 -n 1 "${SIGN[@]}" --preserve-metadata=entitlements
+          "${SIGN[@]}" "$SPARKLE"
+          "${SIGN[@]}" --entitlements Daydreamer/Daydreamer.entitlements "$APP"
+
+          codesign --verify --deep --strict --verbose=2 "$APP"
+
+      - name: Write notarization script
+        run: |
+          cat > "$RUNNER_TEMP/notarize.sh" << 'SCRIPT'
+          # Usage: notarize.sh <file to submit> <app or DMG to staple>
+          set -euo pipefail
+          ACCOUNT=(--apple-id "$APPLE_ID" --password "$NOTARIZE_PASSWORD" --team-id "$APPLE_TEAM_ID")
+          RESULT="$(xcrun notarytool submit "$1" "${ACCOUNT[@]}" --wait --output-format json)" || true
+          echo "$RESULT"
+          if [ "$(jq -r .status <<< "$RESULT")" != Accepted ]; then
+            echo "::error::Notarization of $1 failed"
+            xcrun notarytool log "$(jq -r .id <<< "$RESULT")" "${ACCOUNT[@]}" || true
+            exit 1
+          fi
+          # The ticket can take a moment to become available.
+          for attempt in 1 2 3 4 5; do
+            if xcrun stapler staple "$2" && xcrun stapler validate "$2"; then exit 0; fi
+            echo "Stapling attempt $attempt failed"
+            sleep 15
+          done
+          exit 1
+          SCRIPT
+
+      - name: Notarize app
+        run: |
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/notarize.zip"
+          bash "$RUNNER_TEMP/notarize.sh" "$RUNNER_TEMP/notarize.zip" "$APP"
+          spctl --assess --type execute --verbose=2 "$APP"
+
+      - name: Create ZIP and DMG
+        run: |
+          ditto -c -k --keepParent "$APP" "$ZIP"
+          create-dmg \
+            --volname "$APP_NAME" \
+            --window-pos 200 120 \
+            --window-size 660 400 \
+            --icon-size 128 \
+            --icon "$APP_NAME.app" 180 180 \
+            --app-drop-link 480 180 \
+            --hide-extension "$APP_NAME.app" \
+            --no-internet-enable \
+            "$DMG" "$APP"
+          codesign --force --sign "$SIGN_ID" --timestamp "$DMG"
+
+      - name: Notarize DMG
+        run: |
+          bash "$RUNNER_TEMP/notarize.sh" "$DMG" "$DMG"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+
+      - name: Delete keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Daydreamer-${{ env.VERSION }}
+          path: build/releases/*
+          if-no-files-found: error
+
+      - name: Create GitHub release
+        if: github.event_name == 'push' || inputs.create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          name: Daydreamer v${{ env.VERSION }}
+          draft: ${{ github.event_name != 'push' }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            ${{ env.DMG }}
+            ${{ env.ZIP }}
+
+      # The action can only put text before generated notes, so add this afterwards.
+      - name: Add More Mac Apps to the release notes
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "v$VERSION" --json body --jq .body > "$RUNNER_TEMP/generated-notes.md"
+          python3 scripts/generate_sparkle_appcast.py --release-body \
+            --notes-file "$RUNNER_TEMP/generated-notes.md" > "$RUNNER_TEMP/release-body.md"
+          gh release edit "v$VERSION" --notes-file "$RUNNER_TEMP/release-body.md"
+
+      - name: Update Homebrew tap
+        if: github.event_name == 'push'
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          SHA256="$(shasum -a 256 "$DMG" | cut -d ' ' -f 1)"
+          git clone --depth 1 "https://x-access-token:$HOMEBREW_TAP_TOKEN@github.com/lzhgus/homebrew-tap.git" \
+            "$RUNNER_TEMP/homebrew-tap"
+          cd "$RUNNER_TEMP/homebrew-tap"
+          mkdir -p Casks
+
+          cat > Casks/daydreamer.rb << CASK
+          cask "daydreamer" do
+            version "$VERSION"
+            sha256 "$SHA256"
+
+            url "https://github.com/lzhgus/daydreamer/releases/download/v#{version}/Daydreamer-#{version}.dmg"
+            name "Daydreamer"
+            desc "Eye-care breaks and focus suite"
+            homepage "https://github.com/lzhgus/daydreamer"
+
+            livecheck do
+              url "https://lzhgus.github.io/daydreamer/appcast.xml"
+              strategy :sparkle, &:short_version
+            end
+
+            auto_updates true
+            depends_on macos: ">= :sonoma"
+
+            app "Daydreamer.app"
+
+            uninstall quit: "com.awesomemacapp.daydreamer"
+
+            zap trash: [
+              "~/Library/Application Support/Daydreamer",
+              "~/Library/Caches/com.awesomemacapp.daydreamer",
+              "~/Library/HTTPStorages/com.awesomemacapp.daydreamer",
+              "~/Library/Preferences/com.awesomemacapp.daydreamer.plist",
+            ]
+          end
+          CASK
+          ruby -c Casks/daydreamer.rb
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Casks/daydreamer.rb
+          git diff --cached --quiet || git commit -m "Update Daydreamer to v$VERSION"
+          git push
+
+      - name: Update Sparkle appcast
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          SIGNATURE="$(printf '%s' "$SPARKLE_PRIVATE_KEY" |
+            build/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update --ed-key-file - -p "$DMG")"
+
+          NOTES="$RUNNER_TEMP/appcast-notes.md"
+          gh release view "v$VERSION" --json body --jq .body > "$NOTES" \
+            || echo "::warning::Release notes unavailable, using the default text"
+
+          # The first release creates the branch.
+          PAGES="$RUNNER_TEMP/gh-pages"
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add -B gh-pages "$PAGES" FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages "$PAGES"
+            touch "$PAGES/.nojekyll"
+          fi
+
+          python3 scripts/generate_sparkle_appcast.py \
+            --output "$PAGES/appcast.xml" \
+            --version "$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")" \
+            --build "$(plutil -extract CFBundleVersion raw "$APP/Contents/Info.plist")" \
+            --min-system-version "14.0" \
+            --dmg-url "https://github.com/lzhgus/daydreamer/releases/download/v$VERSION/Daydreamer-$VERSION.dmg" \
+            --ed-signature "$SIGNATURE" \
+            --length "$(stat -f %z "$DMG")" \
+            --pub-date "$(LC_ALL=C date -R)" \
+            --notes-file "$NOTES"
+
+          cd "$PAGES"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Update appcast for v$VERSION"
+          git push origin gh-pages
