@@ -16,13 +16,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = QuoteProvider.shared
         _ = MusicProvider.shared
 
-        // Sparkle shows an error alert if started without a feed, so only distributions
-        // that add SUFeedURL to Info.plist get auto-updates.
-        if Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil {
+        #if !DEBUG
+        // Sparkle shows an error alert if started without a feed or key, for example in a fork that removed them.
+        let isUpdaterConfigured = ["SUFeedURL", "SUPublicEDKey"].allSatisfy {
+            (Bundle.main.object(forInfoDictionaryKey: $0) as? String)?.isEmpty == false
+        }
+        if isUpdaterConfigured {
             updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
         }
+        #endif
 
-        coordinator.start()
+        coordinator.start(onCheckForUpdates: updaterController.map { updater in { updater.checkForUpdates(nil) } })
     }
 
     func applicationWillTerminate(_ notification: Notification) {

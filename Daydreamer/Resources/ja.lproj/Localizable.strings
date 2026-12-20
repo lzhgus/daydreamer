@@ -182,6 +182,7 @@
 "Startup" = "起動";
 "Launch at login" = "ログイン時に起動";
 "Language" = "Language / 言語";
+"Check for Updates..." = "アップデートを確認…";
 "Menu Bar" = "メニューバー";
 "Display" = "表示";
 "Icon only" = "アイコンのみ";

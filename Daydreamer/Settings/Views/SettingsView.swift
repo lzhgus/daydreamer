@@ -38,6 +38,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     let onPreviewBreak: () -> Void
+    var onCheckForUpdates: (() -> Void)?
     var paperController: PaperController?
     @State var selectedTab: SettingsTab = .general
     @Namespace private var selection
@@ -115,7 +116,7 @@ struct SettingsView: View {
     @ViewBuilder
     private var detailContent: some View {
         switch selectedTab {
-        case .general: GeneralSettingsView()
+        case .general: GeneralSettingsView(onCheckForUpdates: onCheckForUpdates)
         case .breakSchedule: BreakScheduleSettingsView()
         case .focusOn: FocusOnSettingsView()
         case .paper: PaperSettingsView(paperController: paperController)

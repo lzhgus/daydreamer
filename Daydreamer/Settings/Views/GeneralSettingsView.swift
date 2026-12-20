@@ -4,6 +4,8 @@ import KeyboardShortcuts
 import ServiceManagement
 
 struct GeneralSettingsView: View {
+    /// Nil in builds that don't update themselves.
+    var onCheckForUpdates: (() -> Void)?
     @Default(.launchAtLogin) var launchAtLogin
     @Default(.appLanguage) var appLanguage
     @Default(.menuBarDisplayOption) var menuBarDisplay
@@ -23,6 +25,11 @@ struct GeneralSettingsView: View {
                     }
                 Picker(L10n.string("Language"), selection: $appLanguage) {
                     ForEach(AppLanguage.allCases, id: \.self) { Text($0.displayName).tag($0) }
+                }
+            }
+            if let onCheckForUpdates {
+                Section {
+                    Button(L10n.string("Check for Updates..."), action: onCheckForUpdates)
                 }
             }
             Section(L10n.string("Menu Bar")) {
