@@ -18,6 +18,7 @@ struct SmartPauseSettingsView: View {
     @Default(.idleThreshold) var idleThreshold
     @Default(.idleResetThreshold) var idleResetThreshold
     @Default(.idleAskOnReturn) var askOnReturn
+    @Default(.smartIdleReadingDetection) var detectsReading
 
     @State private var calendarStatus = CalendarAccess.status
 
@@ -48,6 +49,9 @@ struct SmartPauseSettingsView: View {
                 }
             }
             idleSection
+            Section(L10n.string("Focus Filter")) {
+                caption(L10n.string("To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters."))
+            }
         }
         .formStyle(.grouped)
         .navigationTitle(L10n.string("Smart Pause"))
@@ -144,6 +148,10 @@ struct SmartPauseSettingsView: View {
                     Text(L10n.duration(120)).tag(TimeInterval(120))
                     Text(L10n.duration(300)).tag(TimeInterval(300))
                     Text(L10n.duration(600)).tag(TimeInterval(600))
+                }
+                Toggle(L10n.string("Wait longer while I'm reading"), isOn: $detectsReading)
+                if detectsReading {
+                    caption(L10n.string("If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most."))
                 }
                 Picker(L10n.string("Count as a natural break after"), selection: $idleResetThreshold) {
                     Text(L10n.duration(180)).tag(TimeInterval(180))

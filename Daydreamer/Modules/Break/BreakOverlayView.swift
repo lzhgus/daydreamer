@@ -14,6 +14,8 @@ struct BreakOverlayView: View {
 
     // Quote picked once when the view appears (not on every re-render)
     @State private var currentQuote: Quote?
+    /// Kept from the start of the break, so it doesn't change while the screen fades out.
+    @State private var plannedTitle: String?
     @State private var hasAppeared = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -22,6 +24,7 @@ struct BreakOverlayView: View {
     }
 
     private var breakTitle: String {
+        if let plannedTitle { return plannedTitle }
         let custom = Defaults[.breakMessageMode] == .custom ? Defaults[.customBreakTitle] : ""
         return custom.isEmpty ? L10n.string("Time to daydream") : custom
     }
@@ -126,6 +129,7 @@ struct BreakOverlayView: View {
         }
         .environment(\.colorScheme, .dark)
         .onAppear {
+            plannedTitle = appState.activeBreakTitle
             pickQuoteIfNeeded()
             hasAppeared = true
         }
@@ -212,7 +216,7 @@ struct BreakOverlayView: View {
     }
 
     private func pickQuoteIfNeeded() {
-        if Defaults[.breakMessageMode] == .randomQuote && currentQuote == nil {
+        if Defaults[.breakMessageMode] == .randomQuote && currentQuote == nil && appState.activeBreakTitle == nil {
             currentQuote = QuoteProvider.shared.randomQuote()
         }
     }

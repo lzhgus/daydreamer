@@ -15,8 +15,15 @@ enum OfflineReason {
 final class MainTimerService {
     /// Longest a due break may be held back by `delayWhileTyping`.
     static let maxInputDelay: TimeInterval = 60
+    /// How long after its planned time a planned break may take to start before a regular one does.
+    private static let plannedBreakLeeway: TimeInterval = 5
 
     var preBreakAdvanceSeconds: TimeInterval = 60
+
+    /// When a planned break starts that is close enough to the given time to replace a regular one.
+    var upcomingPlannedBreak: ((_ date: Date, _ workDuration: TimeInterval) -> Date?)?
+    /// The regular break is left out in favor of a planned one at this time.
+    private var awaitedPlannedBreak: Date?
 
     private let appState: AppState
     private let eventBus: EventBus
@@ -76,6 +83,16 @@ final class MainTimerService {
 
     var isOffline: Bool { offlineSince != nil }
 
+    /// Whether the current countdown leads up to a planned break, which its scheduler will start.
+    var isAwaitingPlannedBreak: Bool {
+        awaitedPlannedBreak.map { now() < $0.addingTimeInterval(Self.plannedBreakLeeway) } ?? false
+    }
+
+    /// Locked, asleep or idle.
+    var isUserAway: Bool {
+        isOffline || idlePeriod != nil || [.idle, .screenLock].contains(appState.currentActivity?.type)
+    }
+
     /// Whether the user is presumably looking at the screen: working, or paused for something
     /// they are watching or doing, but not idle, locked, asleep or on a break.
     var isUserAtScreen: Bool {
@@ -98,6 +115,7 @@ final class MainTimerService {
         idlePeriod = nil
         appState.lastIdleDecision = nil
         appState.isRunning = false
+        appState.activeBreakTitle = nil
         appState.timerState = .stopped
     }
 
@@ -118,11 +136,14 @@ final class MainTimerService {
         eventBus.send(AppEvent.resumed)
     }
 
-    func startBreakNow() {
+    /// Without a custom duration, the break is as long as the schedule says.
+    func startBreakNow(customDuration: TimeInterval? = nil, title: String? = nil) {
         guard !appState.isOnBreak else { return }
         idlePeriod = nil
+        awaitedPlannedBreak = nil
         appState.lastIdleDecision = nil
-        currentBreakDuration = config.breakDuration(forCount: appState.breakCount + 1)
+        appState.activeBreakTitle = title
+        currentBreakDuration = customDuration ?? config.breakDuration(forCount: appState.breakCount + 1)
         targetDate = now().addingTimeInterval(currentBreakDuration)
         appState.elapsedInBreak = 0
         appState.timerState = .onBreak(remaining: currentBreakDuration)
@@ -144,6 +165,7 @@ final class MainTimerService {
         guard appState.isWorking else { return }
         // The break may already be overdue (delayWhileTyping), so never add to a past date.
         targetDate = max(targetDate, workClock).addingTimeInterval(seconds)
+        awaitedPlannedBreak?.addTimeInterval(seconds)
         snoozedAdvance = seconds / 2
         appState.timerState = .working(remaining: remainingWork)
         eventBus.send(AppEvent.breakPostponed(by: seconds))
@@ -200,6 +222,7 @@ final class MainTimerService {
             // Still paused (e.g. smart pause cooldown) — resume() will start a full cycle.
             pausedWorkRemaining = config.workDuration
             snoozedAdvance = nil
+            awaitedPlannedBreak = nil
         }
         eventBus.send(AppEvent.naturalBreakTaken)
     }
@@ -308,8 +331,14 @@ final class MainTimerService {
     }
 
     private func workTick() {
+        if remainingWork <= reminderAdvance, !isAwaitingPlannedBreak,
+           let planned = upcomingPlannedBreak?(now(), config.workDuration) {
+            // Before the reminder appears, so there is only one for both breaks.
+            awaitedPlannedBreak = planned
+            targetDate = planned
+        }
         let remaining = remainingWork
-        if remaining <= 0 && !shouldDelayForInput {
+        if remaining <= 0 && !isAwaitingPlannedBreak && !shouldDelayForInput {
             startBreakNow()
             return
         }
@@ -333,6 +362,7 @@ final class MainTimerService {
 
     private func endBreak(_ event: AppEvent) {
         appState.breakCount += 1
+        appState.activeBreakTitle = nil
         eventBus.send(event)
         if offlineSince != nil {
             offlineSince = now()
@@ -343,6 +373,7 @@ final class MainTimerService {
 
     private func beginWork() {
         snoozedAdvance = nil
+        awaitedPlannedBreak = nil
         appState.lastIdleDecision = nil
         workStartedAt = now()
         targetDate = workClock.addingTimeInterval(config.workDuration)

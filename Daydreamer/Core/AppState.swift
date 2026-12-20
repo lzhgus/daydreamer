@@ -56,6 +56,8 @@ final class AppState: ObservableObject {
     /// Seconds since the last completed break. Updated by timer.
     @Published var timeSinceLastBreak: TimeInterval = 0
     @Published var lastIdleDecision: LastIdleDecision?
+    /// Title of the planned break in progress. Nil during regular breaks.
+    @Published var activeBreakTitle: String?
 
     var isOnBreak: Bool {
         if case .onBreak = timerState { return true }
@@ -66,6 +68,14 @@ final class AppState: ObservableObject {
         if case .paused(reason: .officeHours) = timerState { return true }
         return false
     }
+
+    var isPausedForFocusFilter: Bool {
+        if case .paused(reason: .focusFilter) = timerState { return true }
+        return false
+    }
+
+    /// Paused by a schedule or Focus rather than by what the user is doing, so activities aren't monitored.
+    var isSuspended: Bool { isPausedForOfficeHours || isPausedForFocusFilter }
 
     var isWorking: Bool {
         if case .working = timerState { return true }

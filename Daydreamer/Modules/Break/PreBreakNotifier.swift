@@ -13,12 +13,15 @@ final class PreBreakNotifier {
     private let viewModel = PreBreakViewModel()
     /// When the user clicks X, suppress re-showing until next work cycle.
     private var dismissedByUser = false
+    let edgeGlow = ScreenEdgeGlowOverlay()
+    let mouseHugger = MouseHuggerOverlay()
 
     /// Show the reminder, or update its countdown if already visible.
     /// Returns true only when it newly appeared, so callers can play a sound once.
     @discardableResult
     func show(countdown: Int, timeSinceBreak: TimeInterval = 0) -> Bool {
         if dismissedByUser { return false }
+        updateCues(countdown: countdown)
 
         viewModel.countdown = countdown
         viewModel.timeSinceBreak = Int(timeSinceBreak / 60)
@@ -37,6 +40,23 @@ final class PreBreakNotifier {
     func dismiss() {
         window?.close()
         window = nil
+        edgeGlow.hide()
+        mouseHugger.hide()
+    }
+
+    /// Gentle hints in the last seconds, for when the reminder itself goes unnoticed.
+    private func updateCues(countdown: Int) {
+        if Defaults[.preBreakEdgeGlowEnabled] && countdown <= ScreenEdgeGlowOverlay.leadTime {
+            edgeGlow.show()
+        } else {
+            edgeGlow.hide()
+        }
+        // Not at 0, where typing may hold the break back for a while.
+        if Defaults[.preBreakMouseHuggerEnabled] && (1...MouseHuggerOverlay.leadTime).contains(countdown) {
+            mouseHugger.show(seconds: countdown)
+        } else {
+            mouseHugger.hide()
+        }
     }
 
     func dismissByUser() {

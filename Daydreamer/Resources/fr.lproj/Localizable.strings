@@ -50,6 +50,7 @@
 "until your next break" = "avant la prochaine pause";
 "left in this break" = "avant la fin de la pause";
 "Outside office hours" = "En dehors des heures de travail";
+"Paused by Focus" = "En pause (mode Concentration)";
 "Timer paused" = "Minuteur en pause";
 "Ignore till next break" = "Ignorer jusqu’à la prochaine pause";
 "Daydreamer is off" = "Daydreamer est arrêté";
@@ -206,6 +207,14 @@
 "Every" = "Toutes les";
 "Every %lld breaks" = "Toutes les %lld pauses";
 "Duration" = "Durée";
+"Planned Breaks" = "Pauses planifiées";
+"Planned break" = "Pause planifiée";
+"Breaks at a fixed time, such as lunch. A regular break due shortly before is left out." = "Pauses à heure fixe, comme le déjeuner. Une pause normale prévue juste avant est omise.";
+"Add Planned Break" = "Ajouter une pause planifiée";
+"Time" = "Heure";
+"Repeat" = "Répéter";
+"Every day" = "Tous les jours";
+"Weekdays" = "Du lundi au vendredi";
 "Break Skip Difficulty" = "Difficulté pour ignorer une pause";
 "Difficulty" = "Difficulté";
 "Easy — Skip freely" = "Facile — Ignorer librement";
@@ -227,6 +236,8 @@
 "Show reminder" = "Afficher le rappel";
 "%@ before" = "%@ avant";
 "Play a sound when the reminder appears" = "Émettre un son à l’affichage du rappel";
+"Glow at the screen edges in the last seconds" = "Illuminer les bords de l’écran dans les dernières secondes";
+"Show a countdown next to the pointer" = "Afficher un compte à rebours près du pointeur";
 
 /* Settings: Focus */
 "Enable Focus On" = "Activer Concentration";
@@ -330,9 +341,13 @@
 "Idle Detection" = "Détection d’inactivité";
 "Pause when I step away" = "Mettre en pause quand je m’absente";
 "Pause after" = "Mettre en pause après";
+"Wait longer while I'm reading" = "Attendre plus longtemps quand je lis";
+"If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most." = "Si vous faites seulement défiler de temps en temps, la pause attend jusqu’à deux fois plus longtemps, 5 minutes au maximum.";
 "Count as a natural break after" = "Comptabiliser comme pause naturelle après";
 "Tell me what happened when I return, with an undo button" = "M’expliquer ce qui s’est passé à mon retour, avec un bouton Annuler";
 "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "Après une courte absence, le minuteur reprend où il s’était arrêté. Une absence plus courte qu’une pause n’est jamais comptabilisée comme une pause.";
+"Focus Filter" = "Filtre de concentration";
+"To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters." = "Pour mettre en pause ou lancer Daydreamer avec un mode de concentration, ajoutez-le dans Réglages Système → Concentration → Filtres de concentration.";
 
 /* Settings: Wellness */
 "Nudges" = "Rappels";
@@ -406,6 +421,11 @@
 "Turns dimming of background windows on or off." = "Active ou désactive l’atténuation des fenêtres en arrière-plan.";
 "Get Today's Eye Health Summary" = "Obtenir le résumé visuel du jour";
 "Returns today's screen time, breaks and Screen Score." = "Renvoie le temps d’écran, les pauses et le score visuel du jour.";
+"Set Daydreamer Behavior" = "Définir le comportement de Daydreamer";
+"Pauses or runs Daydreamer while this Focus is on." = "Met en pause ou lance Daydreamer pendant ce mode de concentration.";
+"No change" = "Aucun changement";
+"Pause Daydreamer" = "Mettre Daydreamer en pause";
+"Run Daydreamer" = "Lancer Daydreamer";
 "Start or Stop" = "Démarrer ou arrêter";
 "Toggle Paper" = "Activer ou désactiver Papier";
 "Toggle Focus" = "Activer ou désactiver Attention";

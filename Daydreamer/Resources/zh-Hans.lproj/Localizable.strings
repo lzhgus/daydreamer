@@ -50,6 +50,7 @@
 "until your next break" = "后开始下次休息";
 "left in this break" = "后结束本次休息";
 "Outside office hours" = "不在工作时段";
+"Paused by Focus" = "已由专注模式暂停";
 "Timer paused" = "计时已暂停";
 "Ignore till next break" = "忽略至下次休息";
 "Daydreamer is off" = "Daydreamer 已停止";
@@ -206,6 +207,14 @@
 "Every" = "间隔";
 "Every %lld breaks" = "每 %lld 次休息";
 "Duration" = "时长";
+"Planned Breaks" = "定时休息";
+"Planned break" = "定时休息";
+"Breaks at a fixed time, such as lunch. A regular break due shortly before is left out." = "在固定时间休息，例如午餐。临近时的常规休息会自动省去。";
+"Add Planned Break" = "添加定时休息";
+"Time" = "时间";
+"Repeat" = "重复";
+"Every day" = "每天";
+"Weekdays" = "周一至周五";
 "Break Skip Difficulty" = "跳过难度";
 "Difficulty" = "难度";
 "Easy — Skip freely" = "轻松 — 随时可跳过";
@@ -227,6 +236,8 @@
 "Show reminder" = "预告时间";
 "%@ before" = "提前 %@";
 "Play a sound when the reminder appears" = "预告出现时播放提示音";
+"Glow at the screen edges in the last seconds" = "最后几秒屏幕边缘泛起微光";
+"Show a countdown next to the pointer" = "在指针旁显示倒计时";
 
 /* Settings: Focus */
 "Enable Focus On" = "启用专注暗化";
@@ -330,9 +341,13 @@
 "Idle Detection" = "离开检测";
 "Pause when I step away" = "离开时暂停";
 "Pause after" = "离开多久后暂停";
+"Wait longer while I'm reading" = "阅读时延长等待";
+"If you only scroll now and then, the pause comes up to twice as late, after 5 minutes at most." = "如果只是偶尔滚动，暂停前的等待时间最多延长一倍，且不超过 5 分钟。";
 "Count as a natural break after" = "离开多久后计为自然休息";
 "Tell me what happened when I return, with an undo button" = "回来时告诉我如何计时，并可撤销";
 "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "离开时间较短时，计时会从暂停处继续。短于休息时长的离开不会计为休息。";
+"Focus Filter" = "专注模式过滤条件";
+"To pause or run Daydreamer while a Focus is on, add Daydreamer under System Settings → Focus → Focus Filters." = "要在专注模式开启时暂停或运行 Daydreamer，请前往“系统设置 → 专注模式 → 专注模式过滤条件”添加 Daydreamer。";
 
 /* Settings: Wellness */
 "Nudges" = "微提醒";
@@ -406,6 +421,11 @@
 "Turns dimming of background windows on or off." = "打开或关闭后台窗口暗化。";
 "Get Today's Eye Health Summary" = "获取今日用眼小结";
 "Returns today's screen time, breaks and Screen Score." = "返回今天的屏幕使用时间、休息次数和用眼评分。";
+"Set Daydreamer Behavior" = "设置 Daydreamer 行为";
+"Pauses or runs Daydreamer while this Focus is on." = "在此专注模式开启时暂停或运行 Daydreamer。";
+"No change" = "不更改";
+"Pause Daydreamer" = "暂停 Daydreamer";
+"Run Daydreamer" = "运行 Daydreamer";
 "Start or Stop" = "开始或停止";
 "Toggle Paper" = "开关纸纹";
 "Toggle Focus" = "开关专注暗化";

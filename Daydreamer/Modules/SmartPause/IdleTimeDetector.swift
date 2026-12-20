@@ -11,9 +11,26 @@ final class IdleTimeDetector: ActivityDetector {
     }
     @Published private var currentActivity: DetectedActivity?
     var threshold: TimeInterval = 120
+    /// Allow more time while the user seems to be reading.
+    var detectsReading = false
     private var timer: Timer?
+    private var readingRhythm: ReadingRhythmClassifier?
+    private let now: () -> Date
+    private let idleTime: () -> TimeInterval
+    private let inputCounts: () -> InputEventCounts
+
+    init(
+        now: @escaping () -> Date = Date.init,
+        idleTime: @escaping () -> TimeInterval = IdleTimeDetector.systemIdleTime,
+        inputCounts: @escaping () -> InputEventCounts = InputEventCounts.currentSystemCounts
+    ) {
+        self.now = now
+        self.idleTime = idleTime
+        self.inputCounts = inputCounts
+    }
 
     func start() {
+        readingRhythm = detectsReading ? ReadingRhythmClassifier(idleThreshold: threshold, now: now, counts: inputCounts) : nil
         checkNow()
         timer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: true) { [weak self] _ in
             self?.checkNow()
@@ -28,12 +45,14 @@ final class IdleTimeDetector: ActivityDetector {
         currentActivity = nil
     }
 
-    private func checkNow() {
-        let idle = Self.systemIdleTime()
+    /// Called every few seconds by the timer, and directly by tests.
+    func checkNow() {
+        let idle = idleTime()
         idleSeconds = idle
-        isIdle = idle >= threshold
+        let isReading = readingRhythm?.update() == .calmReading
+        isIdle = idle >= (isReading ? ReadingRhythmClassifier.readingThreshold(for: threshold) : threshold)
         if isIdle && currentActivity == nil {
-            currentActivity = DetectedActivity(type: .idle, appName: nil, startedAt: Date(timeIntervalSinceNow: -idle))
+            currentActivity = DetectedActivity(type: .idle, appName: nil, startedAt: now().addingTimeInterval(-idle))
         } else if !isIdle && currentActivity != nil {
             currentActivity = nil
         }

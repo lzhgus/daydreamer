@@ -27,7 +27,7 @@ A new automation command goes into `AppCommandRouter` first. Then expose it in `
 
 ## Text and translations
 
-Daydreamer is in English and Simplified Chinese. Show text with `L10n.string("English text")` or `L10n.format("%lld breaks", count)`, and add it to `Localizable.strings` in both `en.lproj` and `zh-Hans.lproj`. The tests fail if a translation is missing.
+Daydreamer is in six languages: English (`en`), Simplified Chinese (`zh-Hans`), Japanese (`ja`), Korean (`ko`), Spanish (`es`) and French (`fr`). Show text with `L10n.string("English text")` or `L10n.format("%lld breaks", count)`, and add it to `Localizable.strings` in all six `.lproj` folders. The tests fail if a translation is missing.
 
 ## Pull requests
 

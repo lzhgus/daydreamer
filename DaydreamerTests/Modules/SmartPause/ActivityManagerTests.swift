@@ -9,7 +9,8 @@ final class ActivityManagerTests: XCTestCase {
         var activityPublisher: AnyPublisher<DetectedActivity?, Never> { subject.eraseToAnyPublisher() }
 
         init(_ type: ActivityType) { activityType = type }
-        func start() {}
+        private(set) var startCount = 0
+        func start() { startCount += 1 }
         func stop() {}
 
         func set(active: Bool, since: Date = Date()) {
@@ -48,6 +49,17 @@ final class ActivityManagerTests: XCTestCase {
         let flushed = expectation(description: "main queue flushed")
         DispatchQueue.main.async { flushed.fulfill() }
         wait(for: [flushed], timeout: 5)
+    }
+
+    func test_start_whileRunning_doesNothing() {
+        let video = FakeDetector(.videoPlayback)
+        detectors = [video]
+        manager.start()
+        manager.start()
+        XCTAssertEqual(video.startCount, 1)
+        manager.stop()
+        manager.start()
+        XCTAssertEqual(video.startCount, 2)
     }
 
     func test_activity_pausesTimer() {
