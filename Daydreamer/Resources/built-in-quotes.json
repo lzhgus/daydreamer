@@ -1,0 +1,797 @@
+[
+  {
+    "text": "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+    "translation": "成功不是终点，失败也不是末日，重要的是继续前行的勇气。",
+    "author": "Winston Churchill"
+  },
+  {
+    "text": "The future belongs to those who believe in the beauty of their dreams.",
+    "translation": "未来属于那些相信梦想之美的人。",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "text": "It always seems impossible until it's done.",
+    "translation": "在完成之前，一切看起来都是不可能的。",
+    "author": "Nelson Mandela"
+  },
+  {
+    "text": "Courage is not the absence of fear, but the triumph over it.",
+    "translation": "勇气不是没有恐惧，而是战胜恐惧。",
+    "author": "Nelson Mandela"
+  },
+  {
+    "text": "The only limit to our realization of tomorrow is our doubts of today.",
+    "translation": "实现明天的唯一障碍是我们今天的疑虑。",
+    "author": "Franklin D. Roosevelt"
+  },
+  {
+    "text": "We must accept finite disappointment, but never lose infinite hope.",
+    "translation": "我们必须接受有限的失望，但绝不能失去无限的希望。",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "text": "Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.",
+    "translation": "黑暗无法驱走黑暗，只有光明可以。仇恨无法驱走仇恨，只有爱可以。",
+    "author": "Martin Luther King Jr."
+  },
+  {
+    "text": "In the middle of difficulty lies opportunity.",
+    "translation": "困难之中蕴藏着机会。",
+    "author": "Albert Einstein"
+  },
+  {
+    "text": "Be the change you wish to see in the world.",
+    "translation": "成为你希望在世界上看到的改变。",
+    "author": "Mahatma Gandhi"
+  },
+  {
+    "text": "Believe you can and you're halfway there.",
+    "translation": "相信你能做到，你就已经成功了一半。",
+    "author": "Theodore Roosevelt"
+  },
+  {
+    "text": "It is not the critic who counts; not the man who points out how the strong man stumbles. The credit belongs to the man who is actually in the arena.",
+    "translation": "重要的不是批评者，而是那个真正站在竞技场上的人。",
+    "author": "Theodore Roosevelt"
+  },
+  {
+    "text": "Ask not what your country can do for you; ask what you can do for your country.",
+    "translation": "不要问国家能为你做什么，问你能为国家做什么。",
+    "author": "John F. Kennedy"
+  },
+  {
+    "text": "I have not failed. I've just found 10,000 ways that won't work.",
+    "translation": "我没有失败。我只是找到了一万种行不通的方法。",
+    "author": "Thomas Edison"
+  },
+  {
+    "text": "The only way to do great work is to love what you do.",
+    "translation": "做出伟大工作的唯一方法就是热爱你所做的事。",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "Stay hungry, stay foolish.",
+    "translation": "求知若饥，虚心若愚。",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "You have to be burning with an idea, or a problem, or a wrong that you want to right. If you're not passionate enough from the start, you'll never stick it out.",
+    "translation": "你必须对一个想法充满热情。如果一开始你就不够热情，你永远坚持不下去。",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "Your time is limited, so don't waste it living someone else's life.",
+    "translation": "你的时间有限，不要浪费在过别人的生活上。",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "Imagination is more important than knowledge.",
+    "translation": "想象力比知识更重要。",
+    "author": "Albert Einstein"
+  },
+  {
+    "text": "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+    "translation": "生活就像骑自行车。要保持平衡，你必须不断前进。",
+    "author": "Albert Einstein"
+  },
+  {
+    "text": "Move fast and break things. Unless you are breaking stuff, you are not moving fast enough.",
+    "translation": "快速行动，打破常规。除非你在打破什么，否则你还不够快。",
+    "author": "Mark Zuckerberg"
+  },
+  {
+    "text": "I knew that if I failed I wouldn't regret that, but I knew the one thing I might regret is not trying.",
+    "translation": "我知道如果我失败了我不会后悔，但我知道我唯一可能后悔的事就是没有尝试。",
+    "author": "Jeff Bezos"
+  },
+  {
+    "text": "If you are working on something exciting that you really care about, you don't have to be pushed. The vision pulls you.",
+    "translation": "如果你在做一件让你兴奋且真正在乎的事，你不需要被推动。愿景会拉着你走。",
+    "author": "Steve Jobs"
+  },
+  {
+    "text": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+    "translation": "我们身后和眼前的事物，与我们内在的力量相比都微不足道。",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "text": "Do not go gentle into that good night. Rage, rage against the dying of the light.",
+    "translation": "不要温和地走入那个良夜。怒斥，怒斥光明的消逝。",
+    "author": "Dylan Thomas"
+  },
+  {
+    "text": "What doesn't kill you makes you stronger.",
+    "translation": "那些杀不死你的，终将使你更强大。",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "text": "It does not matter how slowly you go as long as you do not stop.",
+    "translation": "不管你走得多慢都没关系，只要你不停下来。",
+    "author": "Confucius"
+  },
+  {
+    "text": "Our greatest glory is not in never falling, but in rising every time we fall.",
+    "translation": "最大的荣耀不在于从不跌倒，而在于每次跌倒后都能站起来。",
+    "author": "Confucius"
+  },
+  {
+    "text": "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+    "translation": "在一个不断试图把你变成别人的世界里，做自己是最大的成就。",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "text": "It is during our darkest moments that we must focus to see the light.",
+    "translation": "在最黑暗的时刻，我们必须集中注意力去看到光。",
+    "author": "Aristotle"
+  },
+  {
+    "text": "We are what we repeatedly do. Excellence, therefore, is not an act but a habit.",
+    "translation": "我们是我们反复做的事情的总和。因此，卓越不是一种行为，而是一种习惯。",
+    "author": "Aristotle"
+  },
+  {
+    "text": "The unexamined life is not worth living.",
+    "translation": "未经审视的人生不值得过。",
+    "author": "Socrates"
+  },
+  {
+    "text": "He who has a why to live can bear almost any how.",
+    "translation": "一个知道为什么而活的人，可以承受任何一种生活方式。",
+    "author": "Friedrich Nietzsche"
+  },
+  {
+    "text": "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.",
+    "translation": "有两件事是无限的：宇宙和人类的愚蠢。对于宇宙，我还不太确定。",
+    "author": "Albert Einstein"
+  },
+  {
+    "text": "You are never too old to set another goal or to dream a new dream.",
+    "translation": "你永远不会太老以至于不能设立新目标或做新的梦。",
+    "author": "C.S. Lewis"
+  },
+  {
+    "text": "The only impossible journey is the one you never begin.",
+    "translation": "唯一不可能的旅程是你从未开始的旅程。",
+    "author": "Tony Robbins"
+  },
+  {
+    "text": "Everything you've ever wanted is on the other side of fear.",
+    "translation": "你想要的一切都在恐惧的另一面。",
+    "author": "George Addair"
+  },
+  {
+    "text": "I can accept failure, everyone fails at something. But I can't accept not trying.",
+    "translation": "我可以接受失败，但我不能接受不去尝试。",
+    "author": "Michael Jordan"
+  },
+  {
+    "text": "Hard work beats talent when talent doesn't work hard.",
+    "translation": "当天赋不努力时，努力就能战胜天赋。",
+    "author": "Tim Notke / Kevin Durant"
+  },
+  {
+    "text": "It's not whether you get knocked down, it's whether you get up.",
+    "translation": "重要的不是你是否被击倒，而是你是否站起来。",
+    "author": "Vince Lombardi"
+  },
+  {
+    "text": "Strength does not come from winning. Your struggles develop your strengths.",
+    "translation": "力量不是来自胜利。你的挣扎锻造了你的力量。",
+    "author": "Arnold Schwarzenegger"
+  },
+  {
+    "text": "Our deepest fear is not that we are inadequate. Our deepest fear is that we are powerful beyond measure.",
+    "translation": "我们最深的恐惧不是我们不够好，而是我们强大到无法衡量。",
+    "author": "Marianne Williamson"
+  },
+  {
+    "text": "The way to get started is to quit talking and begin doing.",
+    "translation": "开始的方法就是停止空谈，开始行动。",
+    "author": "Walt Disney"
+  },
+  {
+    "text": "All our dreams can come true, if we have the courage to pursue them.",
+    "translation": "如果我们有勇气去追求，所有的梦想都能成真。",
+    "author": "Walt Disney"
+  },
+  {
+    "text": "We know what we are, but know not what we may be.",
+    "translation": "我们知道自己是什么，但不知道自己可能成为什么。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "It is not in the stars to hold our destiny but in ourselves.",
+    "translation": "掌握我们命运的不是星辰，而是我们自己。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "The course of true love never did run smooth.",
+    "translation": "真爱之路从来不会平坦。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "Though she be but little, she is fierce.",
+    "translation": "虽然她很小，但她很凶猛。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "All that glitters is not gold.",
+    "translation": "闪光的不一定都是金子。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "Cowards die many times before their deaths; the valiant never taste of death but once.",
+    "translation": "懦夫在死前已经死了无数次；勇者一生只死一次。",
+    "author": "Shakespeare"
+  },
+  {
+    "text": "The wound is the place where the Light enters you.",
+    "translation": "伤口是光照进来的地方。",
+    "author": "Rumi"
+  },
+  {
+    "text": "No matter what happens, or how bad it seems today, life does go on, and it will be better tomorrow.",
+    "translation": "无论发生什么，无论今天看起来多糟糕，生活都会继续，明天会更好。",
+    "author": "Maya Angelou"
+  },
+  {
+    "text": "I can be changed by what happens to me. But I refuse to be reduced by it.",
+    "translation": "我可以被发生在我身上的事情改变，但我拒绝被它削弱。",
+    "author": "Maya Angelou"
+  },
+  {
+    "text": "Every struggle in your life has shaped you into the person you are today. Be thankful for the hard times, they can only make you stronger.",
+    "translation": "你生命中的每一次挣扎都塑造了今天的你。感谢那些艰难的时光，它们只会让你更强大。",
+    "author": "Keanu Reeves"
+  },
+  {
+    "text": "The practice of forgiveness is our most important contribution to the healing of the world.",
+    "translation": "宽恕的练习是我们对这个世界治愈最重要的贡献。",
+    "author": "Marianne Williamson"
+  },
+  {
+    "text": "Healing is not linear.",
+    "translation": "治愈不是一条直线。",
+    "author": "Unknown"
+  },
+  {
+    "text": "Healing yourself is connected with healing others.",
+    "translation": "治愈自己与治愈他人是相连的。",
+    "author": "Yoko Ono"
+  },
+  {
+    "text": "Everybody has losses. It's unavoidable in life. Sharing our pain is very healing.",
+    "translation": "每个人都有失去。这在生活中不可避免。分享我们的痛苦是非常治愈的。",
+    "author": "Isabel Allende"
+  },
+  {
+    "text": "Healing is a matter of time, but it is sometimes also a matter of opportunity.",
+    "translation": "治愈是时间的事，但有时也是机会的事。",
+    "author": "Hippocrates"
+  },
+  {
+    "text": "The greatest healing therapy is friendship and love.",
+    "translation": "最伟大的治愈疗法是友谊和爱。",
+    "author": "Hubert H. Humphrey"
+  },
+  {
+    "text": "You don't have to control your thoughts. You just have to stop letting them control you.",
+    "translation": "你不必控制你的想法。你只需要不再让它们控制你。",
+    "author": "Dan Millman"
+  },
+  {
+    "text": "You are allowed to be both a masterpiece and a work in progress simultaneously.",
+    "translation": "你可以同时是一件杰作和一件未完成的作品。",
+    "author": "Sophia Bush"
+  },
+  {
+    "text": "You are braver than you believe, stronger than you seem, and smarter than you think.",
+    "translation": "你比你相信的更勇敢，比你看起来的更强大，比你认为的更聪明。",
+    "author": "A.A. Milne"
+  },
+  {
+    "text": "Be yourself; everyone else is already taken.",
+    "translation": "做你自己，因为别人都有人做了。",
+    "author": "Oscar Wilde"
+  },
+  {
+    "text": "To love oneself is the beginning of a lifelong romance.",
+    "translation": "爱自己是一段终身浪漫的开始。",
+    "author": "Oscar Wilde"
+  },
+  {
+    "text": "You are not a drop in the ocean. You are the entire ocean in a drop.",
+    "translation": "你不是大海中的一滴水。你是一滴水中的整个大海。",
+    "author": "Rumi"
+  },
+  {
+    "text": "Talk to yourself like you would to someone you love.",
+    "translation": "像你对你爱的人说话那样和自己说话。",
+    "author": "Brene Brown"
+  },
+  {
+    "text": "Owning our story and loving ourselves through that process is the bravest thing that we'll ever do.",
+    "translation": "拥抱我们的故事并在这个过程中爱自己，是我们所能做的最勇敢的事。",
+    "author": "Brene Brown"
+  },
+  {
+    "text": "Be valuable, not available.",
+    "translation": "做一个有价值的人，而不是随叫随到的人。",
+    "author": "Unknown"
+  },
+  {
+    "text": "This too shall pass.",
+    "translation": "一切都会过去的。",
+    "author": "Persian Proverb"
+  },
+  {
+    "text": "In the depth of winter, I finally learned that within me there lay an invincible summer.",
+    "translation": "在最深的冬天，我终于明白，在我内心深处有一个不可战胜的夏天。",
+    "author": "Albert Camus"
+  },
+  {
+    "text": "Stars can't shine without darkness.",
+    "translation": "没有黑暗，星星就无法闪耀。",
+    "author": "D.H. Sidebottom"
+  },
+  {
+    "text": "The sun is a daily reminder that we too can rise again from the darkness.",
+    "translation": "太阳每天都在提醒我们，我们也可以从黑暗中再次升起。",
+    "author": "S. Ajna"
+  },
+  {
+    "text": "Even the darkest night will end and the sun will rise.",
+    "translation": "即使是最黑暗的夜晚也会结束，太阳终将升起。",
+    "author": "Victor Hugo"
+  },
+  {
+    "text": "After all, tomorrow is another day.",
+    "translation": "毕竟，明天又是新的一天。",
+    "author": "Margaret Mitchell"
+  },
+  {
+    "text": "Life is not about waiting for the storm to pass. It's about learning to dance in the rain.",
+    "translation": "生活不是等待暴风雨过去，而是学会在雨中起舞。",
+    "author": "Vivian Greene"
+  },
+  {
+    "text": "Fall seven times, stand up eight.",
+    "translation": "跌倒七次，站起八次。",
+    "author": "Japanese Proverb"
+  },
+  {
+    "text": "Life flows through you, not toward you.",
+    "translation": "生命流经你，而非流向你。",
+    "author": "Unknown"
+  },
+  {
+    "text": "What we once enjoyed and deeply loved we can never lose, for all that we love deeply becomes part of us.",
+    "translation": "我们曾经享受和深爱的东西永远不会失去，因为我们深爱的一切都成为了我们的一部分。",
+    "author": "Helen Keller"
+  },
+  {
+    "text": "There is nothing more beautiful than someone who goes out of their way to make life beautiful for others.",
+    "translation": "没有什么比一个愿意竭尽全力让别人生活美好的人更美丽的了。",
+    "author": "Mandy Hale"
+  },
+  {
+    "text": "We cannot ignore our pain and feel compassion for it at the same time.",
+    "translation": "我们不能忽视我们的痛苦，同时又对它感到怜悯。",
+    "author": "Brene Brown"
+  },
+  {
+    "text": "Our prime purpose in this life is to help others. And if you can't help them, at least don't hurt them.",
+    "translation": "我们此生的首要目的是帮助他人。如果你不能帮助他们，至少不要伤害他们。",
+    "author": "Dalai Lama"
+  },
+  {
+    "text": "Where there is love there is life.",
+    "translation": "有爱的地方就有生命。",
+    "author": "Mahatma Gandhi"
+  },
+  {
+    "text": "The best and most beautiful things in the world cannot be seen or even touched. They must be felt with the heart.",
+    "translation": "世界上最美好的东西是看不到也摸不到的。它们必须用心去感受。",
+    "author": "Helen Keller"
+  },
+  {
+    "text": "I think we dream so we don't have to be apart for so long. If we're in each other's dreams, we can be together all the time.",
+    "translation": "我觉得我们做梦是为了不用分开太久。如果我们在彼此的梦里，就可以一直在一起。",
+    "author": "A.A. Milne"
+  },
+  {
+    "text": "Get busy living, or get busy dying.",
+    "translation": "要么忙于活着，要么忙于死去。",
+    "author": "The Shawshank Redemption"
+  },
+  {
+    "text": "Hope is a good thing, maybe the best of things, and no good thing ever dies.",
+    "translation": "希望是一件好事，也许是最好的事，好事永远不会消逝。",
+    "author": "The Shawshank Redemption"
+  },
+  {
+    "text": "Life is like a box of chocolates. You never know what you're gonna get.",
+    "translation": "生活就像一盒巧克力，你永远不知道下一颗是什么味道。",
+    "author": "Forrest Gump"
+  },
+  {
+    "text": "The world ain't all sunshine and rainbows. It's about how hard you can get hit and keep moving forward.",
+    "translation": "这个世界不全是阳光和彩虹。重要的是你能承受多重的打击并继续前进。",
+    "author": "Rocky Balboa"
+  },
+  {
+    "text": "You want something, go get it. Period.",
+    "translation": "你想要什么，就去争取。就这样。",
+    "author": "The Pursuit of Happyness"
+  },
+  {
+    "text": "Why do we fall? So we can learn to pick ourselves up.",
+    "translation": "我们为什么会跌倒？这样我们才能学会站起来。",
+    "author": "Batman Begins"
+  },
+  {
+    "text": "It's not who I am underneath, but what I do that defines me.",
+    "translation": "定义我的不是我内心深处是谁，而是我做了什么。",
+    "author": "Batman Begins"
+  },
+  {
+    "text": "Carpe diem. Seize the day, boys. Make your lives extraordinary.",
+    "translation": "Carpe diem。抓住这一天，孩子们。让你们的生命非凡。",
+    "author": "Dead Poets Society"
+  },
+  {
+    "text": "Do, or do not. There is no try.",
+    "translation": "做，或者不做。没有尝试。",
+    "author": "Star Wars"
+  },
+  {
+    "text": "To infinity and beyond!",
+    "translation": "飞向宇宙，浩瀚无垠！",
+    "author": "Toy Story"
+  },
+  {
+    "text": "May the Force be with you.",
+    "translation": "愿原力与你同在。",
+    "author": "Star Wars"
+  },
+  {
+    "text": "After all, tomorrow is another day.",
+    "translation": "毕竟，明天又是新的一天。",
+    "author": "Gone with the Wind"
+  },
+  {
+    "text": "There should be no boundaries to human endeavour.",
+    "translation": "人类的努力不应有边界。",
+    "author": "The Theory of Everything"
+  },
+  {
+    "text": "Every passing minute is another chance to turn it all around.",
+    "translation": "每一个过去的分钟都是另一个改变一切的机会。",
+    "author": "Vanilla Sky"
+  },
+  {
+    "text": "Happiness can be found even in the darkest of times, if one only remembers to turn on the light.",
+    "translation": "即使在最黑暗的时刻也能找到幸福，只要记得点亮灯。",
+    "author": "Unknown"
+  },
+  {
+    "text": "It does not do to dwell on dreams and forget to live.",
+    "translation": "沉溺于虚幻的梦想，而忘记现实的生活，是毫无益处的。",
+    "author": "Unknown"
+  },
+  {
+    "text": "Happiness is only real when shared.",
+    "translation": "幸福只有在分享的时候才是真实的。",
+    "author": "Into the Wild"
+  },
+  {
+    "text": "It is only with the heart that one can see rightly; what is essential is invisible to the eye.",
+    "translation": "只有用心才能看清；本质的东西用眼睛是看不到的。",
+    "author": "The Little Prince"
+  },
+  {
+    "text": "All we have to decide is what to do with the time that is given us.",
+    "translation": "我们所要决定的，不过是如何利用上天赐予我们的时间。",
+    "author": "Unknown"
+  },
+  {
+    "text": "Not all those who wander are lost.",
+    "translation": "不是所有迷路的人都迷失了方向。",
+    "author": "J.R.R. Tolkien"
+  },
+  {
+    "text": "You never really understand a person until you consider things from his point of view.",
+    "translation": "你永远无法真正理解一个人，除非你从他的角度去看问题。",
+    "author": "Harper Lee"
+  },
+  {
+    "text": "Anyone can cook.",
+    "translation": "任何人都能烹饪。（引申：任何人都有无限可能）",
+    "author": "Ratatouille"
+  },
+  {
+    "text": "Just keep swimming.",
+    "translation": "继续游就好了。",
+    "author": "Finding Nemo"
+  },
+  {
+    "text": "Ohana means family. Family means nobody gets left behind or forgotten.",
+    "translation": "Ohana是家的意思。家意味着没有人会被抛下或遗忘。",
+    "author": "Lilo & Stitch"
+  },
+  {
+    "text": "Venture outside your comfort zone. The rewards are worth it.",
+    "translation": "走出你的舒适区。回报是值得的。",
+    "author": "Rapunzel"
+  },
+  {
+    "text": "Life's a little bit messy. We all make mistakes.",
+    "translation": "生活有点乱。我们都会犯错。",
+    "author": "Zootopia"
+  },
+  {
+    "text": "I believe anyone can be anything.",
+    "translation": "我相信任何人都可以成为任何事。",
+    "author": "Zootopia"
+  },
+  {
+    "text": "Real life is messy. We all have limitations. We all make mistakes.",
+    "translation": "真实的生活是混乱的。我们都有局限。我们都会犯错。",
+    "author": "Zootopia"
+  },
+  {
+    "text": "In the depth of winter, I finally learned that within me there lay an invincible summer.",
+    "translation": "在最深的冬天，我终于明白，在我内心深处有一个不可战胜的夏天。",
+    "author": "Albert Camus"
+  },
+  {
+    "text": "Perhaps one did not want to be loved so much as to be understood.",
+    "translation": "也许人们想要的不是被爱，而是被理解。",
+    "author": "George Orwell"
+  },
+  {
+    "text": "So we beat on, boats against the current, borne back ceaselessly into the past.",
+    "translation": "于是我们奋力前行，逆水行舟，不断被推回过去。",
+    "author": "F. Scott Fitzgerald"
+  },
+  {
+    "text": "It was the best of times, it was the worst of times.",
+    "translation": "这是最好的时代，这是最坏的时代。",
+    "author": "Charles Dickens"
+  },
+  {
+    "text": "All happy families are alike; each unhappy family is unhappy in its own way.",
+    "translation": "幸福的家庭都是相似的，不幸的家庭各有各的不幸。",
+    "author": "Leo Tolstoy"
+  },
+  {
+    "text": "One must imagine Sisyphus happy.",
+    "translation": "我们必须想象西西弗斯是快乐的。",
+    "author": "Albert Camus"
+  },
+  {
+    "text": "I took the one less traveled by, and that has made all the difference.",
+    "translation": "我选择了那条少有人走的路，从此一切变得不同。",
+    "author": "Robert Frost"
+  },
+  {
+    "text": "To live is the rarest thing in the world. Most people exist, that is all.",
+    "translation": "活着是世界上最稀有的事。大多数人只是存在着，仅此而已。",
+    "author": "Oscar Wilde"
+  },
+  {
+    "text": "And, when you want something, all the universe conspires in helping you to achieve it.",
+    "translation": "当你真心渴望某样东西时，整个宇宙都会联合起来帮你达成。",
+    "author": "Paulo Coelho"
+  },
+  {
+    "text": "There is no greater agony than bearing an untold story inside you.",
+    "translation": "没有比心中藏着一个无法诉说的故事更大的痛苦了。",
+    "author": "Maya Angelou"
+  },
+  {
+    "text": "If you look at what you have in life, you'll always have more.",
+    "translation": "如果你关注你生活中拥有的，你会发现你拥有更多。",
+    "author": "Oprah Winfrey"
+  },
+  {
+    "text": "Time the study pain is temporary, has not learned the pain is lifelong.",
+    "translation": "学习时的苦痛是暂时的，未学到的痛苦是终生的。",
+    "author": "-"
+  },
+  {
+    "text": "Wherever you are, and whatever you do, be in love.",
+    "translation": "无论你在哪里，无论你做什么，都要充满爱。",
+    "author": "-"
+  },
+  {
+    "text": "Courage is resistance to fear, mastery of fear, not absence of fear.",
+    "translation": "勇气是对恐惧的抵抗和掌控，而不是没有恐惧。",
+    "author": "Mark Twain"
+  },
+  {
+    "text": "A ship in harbor is safe, but that is not what ships are built for.",
+    "translation": "停在港口的船是安全的，但那不是造船的目的。",
+    "author": "John A. Shedd"
+  },
+  {
+    "text": "The man who moves a mountain begins by carrying away small stones.",
+    "translation": "移山之人，始于搬走小石头。",
+    "author": "Confucius"
+  },
+  {
+    "text": "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+    "translation": "生命中最大的荣耀不在于从不跌倒，而在于每次跌倒后都能站起来。",
+    "author": "Nelson Mandela"
+  },
+  {
+    "text": "Do one thing every day that scares you.",
+    "translation": "每天做一件让你害怕的事。",
+    "author": "Eleanor Roosevelt"
+  },
+  {
+    "text": "Life is what happens when you're busy making other plans.",
+    "translation": "生活就是你忙于制定其他计划时发生的事。",
+    "author": "John Lennon"
+  },
+  {
+    "text": "In three words I can sum up everything I've learned about life: it goes on.",
+    "translation": "用三个词总结我对生活学到的一切：它继续着。",
+    "author": "Robert Frost"
+  },
+  {
+    "text": "The purpose of life is not to be happy. It is to be useful, to be honorable, to be compassionate.",
+    "translation": "生命的目的不是快乐。而是有用、光荣、有同情心。",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "text": "Life isn't about finding yourself. Life is about creating yourself.",
+    "translation": "人生不是关于找到自己。人生是关于创造自己。",
+    "author": "George Bernard Shaw"
+  },
+  {
+    "text": "The only person you are destined to become is the person you decide to be.",
+    "translation": "你注定要成为的唯一的人，就是你决定成为的那个人。",
+    "author": "Ralph Waldo Emerson"
+  },
+  {
+    "text": "Simplicity is the ultimate sophistication.",
+    "translation": "简约是终极的精致。",
+    "author": "Leonardo da Vinci"
+  },
+  {
+    "text": "The best time to plant a tree was 20 years ago. The second best time is now.",
+    "translation": "种一棵树最好的时间是20年前。其次好的时间是现在。",
+    "author": "Chinese Proverb"
+  },
+  {
+    "text": "Don't count the days, make the days count.",
+    "translation": "不要数日子，让每一天都有价值。",
+    "author": "Muhammad Ali"
+  },
+  {
+    "text": "The meaning of life is to find your gift. The purpose of life is to give it away.",
+    "translation": "生命的意义是找到你的天赋。生命的目的是把它奉献出去。",
+    "author": "Pablo Picasso"
+  },
+  {
+    "text": "Happiness is not something ready-made. It comes from your own actions.",
+    "translation": "幸福不是现成的东西。它来自你自己的行动。",
+    "author": "Dalai Lama"
+  },
+  {
+    "text": "Twenty years from now you will be more disappointed by the things that you didn't do than by the ones you did do.",
+    "translation": "二十年后，你会因为没做过的事而更加失望，而不是因为你做过的事。",
+    "author": "Mark Twain"
+  },
+  {
+    "text": "Go confidently in the direction of your dreams. Live the life you have imagined.",
+    "translation": "自信地朝着你梦想的方向前进。过你想象中的生活。",
+    "author": "Henry David Thoreau"
+  },
+  {
+    "text": "The biggest adventure you can take is to live the life of your dreams.",
+    "translation": "你能经历的最大冒险就是过上你梦想的生活。",
+    "author": "Oprah Winfrey"
+  },
+  {
+    "text": "If you can dream it, you can do it.",
+    "translation": "如果你能梦想到，你就能做到。",
+    "author": "Walt Disney"
+  },
+  {
+    "text": "A journey of a thousand miles begins with a single step.",
+    "translation": "千里之行，始于足下。",
+    "author": "Lao Tzu"
+  },
+  {
+    "text": "The secret of getting ahead is getting started.",
+    "translation": "领先的秘诀就是开始。",
+    "author": "Mark Twain"
+  },
+  {
+    "text": "Don't let yesterday take up too much of today.",
+    "translation": "不要让昨天占据今天太多。",
+    "author": "Will Rogers"
+  },
+  {
+    "text": "If you want to fly, you have to give up the things that weigh you down.",
+    "translation": "如果你想飞，你必须放弃那些让你沉重的东西。",
+    "author": "Toni Morrison"
+  },
+  {
+    "text": "Stars can not shine without darkness.",
+    "translation": "没有黑暗，星星无法闪耀。",
+    "author": "-"
+  },
+  {
+    "text": "You were born with wings, why prefer to crawl through life?",
+    "translation": "你生来就有翅膀，为什么偏偏选择匍匐前行？",
+    "author": "Rumi"
+  },
+  {
+    "text": "Rock bottom became the solid foundation on which I rebuilt my life.",
+    "translation": "人生的谷底成为了我重建生活的坚实基础。",
+    "author": "J.K. Rowling"
+  },
+  {
+    "text": "One day, in retrospect, the years of struggle will strike you as the most beautiful.",
+    "translation": "有一天，当你回首往事，那些挣扎的岁月会成为你眼中最美丽的时光。",
+    "author": "Sigmund Freud"
+  },
+  {
+    "text": "Ring the bells that still can ring. Forget your perfect offering. There is a crack in everything. That's how the light gets in.",
+    "translation": "敲响那些还能响的钟。忘掉你完美的供品。万物皆有裂痕。那是光照进来的方式。",
+    "author": "Leonard Cohen"
+  },
+  {
+    "text": "And once the storm is over, you won't remember how you made it through. But one thing is certain: when you come out of the storm, you won't be the same person who walked in.",
+    "translation": "当暴风雨过去后，你不会记得你是怎么挺过来的。但有一件事是确定的：当你走出暴风雨时，你不再是走进去时的那个人。",
+    "author": "Haruki Murakami"
+  },
+  {
+    "text": "I am not afraid of storms, for I am learning how to sail my ship.",
+    "translation": "我不害怕暴风雨，因为我正在学习如何驾驶我的船。",
+    "author": "Louisa May Alcott"
+  },
+  {
+    "text": "The world breaks everyone, and afterward, many are strong at the broken places.",
+    "translation": "世界让每个人都碎裂，然后，许多人在碎裂的地方变得更坚强。",
+    "author": "Ernest Hemingway"
+  },
+  {
+    "text": "We are all in the gutter, but some of us are looking at the stars.",
+    "translation": "我们都身处阴沟，但总有人仰望星空。",
+    "author": "Oscar Wilde"
+  },
+  {
+    "text": "I have loved the stars too fondly to be fearful of the night.",
+    "translation": "我太过深爱星辰，因而不惧黑夜。",
+    "author": "Sarah Williams"
+  },
+  {
+    "text": "There are far, far better things ahead than any we leave behind.",
+    "translation": "前方有比我们身后任何事物都要美好得多的东西。",
+    "author": "C.S. Lewis"
+  }
+]

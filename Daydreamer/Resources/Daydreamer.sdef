@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<dictionary title="Daydreamer Terminology">
+    <suite name="Daydreamer Suite" code="Dayd" description="Control breaks, the paper texture, the desk lamp and Focus On.">
+        <command name="start timer" code="DaydStrT" description="Start Daydreamer. Does nothing if it is already running.">
+            <cocoa class="DaydreamerStartTimerCommand"/>
+        </command>
+        <command name="stop timer" code="DaydStpT" description="Stop Daydreamer. During a break this counts as skipping it, so your skip rules apply.">
+            <cocoa class="DaydreamerStopTimerCommand"/>
+        </command>
+        <command name="start break" code="DaydStrB" description="Start a break now.">
+            <cocoa class="DaydreamerStartBreakCommand"/>
+        </command>
+        <command name="postpone break" code="DaydPstB" description="Postpone the next break. Fails when your snooze limit is reached.">
+            <cocoa class="DaydreamerPostponeBreakCommand"/>
+            <parameter name="minutes" code="Mins" type="integer" optional="yes" description="How long to postpone it, from 1 to 120. The default is 5.">
+                <cocoa key="minutes"/>
+            </parameter>
+        </command>
+        <command name="skip break" code="DaydSkpB" description="Skip the current break. Fails when your skip rules or daily limit don't allow it.">
+            <cocoa class="DaydreamerSkipBreakCommand"/>
+        </command>
+        <command name="toggle paper" code="DaydTglP" description="Turn the paper texture on or off.">
+            <cocoa class="DaydreamerTogglePaperCommand"/>
+        </command>
+        <command name="cycle paper" code="DaydCycP" description="Switch to the next paper texture.">
+            <cocoa class="DaydreamerCyclePaperCommand"/>
+        </command>
+        <command name="toggle desk lamp" code="DaydTglL" description="Turn the desk lamp on or off.">
+            <cocoa class="DaydreamerToggleDeskLampCommand"/>
+        </command>
+        <command name="toggle focus" code="DaydTglF" description="Turn Focus On dimming on or off.">
+            <cocoa class="DaydreamerToggleFocusCommand"/>
+        </command>
+        <command name="get status" code="DaydGetS" description="Get the timer, screen settings and today's stats.">
+            <cocoa class="DaydreamerGetStatusCommand"/>
+            <result type="text" description="A JSON object."/>
+        </command>
+    </suite>
+</dictionary>
