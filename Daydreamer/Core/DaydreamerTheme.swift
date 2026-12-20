@@ -122,7 +122,7 @@ struct BannerCloseButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(PlainFeedbackButtonStyle())
-        .accessibilityLabel("Close")
+        .accessibilityLabel(L10n.string("Close"))
     }
 }
 

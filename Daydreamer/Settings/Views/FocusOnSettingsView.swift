@@ -12,44 +12,44 @@ struct FocusOnSettingsView: View {
 
     var body: some View {
         Form {
-            Section("Focus On") {
-                Toggle("Enable Focus On", isOn: $focusOnEnabled)
-                Text("Dims background windows so you can focus on the active one.")
+            Section(L10n.string("Focus On")) {
+                Toggle(L10n.string("Enable Focus On"), isOn: $focusOnEnabled)
+                Text(L10n.string("Dims background windows so you can focus on the active one."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             if focusOnEnabled {
-                Section("Dimming") {
-                    SettingsSlider(percent: "Intensity", value: $focusIntensity, step: 0.05)
+                Section(L10n.string("Dimming")) {
+                    SettingsSlider(percent: L10n.string("Intensity"), value: $focusIntensity, step: 0.05)
                     SettingsSlider(
-                        title: "Animation speed",
-                        valueText: String(format: "%.1fs", animationSpeed),
+                        title: L10n.string("Animation speed"),
+                        valueText: L10n.format("%.1fs", animationSpeed),
                         value: $animationSpeed,
                         range: 0...5,
                         step: 0.1
                     )
                     HStack {
-                        Text("Color")
+                        Text(L10n.string("Color"))
                         Spacer()
-                        TextField("Hex", text: $focusColor)
+                        TextField(L10n.string("Hex"), text: $focusColor)
                             .frame(width: 80)
                             .textFieldStyle(.roundedBorder)
                     }
                 }
-                Section("Behavior") {
-                    Picker("Highlight mode", selection: $highlightMode) {
-                        Text("Single window").tag(FocusHighlightMode.singleWindow)
-                        Text("All windows of current app").tag(FocusHighlightMode.allAppWindows)
+                Section(L10n.string("Behavior")) {
+                    Picker(L10n.string("Highlight mode"), selection: $highlightMode) {
+                        Text(L10n.string("Single window")).tag(FocusHighlightMode.singleWindow)
+                        Text(L10n.string("All windows of current app")).tag(FocusHighlightMode.allAppWindows)
                     }
-                    Picker("Multi-monitor", selection: $multiMonitor) {
-                        Text("Independent per screen").tag(FocusMultiMonitorMode.independent)
-                        Text("Primary screen only").tag(FocusMultiMonitorMode.primaryOnly)
+                    Picker(L10n.string("Multi-monitor"), selection: $multiMonitor) {
+                        Text(L10n.string("Independent per screen")).tag(FocusMultiMonitorMode.independent)
+                        Text(L10n.string("Primary screen only")).tag(FocusMultiMonitorMode.primaryOnly)
                     }
-                    Toggle("Disable dimming when desktop is clicked", isOn: $desktopDetection)
+                    Toggle(L10n.string("Disable dimming when desktop is clicked"), isOn: $desktopDetection)
                 }
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Focus On")
+        .navigationTitle(L10n.string("Focus On"))
     }
 }

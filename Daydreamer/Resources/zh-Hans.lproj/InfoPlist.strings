@@ -1,0 +1,3 @@
+/* The English text is in Info.plist. */
+"NSCalendarsUsageDescription" = "Daydreamer 会查看日历中正在进行的会议，以便暂停休息提醒。日程内容不会离开这台 Mac。";
+"NSCalendarsFullAccessUsageDescription" = "Daydreamer 会查看日历中正在进行的会议，以便暂停休息提醒。日程内容不会离开这台 Mac。";

@@ -1,0 +1,412 @@
+/* Shared */
+"Cancel" = "取消";
+"Delete" = "删除";
+"Close" = "关闭";
+"Custom" = "自定义";
+"Title" = "标题";
+"Subtitle" = "副标题";
+"Style" = "样式";
+"Start" = "开始";
+"End" = "结束";
+"Behavior" = "行为";
+"Match system" = "跟随系统";
+"Add" = "添加";
+"Add App…" = "添加 App…";
+"Choose from Disk…" = "从磁盘选取…";
+"Remove %@" = "移除 %@";
+"Unknown" = "未知 App";
+
+/* Durations */
+"1 hour" = "1 小时";
+"1 minute" = "1 分钟";
+"%lld minutes" = "%lld 分钟";
+"%lld seconds" = "%lld 秒";
+"%lld min" = "%lld 分钟";
+"%lldm" = "%lld 分钟";
+"%lldh %lldm" = "%lld 小时 %lld 分";
+"%llds" = "%lld 秒";
+"%.1fs" = "%.1f 秒";
+"min" = "分";
+"sec" = "秒";
+
+/* Onboarding */
+"Welcome to Daydreamer" = "欢迎使用 Daydreamer";
+"Paper-soft display · Focus dimming · Smart eye breaks" = "纸感柔屏 · 专注暗化 · 智能护眼";
+"Continue" = "继续";
+"Set your rhythm" = "找到你的节奏";
+"Work for" = "每工作";
+"Then rest for" = "就休息";
+"Try subtle paper texture" = "试试细腻的纸纹";
+"Enable gentle blink/posture nudges" = "开启眨眼与坐姿微提醒";
+"You can change all of this later in Settings." = "这些都可以稍后在设置中调整。";
+"Start Daydreamer" = "开始使用";
+
+/* Menu bar and Quick Look */
+"Start Break Now" = "立即休息";
+"Settings..." = "设置…";
+"Quit" = "退出";
+"Now" = "此刻";
+"Stats" = "统计";
+"until your next break" = "后开始下次休息";
+"left in this break" = "后结束本次休息";
+"Outside office hours" = "不在工作时段";
+"Timer paused" = "计时已暂停";
+"Ignore till next break" = "忽略至下次休息";
+"Daydreamer is off" = "Daydreamer 已停止";
+"Less than a minute since your last break" = "刚刚休息过";
+"%lld min since your last break" = "距上次休息 %lld 分钟";
+"%@ away counted as a break" = "离开 %@，已计为休息";
+"%@ away not counted" = "离开 %@，未计为休息";
+"Start Break" = "开始休息";
+"Stop" = "停止";
+"+1m" = "+1 分钟";
+"+5m" = "+5 分钟";
+"Postpone the next break by 5 minutes" = "将下次休息推迟 5 分钟";
+"Postpone 5 minutes" = "推迟 5 分钟";
+"Snooze limit reached" = "推迟次数已用完";
+"Daily skip limit reached" = "今日跳过次数已用完";
+"%lld snooze left" = "还可推迟 %lld 次";
+"%lld snoozes left" = "还可推迟 %lld 次";
+"%lld skip left today" = "今日还可跳过 %lld 次";
+"%lld skips left today" = "今日还可跳过 %lld 次";
+"Paused: %@" = "已暂停：%@";
+"Paused: on a call on %@" = "已暂停：正在用 %@ 通话";
+"Paused: watching video on %@" = "已暂停：正在用 %@ 看视频";
+"Paused: playing %@" = "已暂停：正在玩 %@";
+"Paused: focusing in %@" = "已暂停：正在 %@ 中专注";
+"Paper" = "纸纹";
+"Desk Lamp" = "台灯";
+"Focus On" = "专注暗化";
+"Strength" = "强度";
+"Dimming" = "暗化";
+"Disable Paper in %@" = "在 %@ 中停用纸纹";
+"Enable Paper in %@" = "在 %@ 中启用纸纹";
+
+/* Detected activities */
+"On a Call" = "通话中";
+"Video" = "视频";
+"In a Meeting" = "会议中";
+"Gaming" = "游戏中";
+"Deep Focus" = "深度专注";
+"Fullscreen" = "全屏";
+"Idle" = "已离开";
+"Screen Locked" = "已锁屏";
+
+/* Stats */
+"Screen Time" = "屏幕使用";
+"Breaks" = "休息";
+"Longest Streak" = "最长连续";
+"%lld taken, %lld natural, %lld skipped, %lld postponed" = "完成 %lld 次，自然休息 %lld 次，跳过 %lld 次，推迟 %lld 次";
+"Screen time, last 7 days" = "近 7 天屏幕使用时间";
+"Day" = "日期";
+"Minutes" = "分钟";
+"Stored only on this Mac" = "仅保存在这台 Mac 上";
+"Clear Stats" = "清除统计";
+"Clear Stats…" = "清除统计…";
+"Delete all recorded stats?" = "删除所有统计记录？";
+"This can't be undone." = "此操作无法撤销。";
+"No data yet" = "暂无数据";
+"Screen Score" = "用眼评分";
+"%lld out of 100" = "%lld 分，满分 100";
+"Based on breaks taken versus skipped, and on your longest stretch without a break" = "根据休息与跳过的次数，以及最长连续用眼时间计算";
+
+/* Break screen */
+"Current time is %@" = "现在是 %@";
+"Time to daydream" = "发会儿呆吧";
+"Look outside and let your mind wander" = "看看窗外，让思绪随意游走";
+"Skip Break" = "跳过休息";
+"Lock Screen" = "锁定屏幕";
+"Close Preview" = "关闭预览";
+"Preview — press Esc to close" = "预览中，按 Esc 关闭";
+"Press Esc twice to skip the break" = "连按两次 Esc 跳过休息";
+"Skip unlocks in %llds..." = "%lld 秒后可跳过…";
+"Strict mode — enjoy a full rest" = "严格模式，安心休息一会儿";
+"No skips left today — enjoy a full rest" = "今日跳过次数已用完，安心休息一会儿";
+"Break progress" = "休息进度";
+
+/* Break scenes */
+"Paper Dusk" = "纸上暮色";
+"Aurora Veil" = "极光薄纱";
+"Silk Sunset" = "丝绸落日";
+"Forest Shafts" = "林间光束";
+"Starry Drift" = "星河漫游";
+"Rainy Glass" = "雨落窗前";
+
+/* Break reminder */
+"%lld min without a break" = "已连续 %lld 分钟未休息";
+"%lld mins without a break" = "已连续 %lld 分钟未休息";
+"Almost time. Your eyes will appreciate a quick rest." = "快到休息时间了，让眼睛放松一下吧。";
+"Start this break now" = "现在休息";
+"Snooze" = "推迟";
+"Skip this break" = "跳过这次";
+
+/* Returning from idle */
+"Counted as a natural break (%@ away)" = "离开 %@，已计为自然休息";
+"Welcome back — timer resumed" = "欢迎回来，计时已继续";
+"Undo" = "撤销";
+"Count as break" = "计为休息";
+
+/* Nudges */
+"Done" = "完成";
+"Blink" = "眨眨眼";
+"A few slow blinks keep your eyes moist" = "慢慢眨几下，让眼睛保持湿润";
+"Check your posture" = "调整坐姿";
+"Sit tall and drop your shoulders" = "挺直腰背，放松双肩";
+"Drink water" = "喝点水";
+"Take a few sips" = "小口喝几口";
+"Stretch" = "伸展";
+"Loosen your neck and wrists" = "活动一下脖子和手腕";
+"New nudge" = "新提醒";
+"Bell" = "铃铛";
+"Water" = "水滴";
+"Walk" = "走动";
+"Hands" = "手部";
+"Breathe" = "呼吸";
+"Tea" = "喝茶";
+"Medicine" = "药品";
+"Nature" = "自然";
+"Heart" = "爱心";
+
+/* Settings: tabs */
+"General" = "通用";
+"Break Schedule" = "休息安排";
+"Focus" = "专注";
+"Smart Pause" = "智能暂停";
+"Pause" = "暂停";
+"Wellness" = "健康";
+"Scenes & Appearance" = "场景与外观";
+"Scenes" = "场景";
+
+/* Settings: General */
+"Startup" = "启动";
+"Launch at login" = "登录时启动";
+"Language" = "Language / 语言";
+"Menu Bar" = "菜单栏";
+"Display" = "显示";
+"Icon only" = "仅图标";
+"Icon and text" = "图标和文字";
+"Timer style" = "计时样式";
+"Keyboard Shortcuts" = "键盘快捷键";
+"Start / stop Daydreamer" = "开始／停止 Daydreamer";
+"Start break now" = "立即休息";
+"Toggle Focus On" = "开关专注暗化";
+"Toggle paper texture" = "开关纸纹";
+"Next pinned texture" = "下一个置顶纸纹";
+"Toggle desk lamp" = "开关台灯";
+
+/* Settings: Breaks */
+"Take a break every" = "休息间隔";
+"Custom interval" = "自定义间隔";
+"of focused screen time" = "的专注用屏时间";
+"Rest for" = "休息时长";
+"Custom duration" = "自定义时长";
+"Delay break while typing or dragging" = "打字或拖移时延后休息";
+"Long Breaks" = "长休息";
+"Enable long breaks" = "启用长休息";
+"Every" = "间隔";
+"Every %lld breaks" = "每 %lld 次休息";
+"Duration" = "时长";
+"Break Skip Difficulty" = "跳过难度";
+"Difficulty" = "难度";
+"Easy — Skip freely" = "轻松 — 随时可跳过";
+"Normal — Wait before skipping" = "标准 — 稍等片刻才能跳过";
+"Strict — Cannot skip" = "严格 — 不可跳过";
+"Daily Budget" = "每日限额";
+"Snoozes per break" = "每次休息可推迟";
+"Snoozes per day" = "每日可推迟";
+"Skipped breaks per day" = "每日可跳过";
+"Unlimited" = "不限";
+"Ending a break early counts as skipping it. Daily limits reset at midnight." = "提前结束休息也算作跳过。每日限额在午夜重置。";
+"Office Hours" = "工作时段";
+"Only run during office hours" = "仅在工作时段运行";
+"End (next day)" = "结束（次日）";
+"Days" = "工作日";
+"If you stop Daydreamer during office hours, it stays off until the next period starts." = "如果在工作时段内停止 Daydreamer，它会保持停止，直到下个时段开始。";
+"Break Reminder" = "休息预告";
+"Show a reminder before a break appears" = "休息开始前显示预告";
+"Show reminder" = "预告时间";
+"%@ before" = "提前 %@";
+"Play a sound when the reminder appears" = "预告出现时播放提示音";
+
+/* Settings: Focus */
+"Enable Focus On" = "启用专注暗化";
+"Dims background windows so you can focus on the active one." = "调暗后台窗口，让你专注于当前窗口。";
+"Intensity" = "强度";
+"Animation speed" = "动画时长";
+"Color" = "颜色";
+"Hex" = "十六进制";
+"Highlight mode" = "突出显示";
+"Single window" = "单个窗口";
+"All windows of current app" = "当前 App 的所有窗口";
+"Multi-monitor" = "多显示器";
+"Independent per screen" = "各屏幕独立";
+"Primary screen only" = "仅主屏幕";
+"Disable dimming when desktop is clicked" = "点按桌面时取消暗化";
+
+/* Settings: Paper and desk lamp */
+"Paper Texture" = "纸纹";
+"Enable paper texture" = "启用纸纹";
+"Texture for" = "纸纹用于";
+"Light theme" = "浅色主题";
+"Dark theme" = "深色主题";
+"Pin up to %lld textures to switch between them from the menu bar or with a shortcut." = "最多置顶 %lld 种纸纹，可在菜单栏或用快捷键快速切换。";
+"Pin" = "置顶";
+"Unpin" = "取消置顶";
+"Pin %@" = "置顶 %@";
+"Unpin %@" = "取消置顶 %@";
+"Light and Dark" = "浅色与深色";
+"Theme" = "主题";
+"By time of day" = "按时间切换";
+"Always light" = "始终浅色";
+"Always dark" = "始终深色";
+"Light from" = "浅色开始于";
+"Dark from" = "深色开始于";
+"Enable desk lamp" = "启用台灯";
+"Preset" = "预设";
+"Position" = "位置";
+"Warmth" = "色温";
+"Spread" = "范围";
+"Brightness" = "亮度";
+"Only in dark theme" = "仅在深色主题下";
+"Keep menu bar clean" = "不覆盖菜单栏";
+"Hide in screenshots and recordings" = "在截屏和录屏中隐藏";
+"Some recording apps on recent macOS versions capture the overlay anyway." = "在较新的 macOS 上，部分录屏 App 仍会录到叠加层。";
+"Apps" = "App";
+"Show paper and lamp" = "显示纸纹与台灯";
+"Everywhere except" = "除以下 App 外";
+"Only in" = "仅在以下 App 中";
+"Add an app to see the overlay." = "添加 App 后才会显示叠加层。";
+"Classic Matte" = "经典哑光";
+"Fine cotton matte" = "细腻的棉质哑光";
+"Whisper Weave" = "轻语斜纹";
+"Ultra-fine diagonal twill" = "极细的斜纹织理";
+"Saddle Linen" = "原色亚麻";
+"Crossed linen threads" = "经纬交织的亚麻";
+"Painter's Press" = "画室冷压";
+"Cold-press watercolor tooth" = "冷压水彩纸肌理";
+"Vellum Mist" = "薄雾素笺";
+"Soft vellum grain" = "柔和的素笺颗粒";
+"Sunbaked Parchment" = "暖阳羊皮纸";
+"Warm parchment fibers" = "温暖的羊皮纸纤维";
+"Quiet Aurora" = "静谧极光";
+"Golden Hour" = "黄金时刻";
+"Soft Candlelight" = "柔和烛光";
+"Midnight Oil" = "深夜灯火";
+"Nook Lantern" = "角落提灯";
+"Gallery Spot" = "画廊射灯";
+"Top" = "顶部";
+"Top left" = "左上";
+"Top right" = "右上";
+"Left" = "左侧";
+"Right" = "右侧";
+
+/* Settings: Smart Pause */
+"Automatically pause during high-engagement activities" = "在你全情投入时自动暂停";
+"Pause During" = "以下情况暂停";
+"Meetings or Calls (camera/microphone active)" = "会议或通话（摄像头／麦克风使用中）";
+"Fullscreen Apps (gaming, presentations)" = "全屏 App（游戏、演示）";
+"Video Playback" = "视频播放";
+"Gaming (fullscreen games)" = "游戏（全屏游戏）";
+"Cooldown" = "缓冲时间";
+"Resume after activity ends" = "活动结束后恢复计时";
+"Immediately" = "立即";
+"Dictation Apps" = "听写 App";
+"Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already." = "语音输入不算通话。已自动识别 Wispr Flow、superwhisper、VoiceInk、MacWhisper、Aqua Voice、Spokenly、Typeless 和 macOS 听写。";
+"Calendar Meetings" = "日历会议";
+"Pause during calendar events" = "日历日程期间暂停";
+"Calendar access" = "日历访问权限";
+"Allowed" = "已允许";
+"Asked when you turn this on" = "开启时请求";
+"Restricted on this Mac" = "在这台 Mac 上受限";
+"Not allowed" = "未允许";
+"Open System Settings…" = "打开系统设置…";
+"All-day events, events marked as free and invitations you declined are ignored." = "全天日程、标记为空闲的日程和已拒绝的邀请会被忽略。";
+"Deep Focus Apps" = "深度专注 App";
+"Pause while using specific apps" = "使用特定 App 时暂停";
+"Pause %@" = "暂停条件：%@";
+"When open" = "打开时";
+"When frontmost" = "位于最前时";
+"When fullscreen" = "全屏时";
+"Idle Detection" = "离开检测";
+"Pause when I step away" = "离开时暂停";
+"Pause after" = "离开多久后暂停";
+"Count as a natural break after" = "离开多久后计为自然休息";
+"Tell me what happened when I return, with an undo button" = "回来时告诉我如何计时，并可撤销";
+"Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "离开时间较短时，计时会从暂停处继续。短于休息时长的离开不会计为休息。";
+
+/* Settings: Wellness */
+"Nudges" = "微提醒";
+"Enable nudges" = "启用微提醒";
+"Small reminders that appear while you work and never interrupt breaks, calls or videos." = "工作时轻轻出现的小提醒，不会打扰休息、通话或视频。";
+"Eyes and Posture" = "眼睛与坐姿";
+"Posture" = "坐姿";
+"Start intervals over after a break" = "休息后重新计算间隔";
+"Keep on screen until dismissed" = "保持显示，直到手动关闭";
+"Play a sound" = "播放提示音";
+"Your Nudges" = "自定义提醒";
+"Icon" = "图标";
+"Delete Nudge" = "删除提醒";
+"Add Nudge" = "添加提醒";
+"Screen time, breaks and your Screen Score are recorded only on this Mac." = "屏幕使用时间、休息和用眼评分仅记录在这台 Mac 上。";
+
+/* Settings: Scenes */
+"Break Background" = "休息背景";
+"Animated Scene" = "动态场景";
+"Desktop Wallpaper" = "桌面墙纸";
+"Custom Image" = "自定义图片";
+"Background image" = "背景图片";
+"Clear" = "清除";
+"Choose..." = "选取…";
+"Change..." = "更改…";
+"See your break screen. Your timer and stats aren't affected." = "看看休息屏的效果，不影响计时和统计。";
+"Preview Break (%llds)" = "预览休息屏（%lld 秒）";
+"Break Message" = "休息文案";
+"Default — \"Time to daydream\"" = "默认 — “发会儿呆吧”";
+"Random Quote — A new quote each break" = "随机名言 — 每次休息换一句";
+"Custom — Your own text" = "自定义 — 写下自己的文字";
+"Shows a different inspirational quote each time a break starts." = "每次休息开始时，显示一句不同的名言。";
+"Leave blank to use the default text." = "留空则使用默认文案。";
+"Break Music" = "休息音乐";
+"Play music during break" = "休息时播放音乐";
+"Source" = "来源";
+"Shuffle — Music library" = "随机播放 — 音乐库";
+"Reset to Default" = "恢复默认";
+"Choose File..." = "选取文件…";
+"Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them." = "每次休息随机播放一首。将音频文件放入 ~/Library/Application Support/Daydreamer/Music 即可加入曲库。";
+"Volume" = "音量";
+
+/* Automation: refusals and results */
+"Daydreamer is still starting. Try again in a moment." = "Daydreamer 仍在启动，请稍后再试。";
+"There is no break to skip." = "当前没有可跳过的休息。";
+"Skipping breaks is turned off in Daydreamer's settings." = "Daydreamer 设置中已关闭跳过休息。";
+"This break can't be skipped yet. Try again in a few seconds." = "现在还不能跳过这次休息，请几秒后再试。";
+"Daily skip limit reached." = "今日跳过次数已用完。";
+"Snooze limit reached." = "推迟次数已用完。";
+"Breaks can only be postponed while the work countdown is running." = "只有在工作倒计时期间才能推迟休息。";
+"Minutes must be between %lld and %lld." = "分钟数必须在 %lld 到 %lld 之间。";
+"No screen time recorded today." = "今天还没有屏幕使用记录。";
+"Today: %@ of screen time, %@, Screen Score %lld." = "今天：使用屏幕 %@，%@，用眼评分 %lld。";
+"%lld break" = "休息 %lld 次";
+"%lld breaks" = "休息 %lld 次";
+
+/* Automation: Shortcuts actions, looked up by the system */
+"Starts a break right away." = "立即开始休息。";
+"Postpone Break" = "推迟休息";
+"Postpones the next break, if your snooze limit allows it." = "在推迟次数允许时，推迟下次休息。";
+"Postpone break by ${minutes} minutes" = "将休息推迟 ${minutes} 分钟";
+"Start or Stop Daydreamer" = "开始或停止 Daydreamer";
+"Starts Daydreamer if it is stopped, and stops it if it is running." = "已停止时开始运行，运行中则停止。";
+"Toggle Paper Texture" = "开关纸纹";
+"Turns the paper texture on or off." = "打开或关闭纸纹。";
+"Next Paper Texture" = "下一种纸纹";
+"Switches to the next paper texture." = "切换到下一种纸纹。";
+"Toggle Desk Lamp" = "开关台灯";
+"Turns the desk lamp on or off." = "打开或关闭台灯。";
+"Toggle Focus Dimming" = "开关专注暗化";
+"Turns dimming of background windows on or off." = "打开或关闭后台窗口暗化。";
+"Get Today's Eye Health Summary" = "获取今日用眼小结";
+"Returns today's screen time, breaks and Screen Score." = "返回今天的屏幕使用时间、休息次数和用眼评分。";
+"Start or Stop" = "开始或停止";
+"Toggle Paper" = "开关纸纹";
+"Toggle Focus" = "开关专注暗化";
+"Eye Health Summary" = "用眼小结";

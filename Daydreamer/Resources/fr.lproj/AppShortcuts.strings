@@ -1,0 +1,12 @@
+/* Siri phrases. The keys are the English phrases in DaydreamerIntents.swift. */
+"Start a break with ${applicationName}" = "Prends une pause avec ${applicationName}";
+"Take a ${applicationName} break" = "Fais une pause avec ${applicationName}";
+"Postpone my ${applicationName} break" = "Reporte ma pause avec ${applicationName}";
+"Snooze ${applicationName}" = "Reporte ${applicationName}";
+"Start or stop ${applicationName}" = "Démarre ou arrête ${applicationName}";
+"Toggle ${applicationName}" = "Active ou désactive ${applicationName}";
+"Toggle ${applicationName} paper texture" = "Active ou désactive la texture de papier de ${applicationName}";
+"Toggle ${applicationName} desk lamp" = "Active ou désactive la lampe de ${applicationName}";
+"Toggle ${applicationName} focus dimming" = "Active ou désactive l’atténuation de concentration de ${applicationName}";
+"Get my ${applicationName} summary" = "Affiche mon résumé ${applicationName}";
+"How are my eyes doing in ${applicationName}" = "Comment vont mes yeux dans ${applicationName}";

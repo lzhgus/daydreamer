@@ -63,7 +63,7 @@ final class GameDetector: ActivityDetector {
             }
             return
         }
-        let appName = frontApp.localizedName ?? "Unknown"
+        let appName = frontApp.localizedName ?? L10n.string("Unknown")
         if currentActivity == nil {
             log.info("Game detected: \(appName)")
             currentActivity = DetectedActivity(type: .gaming, appName: appName, startedAt: Date())

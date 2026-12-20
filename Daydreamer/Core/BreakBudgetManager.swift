@@ -85,8 +85,8 @@ final class BreakBudgetManager {
     /// E.g. "Snooze limit reached · 1 skip left today". nil when nothing is limited.
     var summary: String? {
         let parts = [
-            snoozesLeft.map { $0 == 0 ? "Snooze limit reached" : "\($0) snooze\($0 == 1 ? "" : "s") left" },
-            skipsLeft.map { $0 == 0 ? "Daily skip limit reached" : "\($0) skip\($0 == 1 ? "" : "s") left today" },
+            snoozesLeft.map { $0 == 0 ? L10n.string("Snooze limit reached") : L10n.format($0 == 1 ? "%lld snooze left" : "%lld snoozes left", $0) },
+            skipsLeft.map { $0 == 0 ? L10n.string("Daily skip limit reached") : L10n.format($0 == 1 ? "%lld skip left today" : "%lld skips left today", $0) },
         ].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }

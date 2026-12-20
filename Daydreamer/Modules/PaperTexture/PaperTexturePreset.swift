@@ -18,23 +18,23 @@ enum PaperTexturePreset: String, Codable, CaseIterable, Identifiable, Defaults.S
 
     var name: String {
         switch self {
-        case .classicMatte: return "Classic Matte"
-        case .whisperWeave: return "Whisper Weave"
-        case .saddleLinen: return "Saddle Linen"
-        case .paintersPress: return "Painter's Press"
-        case .vellumMist: return "Vellum Mist"
-        case .sunbakedParchment: return "Sunbaked Parchment"
+        case .classicMatte: return L10n.string("Classic Matte")
+        case .whisperWeave: return L10n.string("Whisper Weave")
+        case .saddleLinen: return L10n.string("Saddle Linen")
+        case .paintersPress: return L10n.string("Painter's Press")
+        case .vellumMist: return L10n.string("Vellum Mist")
+        case .sunbakedParchment: return L10n.string("Sunbaked Parchment")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .classicMatte: return "Fine cotton matte"
-        case .whisperWeave: return "Ultra-fine diagonal twill"
-        case .saddleLinen: return "Crossed linen threads"
-        case .paintersPress: return "Cold-press watercolor tooth"
-        case .vellumMist: return "Soft vellum grain"
-        case .sunbakedParchment: return "Warm parchment fibers"
+        case .classicMatte: return L10n.string("Fine cotton matte")
+        case .whisperWeave: return L10n.string("Ultra-fine diagonal twill")
+        case .saddleLinen: return L10n.string("Crossed linen threads")
+        case .paintersPress: return L10n.string("Cold-press watercolor tooth")
+        case .vellumMist: return L10n.string("Soft vellum grain")
+        case .sunbakedParchment: return L10n.string("Warm parchment fibers")
         }
     }
 

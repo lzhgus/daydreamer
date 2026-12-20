@@ -6,7 +6,7 @@ enum MenuBarTimerDisplay {
         switch style {
         case .shortMinutes:
             let minutes = totalSeconds > 0 ? Int(ceil(Double(totalSeconds) / 60.0)) : 0
-            return "\(minutes)m"
+            return L10n.format("%lldm", minutes)
         case .fullTime:
             let minutes = totalSeconds / 60
             let seconds = totalSeconds % 60

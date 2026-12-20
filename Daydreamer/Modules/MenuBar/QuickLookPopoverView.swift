@@ -45,10 +45,10 @@ struct QuickLookPopoverView: View {
 
             Divider()
             HStack {
-                Button("Settings...", action: actions.openSettings)
+                Button(L10n.string("Settings..."), action: actions.openSettings)
                     .keyboardShortcut(",")
                 Spacer()
-                Button("Quit", action: actions.quit)
+                Button(L10n.string("Quit"), action: actions.quit)
                     .keyboardShortcut("q")
             }
             .buttonStyle(WarmButtonStyle())
@@ -65,7 +65,7 @@ struct QuickLookPopoverView: View {
                 Button {
                     withAnimation(reduceMotion ? nil : DaydreamerTheme.spring) { tab = option }
                 } label: {
-                    Text(option.rawValue)
+                    Text(L10n.string(option.rawValue))
                         .font(.system(size: 12, weight: tab == option ? .semibold : .medium))
                         .foregroundStyle(tab == option ? .primary : .secondary)
                         .frame(maxWidth: .infinity)
@@ -126,22 +126,22 @@ private struct QuickLookStatusSection: View {
         VStack(spacing: 4) {
             switch appState.timerState {
             case .working(let remaining), .preBreak(let remaining):
-                countdown(remaining, caption: "until your next break")
+                countdown(remaining, caption: L10n.string("until your next break"))
             case .onBreak(let remaining):
-                countdown(remaining, caption: "left in this break")
+                countdown(remaining, caption: L10n.string("left in this break"))
             case .paused:
                 let activity = appState.currentActivity
-                headline(appState.isPausedForOfficeHours ? "Outside office hours" : activity?.pauseDescription ?? "Timer paused")
+                headline(appState.isPausedForOfficeHours ? L10n.string("Outside office hours") : activity?.pauseDescription ?? L10n.string("Timer paused"))
                 if let activity {
-                    Button("Ignore till next break") { actions.ignoreActivity(activity.type) }
+                    Button(L10n.string("Ignore till next break")) { actions.ignoreActivity(activity.type) }
                         .buttonStyle(WarmButtonStyle())
                 }
             case .stopped:
-                headline("Daydreamer is off")
+                headline(L10n.string("Daydreamer is off"))
             }
             if appState.isRunning && !appState.isOnBreak && !appState.isPausedForOfficeHours {
                 let minutes = Int(appState.timeSinceLastBreak / 60)
-                Text(minutes == 0 ? "Less than a minute since your last break" : "\(minutes) min since your last break")
+                Text(minutes == 0 ? L10n.string("Less than a minute since your last break") : L10n.format("%lld min since your last break", minutes))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -169,9 +169,10 @@ private struct QuickLookStatusSection: View {
 
     private func flipBar(_ decision: LastIdleDecision) -> some View {
         HStack {
-            Text(decision.kind == .countedAsBreak
-                ? "\(IdleReturnBanner.formatAway(decision.awayDuration)) away counted as a break"
-                : "\(IdleReturnBanner.formatAway(decision.awayDuration)) away not counted")
+            Text(L10n.format(
+                decision.kind == .countedAsBreak ? "%@ away counted as a break" : "%@ away not counted",
+                IdleReturnBanner.formatAway(decision.awayDuration)
+            ))
                 .font(.caption)
             Spacer()
             Button(IdleReturnBanner.flipTitle(for: decision), action: actions.flipIdleDecision)
@@ -184,16 +185,16 @@ private struct QuickLookStatusSection: View {
 
     private var controls: some View {
         HStack(spacing: 8) {
-            Button("Start Break", action: actions.startBreak)
+            Button(L10n.string("Start Break"), action: actions.startBreak)
                 .buttonStyle(WarmButtonStyle(isProminent: true))
                 .disabled(appState.isOnBreak)
-            Button("+5m", action: actions.postpone)
+            Button(L10n.string("+5m"), action: actions.postpone)
                 .disabled(!appState.isWorking || !budget.canSnooze)
-                .help(budget.canSnooze ? "Postpone the next break by 5 minutes" : "Snooze limit reached")
-                .accessibilityLabel("Postpone 5 minutes")
-            Button(appState.isRunning ? "Stop" : "Start", action: actions.toggleTimer)
+                .help(budget.canSnooze ? L10n.string("Postpone the next break by 5 minutes") : L10n.string("Snooze limit reached"))
+                .accessibilityLabel(L10n.string("Postpone 5 minutes"))
+            Button(appState.isRunning ? L10n.string("Stop") : L10n.string("Start"), action: actions.toggleTimer)
                 .disabled(appState.isOnBreak && !budget.canSkip)
-                .help(appState.isOnBreak && !budget.canSkip ? "Daily skip limit reached" : "")
+                .help(appState.isOnBreak && !budget.canSkip ? L10n.string("Daily skip limit reached") : "")
         }
         .buttonStyle(WarmButtonStyle())
     }
@@ -201,14 +202,14 @@ private struct QuickLookStatusSection: View {
 
 extension DetectedActivity {
     var pauseDescription: String {
-        guard let appName else { return "Paused: \(type.rawValue)" }
+        guard let appName else { return L10n.format("Paused: %@", type.displayName) }
         switch type {
-        case .meeting: return "Paused: on a call on \(appName)"
-        case .videoPlayback: return "Paused: watching video on \(appName)"
-        case .gaming: return "Paused: playing \(appName)"
-        case .calendarEvent: return "Paused: \(appName)"
-        case .deepFocusApp: return "Paused: focusing in \(appName)"
-        case .fullscreen, .idle, .screenLock: return "Paused: \(type.rawValue)"
+        case .meeting: return L10n.format("Paused: on a call on %@", appName)
+        case .videoPlayback: return L10n.format("Paused: watching video on %@", appName)
+        case .gaming: return L10n.format("Paused: playing %@", appName)
+        case .calendarEvent: return L10n.format("Paused: %@", appName)
+        case .deepFocusApp: return L10n.format("Paused: focusing in %@", appName)
+        case .fullscreen, .idle, .screenLock: return L10n.format("Paused: %@", type.displayName)
         }
     }
 }
@@ -233,8 +234,8 @@ private struct PaperQuickCard: View {
         let appearance = PaperController.currentAppearance()
         let preset = appearance == .light ? lightPreset : darkPreset
         QuickLookCard {
-            QuickLookToggle(title: "Paper", symbol: "doc.richtext", isOn: $paperEnabled)
-            SettingsSlider(percent: "Strength", value: Binding(
+            QuickLookToggle(title: L10n.string("Paper"), symbol: "doc.richtext", isOn: $paperEnabled)
+            SettingsSlider(percent: L10n.string("Strength"), value: Binding(
                 get: { _ = intensities; return PaperController.intensity(of: preset, for: appearance) },
                 set: {
                     PaperController.setIntensity($0, of: preset, for: appearance)
@@ -246,10 +247,10 @@ private struct PaperQuickCard: View {
                     pill(option, isSelected: option == preset) { PaperController.setPreset(option, for: appearance) }
                 }
             }
-            QuickLookToggle(title: "Desk Lamp", symbol: "lamp.desk", isOn: $lampEnabled)
+            QuickLookToggle(title: L10n.string("Desk Lamp"), symbol: "lamp.desk", isOn: $lampEnabled)
             if let app = paperController.frontmostApp, let id = app.bundleIdentifier, let name = app.localizedName {
                 let isAllowed = PaperController.isAllowed(id, mode: filterMode, excluded: excludedApps, included: includedApps)
-                Button("\(isAllowed ? "Disable" : "Enable") Paper in \(name)") { paperController.toggleFrontmostApp() }
+                Button(L10n.format(isAllowed ? "Disable Paper in %@" : "Enable Paper in %@", name)) { paperController.toggleFrontmostApp() }
                     .buttonStyle(WarmButtonStyle())
             }
         }
@@ -281,8 +282,8 @@ private struct FocusQuickCard: View {
 
     var body: some View {
         QuickLookCard {
-            QuickLookToggle(title: "Focus On", symbol: "eye", isOn: $isEnabled)
-            SettingsSlider(percent: "Dimming", value: Binding(
+            QuickLookToggle(title: L10n.string("Focus On"), symbol: "eye", isOn: $isEnabled)
+            SettingsSlider(percent: L10n.string("Dimming"), value: Binding(
                 get: { intensity },
                 set: {
                     intensity = $0

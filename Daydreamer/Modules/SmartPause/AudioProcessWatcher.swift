@@ -64,7 +64,7 @@ final class AudioProcessWatcher {
                 .filter { $0.activationPolicy == .regular }
                 .first { app in app.bundleIdentifier.map { id == $0 || id.hasPrefix($0 + ".") } ?? false }
             if let app {
-                return ActiveProcess(pid: app.processIdentifier, name: app.localizedName ?? "Unknown", bundleID: app.bundleIdentifier)
+                return ActiveProcess(pid: app.processIdentifier, name: app.localizedName ?? L10n.string("Unknown"), bundleID: app.bundleIdentifier)
             }
         }
 
@@ -92,7 +92,7 @@ final class AudioProcessWatcher {
             else { continue }
             return ActiveProcess(
                 pid: app.processIdentifier,
-                name: app.localizedName ?? "Unknown",
+                name: app.localizedName ?? L10n.string("Unknown"),
                 bundleID: bundleID
             )
         }
@@ -100,7 +100,7 @@ final class AudioProcessWatcher {
         if let front = NSWorkspace.shared.frontmostApplication {
             return ActiveProcess(
                 pid: front.processIdentifier,
-                name: front.localizedName ?? "Unknown",
+                name: front.localizedName ?? L10n.string("Unknown"),
                 bundleID: front.bundleIdentifier
             )
         }

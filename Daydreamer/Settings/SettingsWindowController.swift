@@ -19,7 +19,7 @@ final class SettingsWindowController {
             return
         }
         let settingsView = SettingsView(onPreviewBreak: onPreviewBreak)
-        let hostingController = NSHostingController(rootView: settingsView)
+        let hostingController = NSHostingController(rootView: settingsView.followsAppLanguage())
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 680, height: 480),
             styleMask: [.titled, .closable, .miniaturizable],

@@ -1,0 +1,412 @@
+/* Shared */
+"Cancel" = "Cancel";
+"Delete" = "Delete";
+"Close" = "Close";
+"Custom" = "Custom";
+"Title" = "Title";
+"Subtitle" = "Subtitle";
+"Style" = "Style";
+"Start" = "Start";
+"End" = "End";
+"Behavior" = "Behavior";
+"Match system" = "Match system";
+"Add" = "Add";
+"Add App…" = "Add App…";
+"Choose from Disk…" = "Choose from Disk…";
+"Remove %@" = "Remove %@";
+"Unknown" = "Unknown";
+
+/* Durations */
+"1 hour" = "1 hour";
+"1 minute" = "1 minute";
+"%lld minutes" = "%lld minutes";
+"%lld seconds" = "%lld seconds";
+"%lld min" = "%lld min";
+"%lldm" = "%lldm";
+"%lldh %lldm" = "%lldh %lldm";
+"%llds" = "%llds";
+"%.1fs" = "%.1fs";
+"min" = "min";
+"sec" = "sec";
+
+/* Onboarding */
+"Welcome to Daydreamer" = "Welcome to Daydreamer";
+"Paper-soft display · Focus dimming · Smart eye breaks" = "Paper-soft display · Focus dimming · Smart eye breaks";
+"Continue" = "Continue";
+"Set your rhythm" = "Set your rhythm";
+"Work for" = "Work for";
+"Then rest for" = "Then rest for";
+"Try subtle paper texture" = "Try subtle paper texture";
+"Enable gentle blink/posture nudges" = "Enable gentle blink/posture nudges";
+"You can change all of this later in Settings." = "You can change all of this later in Settings.";
+"Start Daydreamer" = "Start Daydreamer";
+
+/* Menu bar and Quick Look */
+"Start Break Now" = "Start Break Now";
+"Settings..." = "Settings...";
+"Quit" = "Quit";
+"Now" = "Now";
+"Stats" = "Stats";
+"until your next break" = "until your next break";
+"left in this break" = "left in this break";
+"Outside office hours" = "Outside office hours";
+"Timer paused" = "Timer paused";
+"Ignore till next break" = "Ignore till next break";
+"Daydreamer is off" = "Daydreamer is off";
+"Less than a minute since your last break" = "Less than a minute since your last break";
+"%lld min since your last break" = "%lld min since your last break";
+"%@ away counted as a break" = "%@ away counted as a break";
+"%@ away not counted" = "%@ away not counted";
+"Start Break" = "Start Break";
+"Stop" = "Stop";
+"+1m" = "+1m";
+"+5m" = "+5m";
+"Postpone the next break by 5 minutes" = "Postpone the next break by 5 minutes";
+"Postpone 5 minutes" = "Postpone 5 minutes";
+"Snooze limit reached" = "Snooze limit reached";
+"Daily skip limit reached" = "Daily skip limit reached";
+"%lld snooze left" = "%lld snooze left";
+"%lld snoozes left" = "%lld snoozes left";
+"%lld skip left today" = "%lld skip left today";
+"%lld skips left today" = "%lld skips left today";
+"Paused: %@" = "Paused: %@";
+"Paused: on a call on %@" = "Paused: on a call on %@";
+"Paused: watching video on %@" = "Paused: watching video on %@";
+"Paused: playing %@" = "Paused: playing %@";
+"Paused: focusing in %@" = "Paused: focusing in %@";
+"Paper" = "Paper";
+"Desk Lamp" = "Desk Lamp";
+"Focus On" = "Focus On";
+"Strength" = "Strength";
+"Dimming" = "Dimming";
+"Disable Paper in %@" = "Disable Paper in %@";
+"Enable Paper in %@" = "Enable Paper in %@";
+
+/* Detected activities */
+"On a Call" = "On a Call";
+"Video" = "Video";
+"In a Meeting" = "In a Meeting";
+"Gaming" = "Gaming";
+"Deep Focus" = "Deep Focus";
+"Fullscreen" = "Fullscreen";
+"Idle" = "Idle";
+"Screen Locked" = "Screen Locked";
+
+/* Stats */
+"Screen Time" = "Screen Time";
+"Breaks" = "Breaks";
+"Longest Streak" = "Longest Streak";
+"%lld taken, %lld natural, %lld skipped, %lld postponed" = "%lld taken, %lld natural, %lld skipped, %lld postponed";
+"Screen time, last 7 days" = "Screen time, last 7 days";
+"Day" = "Day";
+"Minutes" = "Minutes";
+"Stored only on this Mac" = "Stored only on this Mac";
+"Clear Stats" = "Clear Stats";
+"Clear Stats…" = "Clear Stats…";
+"Delete all recorded stats?" = "Delete all recorded stats?";
+"This can't be undone." = "This can't be undone.";
+"No data yet" = "No data yet";
+"Screen Score" = "Screen Score";
+"%lld out of 100" = "%lld out of 100";
+"Based on breaks taken versus skipped, and on your longest stretch without a break" = "Based on breaks taken versus skipped, and on your longest stretch without a break";
+
+/* Break screen */
+"Current time is %@" = "Current time is %@";
+"Time to daydream" = "Time to daydream";
+"Look outside and let your mind wander" = "Look outside and let your mind wander";
+"Skip Break" = "Skip Break";
+"Lock Screen" = "Lock Screen";
+"Close Preview" = "Close Preview";
+"Preview — press Esc to close" = "Preview — press Esc to close";
+"Press Esc twice to skip the break" = "Press Esc twice to skip the break";
+"Skip unlocks in %llds..." = "Skip unlocks in %llds...";
+"Strict mode — enjoy a full rest" = "Strict mode — enjoy a full rest";
+"No skips left today — enjoy a full rest" = "No skips left today — enjoy a full rest";
+"Break progress" = "Break progress";
+
+/* Break scenes */
+"Paper Dusk" = "Paper Dusk";
+"Aurora Veil" = "Aurora Veil";
+"Silk Sunset" = "Silk Sunset";
+"Forest Shafts" = "Forest Shafts";
+"Starry Drift" = "Starry Drift";
+"Rainy Glass" = "Rainy Glass";
+
+/* Break reminder */
+"%lld min without a break" = "%lld min without a break";
+"%lld mins without a break" = "%lld mins without a break";
+"Almost time. Your eyes will appreciate a quick rest." = "Almost time. Your eyes will appreciate a quick rest.";
+"Start this break now" = "Start this break now";
+"Snooze" = "Snooze";
+"Skip this break" = "Skip this break";
+
+/* Returning from idle */
+"Counted as a natural break (%@ away)" = "Counted as a natural break (%@ away)";
+"Welcome back — timer resumed" = "Welcome back — timer resumed";
+"Undo" = "Undo";
+"Count as break" = "Count as break";
+
+/* Nudges */
+"Done" = "Done";
+"Blink" = "Blink";
+"A few slow blinks keep your eyes moist" = "A few slow blinks keep your eyes moist";
+"Check your posture" = "Check your posture";
+"Sit tall and drop your shoulders" = "Sit tall and drop your shoulders";
+"Drink water" = "Drink water";
+"Take a few sips" = "Take a few sips";
+"Stretch" = "Stretch";
+"Loosen your neck and wrists" = "Loosen your neck and wrists";
+"New nudge" = "New nudge";
+"Bell" = "Bell";
+"Water" = "Water";
+"Walk" = "Walk";
+"Hands" = "Hands";
+"Breathe" = "Breathe";
+"Tea" = "Tea";
+"Medicine" = "Medicine";
+"Nature" = "Nature";
+"Heart" = "Heart";
+
+/* Settings: tabs */
+"General" = "General";
+"Break Schedule" = "Break Schedule";
+"Focus" = "Focus";
+"Smart Pause" = "Smart Pause";
+"Pause" = "Pause";
+"Wellness" = "Wellness";
+"Scenes & Appearance" = "Scenes & Appearance";
+"Scenes" = "Scenes";
+
+/* Settings: General */
+"Startup" = "Startup";
+"Launch at login" = "Launch at login";
+"Language" = "Language / 语言";
+"Menu Bar" = "Menu Bar";
+"Display" = "Display";
+"Icon only" = "Icon only";
+"Icon and text" = "Icon and text";
+"Timer style" = "Timer style";
+"Keyboard Shortcuts" = "Keyboard Shortcuts";
+"Start / stop Daydreamer" = "Start / stop Daydreamer";
+"Start break now" = "Start break now";
+"Toggle Focus On" = "Toggle Focus On";
+"Toggle paper texture" = "Toggle paper texture";
+"Next pinned texture" = "Next pinned texture";
+"Toggle desk lamp" = "Toggle desk lamp";
+
+/* Settings: Breaks */
+"Take a break every" = "Take a break every";
+"Custom interval" = "Custom interval";
+"of focused screen time" = "of focused screen time";
+"Rest for" = "Rest for";
+"Custom duration" = "Custom duration";
+"Delay break while typing or dragging" = "Delay break while typing or dragging";
+"Long Breaks" = "Long Breaks";
+"Enable long breaks" = "Enable long breaks";
+"Every" = "Every";
+"Every %lld breaks" = "Every %lld breaks";
+"Duration" = "Duration";
+"Break Skip Difficulty" = "Break Skip Difficulty";
+"Difficulty" = "Difficulty";
+"Easy — Skip freely" = "Easy — Skip freely";
+"Normal — Wait before skipping" = "Normal — Wait before skipping";
+"Strict — Cannot skip" = "Strict — Cannot skip";
+"Daily Budget" = "Daily Budget";
+"Snoozes per break" = "Snoozes per break";
+"Snoozes per day" = "Snoozes per day";
+"Skipped breaks per day" = "Skipped breaks per day";
+"Unlimited" = "Unlimited";
+"Ending a break early counts as skipping it. Daily limits reset at midnight." = "Ending a break early counts as skipping it. Daily limits reset at midnight.";
+"Office Hours" = "Office Hours";
+"Only run during office hours" = "Only run during office hours";
+"End (next day)" = "End (next day)";
+"Days" = "Days";
+"If you stop Daydreamer during office hours, it stays off until the next period starts." = "If you stop Daydreamer during office hours, it stays off until the next period starts.";
+"Break Reminder" = "Break Reminder";
+"Show a reminder before a break appears" = "Show a reminder before a break appears";
+"Show reminder" = "Show reminder";
+"%@ before" = "%@ before";
+"Play a sound when the reminder appears" = "Play a sound when the reminder appears";
+
+/* Settings: Focus */
+"Enable Focus On" = "Enable Focus On";
+"Dims background windows so you can focus on the active one." = "Dims background windows so you can focus on the active one.";
+"Intensity" = "Intensity";
+"Animation speed" = "Animation speed";
+"Color" = "Color";
+"Hex" = "Hex";
+"Highlight mode" = "Highlight mode";
+"Single window" = "Single window";
+"All windows of current app" = "All windows of current app";
+"Multi-monitor" = "Multi-monitor";
+"Independent per screen" = "Independent per screen";
+"Primary screen only" = "Primary screen only";
+"Disable dimming when desktop is clicked" = "Disable dimming when desktop is clicked";
+
+/* Settings: Paper and desk lamp */
+"Paper Texture" = "Paper Texture";
+"Enable paper texture" = "Enable paper texture";
+"Texture for" = "Texture for";
+"Light theme" = "Light theme";
+"Dark theme" = "Dark theme";
+"Pin up to %lld textures to switch between them from the menu bar or with a shortcut." = "Pin up to %lld textures to switch between them from the menu bar or with a shortcut.";
+"Pin" = "Pin";
+"Unpin" = "Unpin";
+"Pin %@" = "Pin %@";
+"Unpin %@" = "Unpin %@";
+"Light and Dark" = "Light and Dark";
+"Theme" = "Theme";
+"By time of day" = "By time of day";
+"Always light" = "Always light";
+"Always dark" = "Always dark";
+"Light from" = "Light from";
+"Dark from" = "Dark from";
+"Enable desk lamp" = "Enable desk lamp";
+"Preset" = "Preset";
+"Position" = "Position";
+"Warmth" = "Warmth";
+"Spread" = "Spread";
+"Brightness" = "Brightness";
+"Only in dark theme" = "Only in dark theme";
+"Keep menu bar clean" = "Keep menu bar clean";
+"Hide in screenshots and recordings" = "Hide in screenshots and recordings";
+"Some recording apps on recent macOS versions capture the overlay anyway." = "Some recording apps on recent macOS versions capture the overlay anyway.";
+"Apps" = "Apps";
+"Show paper and lamp" = "Show paper and lamp";
+"Everywhere except" = "Everywhere except";
+"Only in" = "Only in";
+"Add an app to see the overlay." = "Add an app to see the overlay.";
+"Classic Matte" = "Classic Matte";
+"Fine cotton matte" = "Fine cotton matte";
+"Whisper Weave" = "Whisper Weave";
+"Ultra-fine diagonal twill" = "Ultra-fine diagonal twill";
+"Saddle Linen" = "Saddle Linen";
+"Crossed linen threads" = "Crossed linen threads";
+"Painter's Press" = "Painter's Press";
+"Cold-press watercolor tooth" = "Cold-press watercolor tooth";
+"Vellum Mist" = "Vellum Mist";
+"Soft vellum grain" = "Soft vellum grain";
+"Sunbaked Parchment" = "Sunbaked Parchment";
+"Warm parchment fibers" = "Warm parchment fibers";
+"Quiet Aurora" = "Quiet Aurora";
+"Golden Hour" = "Golden Hour";
+"Soft Candlelight" = "Soft Candlelight";
+"Midnight Oil" = "Midnight Oil";
+"Nook Lantern" = "Nook Lantern";
+"Gallery Spot" = "Gallery Spot";
+"Top" = "Top";
+"Top left" = "Top left";
+"Top right" = "Top right";
+"Left" = "Left";
+"Right" = "Right";
+
+/* Settings: Smart Pause */
+"Automatically pause during high-engagement activities" = "Automatically pause during high-engagement activities";
+"Pause During" = "Pause During";
+"Meetings or Calls (camera/microphone active)" = "Meetings or Calls (camera/microphone active)";
+"Fullscreen Apps (gaming, presentations)" = "Fullscreen Apps (gaming, presentations)";
+"Video Playback" = "Video Playback";
+"Gaming (fullscreen games)" = "Gaming (fullscreen games)";
+"Cooldown" = "Cooldown";
+"Resume after activity ends" = "Resume after activity ends";
+"Immediately" = "Immediately";
+"Dictation Apps" = "Dictation Apps";
+"Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already." = "Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already.";
+"Calendar Meetings" = "Calendar Meetings";
+"Pause during calendar events" = "Pause during calendar events";
+"Calendar access" = "Calendar access";
+"Allowed" = "Allowed";
+"Asked when you turn this on" = "Asked when you turn this on";
+"Restricted on this Mac" = "Restricted on this Mac";
+"Not allowed" = "Not allowed";
+"Open System Settings…" = "Open System Settings…";
+"All-day events, events marked as free and invitations you declined are ignored." = "All-day events, events marked as free and invitations you declined are ignored.";
+"Deep Focus Apps" = "Deep Focus Apps";
+"Pause while using specific apps" = "Pause while using specific apps";
+"Pause %@" = "Pause %@";
+"When open" = "When open";
+"When frontmost" = "When frontmost";
+"When fullscreen" = "When fullscreen";
+"Idle Detection" = "Idle Detection";
+"Pause when I step away" = "Pause when I step away";
+"Pause after" = "Pause after";
+"Count as a natural break after" = "Count as a natural break after";
+"Tell me what happened when I return, with an undo button" = "Tell me what happened when I return, with an undo button";
+"Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length.";
+
+/* Settings: Wellness */
+"Nudges" = "Nudges";
+"Enable nudges" = "Enable nudges";
+"Small reminders that appear while you work and never interrupt breaks, calls or videos." = "Small reminders that appear while you work and never interrupt breaks, calls or videos.";
+"Eyes and Posture" = "Eyes and Posture";
+"Posture" = "Posture";
+"Start intervals over after a break" = "Start intervals over after a break";
+"Keep on screen until dismissed" = "Keep on screen until dismissed";
+"Play a sound" = "Play a sound";
+"Your Nudges" = "Your Nudges";
+"Icon" = "Icon";
+"Delete Nudge" = "Delete Nudge";
+"Add Nudge" = "Add Nudge";
+"Screen time, breaks and your Screen Score are recorded only on this Mac." = "Screen time, breaks and your Screen Score are recorded only on this Mac.";
+
+/* Settings: Scenes */
+"Break Background" = "Break Background";
+"Animated Scene" = "Animated Scene";
+"Desktop Wallpaper" = "Desktop Wallpaper";
+"Custom Image" = "Custom Image";
+"Background image" = "Background image";
+"Clear" = "Clear";
+"Choose..." = "Choose...";
+"Change..." = "Change...";
+"See your break screen. Your timer and stats aren't affected." = "See your break screen. Your timer and stats aren't affected.";
+"Preview Break (%llds)" = "Preview Break (%llds)";
+"Break Message" = "Break Message";
+"Default — \"Time to daydream\"" = "Default — \"Time to daydream\"";
+"Random Quote — A new quote each break" = "Random Quote — A new quote each break";
+"Custom — Your own text" = "Custom — Your own text";
+"Shows a different inspirational quote each time a break starts." = "Shows a different inspirational quote each time a break starts.";
+"Leave blank to use the default text." = "Leave blank to use the default text.";
+"Break Music" = "Break Music";
+"Play music during break" = "Play music during break";
+"Source" = "Source";
+"Shuffle — Music library" = "Shuffle — Music library";
+"Reset to Default" = "Reset to Default";
+"Choose File..." = "Choose File...";
+"Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them." = "Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them.";
+"Volume" = "Volume";
+
+/* Automation: refusals and results */
+"Daydreamer is still starting. Try again in a moment." = "Daydreamer is still starting. Try again in a moment.";
+"There is no break to skip." = "There is no break to skip.";
+"Skipping breaks is turned off in Daydreamer's settings." = "Skipping breaks is turned off in Daydreamer's settings.";
+"This break can't be skipped yet. Try again in a few seconds." = "This break can't be skipped yet. Try again in a few seconds.";
+"Daily skip limit reached." = "Daily skip limit reached.";
+"Snooze limit reached." = "Snooze limit reached.";
+"Breaks can only be postponed while the work countdown is running." = "Breaks can only be postponed while the work countdown is running.";
+"Minutes must be between %lld and %lld." = "Minutes must be between %lld and %lld.";
+"No screen time recorded today." = "No screen time recorded today.";
+"Today: %@ of screen time, %@, Screen Score %lld." = "Today: %@ of screen time, %@, Screen Score %lld.";
+"%lld break" = "%lld break";
+"%lld breaks" = "%lld breaks";
+
+/* Automation: Shortcuts actions, looked up by the system */
+"Starts a break right away." = "Starts a break right away.";
+"Postpone Break" = "Postpone Break";
+"Postpones the next break, if your snooze limit allows it." = "Postpones the next break, if your snooze limit allows it.";
+"Postpone break by ${minutes} minutes" = "Postpone break by ${minutes} minutes";
+"Start or Stop Daydreamer" = "Start or Stop Daydreamer";
+"Starts Daydreamer if it is stopped, and stops it if it is running." = "Starts Daydreamer if it is stopped, and stops it if it is running.";
+"Toggle Paper Texture" = "Toggle Paper Texture";
+"Turns the paper texture on or off." = "Turns the paper texture on or off.";
+"Next Paper Texture" = "Next Paper Texture";
+"Switches to the next paper texture." = "Switches to the next paper texture.";
+"Toggle Desk Lamp" = "Toggle Desk Lamp";
+"Turns the desk lamp on or off." = "Turns the desk lamp on or off.";
+"Toggle Focus Dimming" = "Toggle Focus Dimming";
+"Turns dimming of background windows on or off." = "Turns dimming of background windows on or off.";
+"Get Today's Eye Health Summary" = "Get Today's Eye Health Summary";
+"Returns today's screen time, breaks and Screen Score." = "Returns today's screen time, breaks and Screen Score.";
+"Start or Stop" = "Start or Stop";
+"Toggle Paper" = "Toggle Paper";
+"Toggle Focus" = "Toggle Focus";
+"Eye Health Summary" = "Eye Health Summary";

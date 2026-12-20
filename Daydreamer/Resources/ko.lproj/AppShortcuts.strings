@@ -1,0 +1,12 @@
+/* Siri phrases. The keys are the English phrases in DaydreamerIntents.swift. */
+"Start a break with ${applicationName}" = "${applicationName}에서 휴식 시작";
+"Take a ${applicationName} break" = "${applicationName} 휴식하기";
+"Postpone my ${applicationName} break" = "내 ${applicationName} 휴식 미루기";
+"Snooze ${applicationName}" = "${applicationName} 다시 알림";
+"Start or stop ${applicationName}" = "${applicationName} 시작 또는 정지";
+"Toggle ${applicationName}" = "${applicationName} 전환";
+"Toggle ${applicationName} paper texture" = "${applicationName} 종이 질감 전환";
+"Toggle ${applicationName} desk lamp" = "${applicationName} 데스크 램프 전환";
+"Toggle ${applicationName} focus dimming" = "${applicationName} 집중 배경 어둡게 전환";
+"Get my ${applicationName} summary" = "내 ${applicationName} 요약 보기";
+"How are my eyes doing in ${applicationName}" = "${applicationName}에서 내 눈 상태 확인";

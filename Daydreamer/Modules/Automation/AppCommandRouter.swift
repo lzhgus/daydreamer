@@ -16,16 +16,16 @@ enum AppCommandError: LocalizedError, Equatable {
 
     var message: String {
         switch self {
-        case .notReady: return "Daydreamer is still starting. Try again in a moment."
-        case .noBreakRunning: return "There is no break to skip."
-        case .skippingDisabled: return "Skipping breaks is turned off in Daydreamer's settings."
-        case .skipNotYetAvailable: return "This break can't be skipped yet. Try again in a few seconds."
-        case .skipLimitReached: return "Daily skip limit reached."
-        case .snoozeLimitReached: return "Snooze limit reached."
-        case .nothingToPostpone: return "Breaks can only be postponed while the work countdown is running."
+        case .notReady: return L10n.string("Daydreamer is still starting. Try again in a moment.")
+        case .noBreakRunning: return L10n.string("There is no break to skip.")
+        case .skippingDisabled: return L10n.string("Skipping breaks is turned off in Daydreamer's settings.")
+        case .skipNotYetAvailable: return L10n.string("This break can't be skipped yet. Try again in a few seconds.")
+        case .skipLimitReached: return L10n.string("Daily skip limit reached.")
+        case .snoozeLimitReached: return L10n.string("Snooze limit reached.")
+        case .nothingToPostpone: return L10n.string("Breaks can only be postponed while the work countdown is running.")
         case .invalidMinutes:
             let range = AppCommandRouter.postponeRange
-            return "Minutes must be between \(range.lowerBound) and \(range.upperBound)."
+            return L10n.format("Minutes must be between %lld and %lld.", range.lowerBound, range.upperBound)
         }
     }
 }

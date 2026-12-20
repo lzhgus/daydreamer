@@ -1,5 +1,8 @@
 import AppIntents
 
+// Titles, descriptions and phrases are literals because the system reads them from the built app. It looks
+// up titles and descriptions in Localizable.strings itself, in the system's language for Daydreamer.
+
 extension AppCommandError: CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource { "\(message)" }
 }
@@ -99,9 +102,12 @@ struct GetEyeHealthStatsIntent: AppIntent {
 
     /// E.g. "Today: 2h 5m of screen time, 4 breaks, Screen Score 87."
     static func summary(of stats: DailyStats) -> String {
-        guard let score = stats.screenScore else { return "No screen time recorded today." }
-        let breaks = "\(stats.restCount) break\(stats.restCount == 1 ? "" : "s")"
-        return "Today: \(IdleReturnBanner.formatAway(stats.activeSeconds)) of screen time, \(breaks), Screen Score \(score)."
+        guard let score = stats.screenScore else { return L10n.string("No screen time recorded today.") }
+        let breaks = L10n.format(stats.restCount == 1 ? "%lld break" : "%lld breaks", stats.restCount)
+        return L10n.format(
+            "Today: %@ of screen time, %@, Screen Score %lld.",
+            IdleReturnBanner.formatAway(stats.activeSeconds), breaks, score
+        )
     }
 }
 

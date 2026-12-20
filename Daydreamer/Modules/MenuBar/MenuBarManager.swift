@@ -74,7 +74,7 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
         }
         let controller = NSHostingController(rootView: QuickLookPopoverView(
             appState: appState, paperController: paperController, budget: budget, stats: stats, actions: panelActions
-        ))
+        ).followsAppLanguage())
         controller.sizingOptions = .preferredContentSize
         let popover = NSPopover()
         popover.behavior = .transient
@@ -105,10 +105,10 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
 
     private func showMenu() {
         let menu = NSMenu()
-        menu.addItem(withTitle: "Start Break Now", action: #selector(startBreakAction), keyEquivalent: "").target = self
+        menu.addItem(withTitle: L10n.string("Start Break Now"), action: #selector(startBreakAction), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Settings...", action: #selector(openSettingsAction), keyEquivalent: ",").target = self
-        menu.addItem(withTitle: "Quit", action: #selector(quitAction), keyEquivalent: "q").target = self
+        menu.addItem(withTitle: L10n.string("Settings..."), action: #selector(openSettingsAction), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: L10n.string("Quit"), action: #selector(quitAction), keyEquivalent: "q").target = self
         // Attached only while open: a status item with a menu never sends its click action.
         statusItem.menu = menu
         statusItem.button?.performClick(nil)
@@ -132,13 +132,18 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.updateActivityDisplay() }
             .store(in: &cancellables)
+
+        Defaults.publisher(.appLanguage, options: [])
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.updateActivityDisplay() }
+            .store(in: &cancellables)
     }
 
     private func updateActivityDisplay() {
         guard let button = statusItem.button else { return }
         if let activity = appState.currentActivity {
-            button.title = " \(activity.type.rawValue)"
-            button.image = NSImage(systemSymbolName: activityIcon(activity.type), accessibilityDescription: activity.type.rawValue)
+            button.title = " " + activity.type.displayName
+            button.image = NSImage(systemSymbolName: activityIcon(activity.type), accessibilityDescription: activity.type.displayName)
         } else {
             button.image = Self.menuBarIcon()
             updateDisplay(state: appState.timerState)
@@ -174,9 +179,9 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
         case .working(let remaining):
             button.title = " " + MenuBarTimerDisplay.format(remaining: remaining, style: style)
         case .preBreak(let countdown):
-            button.title = " ⚡ \(Int(countdown))s"
+            button.title = " ⚡ " + L10n.format("%llds", Int(countdown))
         case .onBreak(let remaining):
-            button.title = " 💤 \(Int(remaining))s"
+            button.title = " 💤 " + L10n.format("%llds", Int(remaining))
         case .paused:
             button.title = " ⏸"
         }

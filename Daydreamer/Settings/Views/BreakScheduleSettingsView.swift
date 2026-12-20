@@ -34,67 +34,44 @@ struct BreakScheduleSettingsView: View {
     @State private var customLongMin: Int = 3
     @State private var customLongSec: Int = 0
 
-    private let workPresets: [(String, TimeInterval)] = [
-        ("10 minutes", 10 * 60),
-        ("15 minutes", 15 * 60),
-        ("20 minutes", 20 * 60),
-        ("25 minutes", 25 * 60),
-        ("30 minutes", 30 * 60),
-        ("45 minutes", 45 * 60),
-        ("1 hour", 60 * 60),
-    ]
-
-    private let breakPresets: [(String, TimeInterval)] = [
-        ("15 seconds", 15),
-        ("20 seconds", 20),
-        ("30 seconds", 30),
-        ("45 seconds", 45),
-        ("1 minute", 60),
-        ("2 minutes", 120),
-    ]
-
-    private let longBreakPresets: [(String, TimeInterval)] = [
-        ("2 minutes", 2 * 60),
-        ("3 minutes", 3 * 60),
-        ("5 minutes", 5 * 60),
-        ("10 minutes", 10 * 60),
-        ("15 minutes", 15 * 60),
-    ]
+    private let workPresets: [TimeInterval] = [10, 15, 20, 25, 30, 45, 60].map { $0 * 60 }
+    private let breakPresets: [TimeInterval] = [15, 20, 30, 45, 60, 120]
+    private let longBreakPresets: [TimeInterval] = [2, 3, 5, 10, 15].map { $0 * 60 }
 
     var body: some View {
         Form {
             // MARK: - General
-            Section("General") {
-                Picker("Take a break every", selection: $workSelection) {
-                    ForEach(workPresets, id: \.1) { Text($0.0).tag($0.1) }
+            Section(L10n.string("General")) {
+                Picker(L10n.string("Take a break every"), selection: $workSelection) {
+                    ForEach(workPresets, id: \.self) { Text(L10n.duration($0)).tag($0) }
                     Divider()
-                    Text("Custom").tag(kCustom)
+                    Text(L10n.string("Custom")).tag(kCustom)
                 }
                 .onChange(of: workSelection) { _, val in
                     if val != kCustom { workDuration = val }
                 }
 
                 if workSelection == kCustom {
-                    LabeledContent("Custom interval") {
+                    LabeledContent(L10n.string("Custom interval")) {
                         CustomTimeFields(
                             minutes: $customWorkMin, seconds: $customWorkSec,
                             minRange: 0...180, secRange: 0...59,
-                            suffix: "of focused screen time"
+                            suffix: L10n.string("of focused screen time")
                         ) { syncCustomWork() }
                     }
                 }
 
-                Picker("Rest for", selection: $breakSelection) {
-                    ForEach(breakPresets, id: \.1) { Text($0.0).tag($0.1) }
+                Picker(L10n.string("Rest for"), selection: $breakSelection) {
+                    ForEach(breakPresets, id: \.self) { Text(L10n.duration($0)).tag($0) }
                     Divider()
-                    Text("Custom").tag(kCustom)
+                    Text(L10n.string("Custom")).tag(kCustom)
                 }
                 .onChange(of: breakSelection) { _, val in
                     if val != kCustom { breakDuration = val }
                 }
 
                 if breakSelection == kCustom {
-                    LabeledContent("Custom duration") {
+                    LabeledContent(L10n.string("Custom duration")) {
                         CustomTimeFields(
                             minutes: $customBreakMin, seconds: $customBreakSec,
                             minRange: 0...30, secRange: 0...59
@@ -102,31 +79,31 @@ struct BreakScheduleSettingsView: View {
                     }
                 }
 
-                Toggle("Delay break while typing or dragging", isOn: $delayWhileTyping)
+                Toggle(L10n.string("Delay break while typing or dragging"), isOn: $delayWhileTyping)
             }
 
             // MARK: - Long Breaks
-            Section("Long Breaks") {
-                Toggle("Enable long breaks", isOn: $longBreakEnabled)
+            Section(L10n.string("Long Breaks")) {
+                Toggle(L10n.string("Enable long breaks"), isOn: $longBreakEnabled)
 
                 if longBreakEnabled {
-                    Picker("Every", selection: $longBreakInterval) {
+                    Picker(L10n.string("Every"), selection: $longBreakInterval) {
                         ForEach([2, 3, 4, 5, 6], id: \.self) {
-                            Text("Every \($0) breaks").tag($0)
+                            Text(L10n.format("Every %lld breaks", $0)).tag($0)
                         }
                     }
 
-                    Picker("Duration", selection: $longBreakSelection) {
-                        ForEach(longBreakPresets, id: \.1) { Text($0.0).tag($0.1) }
+                    Picker(L10n.string("Duration"), selection: $longBreakSelection) {
+                        ForEach(longBreakPresets, id: \.self) { Text(L10n.duration($0)).tag($0) }
                         Divider()
-                        Text("Custom").tag(kCustom)
+                        Text(L10n.string("Custom")).tag(kCustom)
                     }
                     .onChange(of: longBreakSelection) { _, val in
                         if val != kCustom { longBreakDuration = val }
                     }
 
                     if longBreakSelection == kCustom {
-                        LabeledContent("Custom duration") {
+                        LabeledContent(L10n.string("Custom duration")) {
                             CustomTimeFields(
                                 minutes: $customLongMin, seconds: $customLongSec,
                                 minRange: 0...60, secRange: 0...59
@@ -137,67 +114,67 @@ struct BreakScheduleSettingsView: View {
             }
 
             // MARK: - Skip Difficulty
-            Section("Break Skip Difficulty") {
-                Picker("Difficulty", selection: $skipDifficulty) {
-                    Text("Easy — Skip freely").tag(SkipDifficulty.casual)
-                    Text("Normal — Wait before skipping").tag(SkipDifficulty.balanced)
-                    Text("Strict — Cannot skip").tag(SkipDifficulty.hardcore)
+            Section(L10n.string("Break Skip Difficulty")) {
+                Picker(L10n.string("Difficulty"), selection: $skipDifficulty) {
+                    Text(L10n.string("Easy — Skip freely")).tag(SkipDifficulty.casual)
+                    Text(L10n.string("Normal — Wait before skipping")).tag(SkipDifficulty.balanced)
+                    Text(L10n.string("Strict — Cannot skip")).tag(SkipDifficulty.hardcore)
                 }
                 .pickerStyle(.radioGroup)
             }
 
             // MARK: - Daily Budget
-            Section("Daily Budget") {
-                limitPicker("Snoozes per break", selection: $maxSnoozesPerBreak, options: [1, 2, 3])
-                limitPicker("Snoozes per day", selection: $dailySnoozeLimit, options: [3, 5, 10])
-                limitPicker("Skipped breaks per day", selection: $dailySkipLimit, options: [1, 3, 5])
-                Text("Ending a break early counts as skipping it. Daily limits reset at midnight.")
+            Section(L10n.string("Daily Budget")) {
+                limitPicker(L10n.string("Snoozes per break"), selection: $maxSnoozesPerBreak, options: [1, 2, 3])
+                limitPicker(L10n.string("Snoozes per day"), selection: $dailySnoozeLimit, options: [3, 5, 10])
+                limitPicker(L10n.string("Skipped breaks per day"), selection: $dailySkipLimit, options: [1, 3, 5])
+                Text(L10n.string("Ending a break early counts as skipping it. Daily limits reset at midnight."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             // MARK: - Office Hours
-            Section("Office Hours") {
-                Toggle("Only run during office hours", isOn: $officeHoursEnabled)
+            Section(L10n.string("Office Hours")) {
+                Toggle(L10n.string("Only run during office hours"), isOn: $officeHoursEnabled)
                 if officeHoursEnabled {
-                    hourPicker("Start", selection: $officeHoursStartHour)
-                    hourPicker(officeHoursEndHour <= officeHoursStartHour ? "End (next day)" : "End", selection: $officeHoursEndHour)
-                    LabeledContent("Days") {
+                    hourPicker(L10n.string("Start"), selection: $officeHoursStartHour)
+                    hourPicker(officeHoursEndHour <= officeHoursStartHour ? L10n.string("End (next day)") : L10n.string("End"), selection: $officeHoursEndHour)
+                    LabeledContent(L10n.string("Days")) {
                         HStack(spacing: 4) {
                             ForEach(orderedWeekdays, id: \.self) { day in
-                                Toggle(Calendar.current.shortWeekdaySymbols[day - 1], isOn: weekdayBinding(day))
+                                Toggle(weekdaySymbols[day - 1], isOn: weekdayBinding(day))
                                     .toggleStyle(.button)
                                     .controlSize(.small)
                             }
                         }
                     }
-                    Text("If you stop Daydreamer during office hours, it stays off until the next period starts.")
+                    Text(L10n.string("If you stop Daydreamer during office hours, it stays off until the next period starts."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             // MARK: - Reminder
-            Section("Break Reminder") {
-                Toggle("Show a reminder before a break appears", isOn: $showPreBreakReminder)
+            Section(L10n.string("Break Reminder")) {
+                Toggle(L10n.string("Show a reminder before a break appears"), isOn: $showPreBreakReminder)
                 if showPreBreakReminder {
-                    Picker("Show reminder", selection: $preBreakAdvance) {
-                        Text("30 seconds before").tag(TimeInterval(30))
-                        Text("1 minute before").tag(TimeInterval(60))
-                        Text("2 minutes before").tag(TimeInterval(120))
+                    Picker(L10n.string("Show reminder"), selection: $preBreakAdvance) {
+                        Text(L10n.format("%@ before", L10n.duration(30))).tag(TimeInterval(30))
+                        Text(L10n.format("%@ before", L10n.duration(60))).tag(TimeInterval(60))
+                        Text(L10n.format("%@ before", L10n.duration(120))).tag(TimeInterval(120))
                     }
-                    Toggle("Play a sound when the reminder appears", isOn: $playReminderSound)
+                    Toggle(L10n.string("Play a sound when the reminder appears"), isOn: $playReminderSound)
                 }
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Break Schedule")
+        .navigationTitle(L10n.string("Break Schedule"))
         .onAppear { initSelections() }
     }
 
     private func limitPicker(_ title: String, selection: Binding<Int>, options: [Int]) -> some View {
         Picker(title, selection: selection) {
-            Text("Unlimited").tag(0)
+            Text(L10n.string("Unlimited")).tag(0)
             ForEach(options, id: \.self) { Text("\($0)").tag($0) }
         }
     }
@@ -206,6 +183,12 @@ struct BreakScheduleSettingsView: View {
         Picker(title, selection: selection) {
             ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
         }
+    }
+
+    private var weekdaySymbols: [String] {
+        var calendar = Calendar.current
+        calendar.locale = L10n.locale
+        return calendar.shortWeekdaySymbols
     }
 
     /// Weekday numbers starting from the user's first day of the week.
@@ -229,9 +212,9 @@ struct BreakScheduleSettingsView: View {
     // MARK: - Init & Sync
 
     private func initSelections() {
-        workSelection = workPresets.contains(where: { $0.1 == workDuration }) ? workDuration : kCustom
-        breakSelection = breakPresets.contains(where: { $0.1 == breakDuration }) ? breakDuration : kCustom
-        longBreakSelection = longBreakPresets.contains(where: { $0.1 == longBreakDuration }) ? longBreakDuration : kCustom
+        workSelection = workPresets.contains(workDuration) ? workDuration : kCustom
+        breakSelection = breakPresets.contains(breakDuration) ? breakDuration : kCustom
+        longBreakSelection = longBreakPresets.contains(longBreakDuration) ? longBreakDuration : kCustom
 
         customWorkMin = Int(workDuration) / 60
         customWorkSec = Int(workDuration) % 60
@@ -279,7 +262,7 @@ private struct CustomTimeFields: View {
                     minutes = v.clamped(to: minRange)
                     onChanged()
                 }
-            Text("min")
+            Text(L10n.string("min"))
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
 
@@ -292,7 +275,7 @@ private struct CustomTimeFields: View {
                     seconds = v.clamped(to: secRange)
                     onChanged()
                 }
-            Text("sec")
+            Text(L10n.string("sec"))
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
 

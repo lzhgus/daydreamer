@@ -25,13 +25,13 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 
     var shortName: String {
         switch self {
-        case .general: return "General"
-        case .breakSchedule: return "Breaks"
-        case .focusOn: return "Focus"
-        case .paper: return "Paper"
-        case .smartPause: return "Pause"
-        case .wellness: return "Wellness"
-        case .scenes: return "Scenes"
+        case .general: return L10n.string("General")
+        case .breakSchedule: return L10n.string("Breaks")
+        case .focusOn: return L10n.string("Focus")
+        case .paper: return L10n.string("Paper")
+        case .smartPause: return L10n.string("Pause")
+        case .wellness: return L10n.string("Wellness")
+        case .scenes: return L10n.string("Scenes")
         }
     }
 }

@@ -1,0 +1,3 @@
+/* The English text is in Info.plist. */
+"NSCalendarsUsageDescription" = "Daydreamer consulta las reuniones en curso del calendario para pausar los recordatorios de descanso. El contenido de los eventos no sale de este Mac.";
+"NSCalendarsFullAccessUsageDescription" = "Daydreamer consulta las reuniones en curso del calendario para pausar los recordatorios de descanso. El contenido de los eventos no sale de este Mac.";

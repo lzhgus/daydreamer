@@ -7,13 +7,13 @@ struct AddAppMenu: View {
     let onAdd: (_ bundleID: String, _ name: String) -> Void
 
     var body: some View {
-        Menu("Add App…") {
+        Menu(L10n.string("Add App…")) {
             // Built when the settings view updates, so a just-launched app may need "Choose".
             ForEach(runningApps, id: \.bundleID) { app in
                 Button(app.name) { onAdd(app.bundleID, app.name) }
             }
             Divider()
-            Button("Choose from Disk…", action: chooseFromDisk)
+            Button(L10n.string("Choose from Disk…"), action: chooseFromDisk)
         }
         .fixedSize()
     }
@@ -34,7 +34,7 @@ struct AddAppMenu: View {
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add"
+        panel.prompt = L10n.string("Add")
         guard panel.runModal() == .OK else { return }
         for url in panel.urls {
             guard let id = Bundle(url: url)?.bundleIdentifier else { continue }
@@ -65,7 +65,7 @@ struct AppListRow<Controls: View>: View {
             Button(action: onRemove) { Image(systemName: "minus.circle") }
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
-                .accessibilityLabel("Remove \(name)")
+                .accessibilityLabel(L10n.format("Remove %@", name))
         }
     }
 }

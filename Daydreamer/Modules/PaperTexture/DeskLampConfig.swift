@@ -10,11 +10,11 @@ enum DeskLampPosition: String, Codable, CaseIterable {
 
     var name: String {
         switch self {
-        case .top: return "Top"
-        case .topLeft: return "Top left"
-        case .topRight: return "Top right"
-        case .left: return "Left"
-        case .right: return "Right"
+        case .top: return L10n.string("Top")
+        case .topLeft: return L10n.string("Top left")
+        case .topRight: return L10n.string("Top right")
+        case .left: return L10n.string("Left")
+        case .right: return L10n.string("Right")
         }
     }
 
@@ -66,12 +66,12 @@ enum DeskLampPreset: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .quietAurora: return "Quiet Aurora"
-        case .goldenHour: return "Golden Hour"
-        case .softCandlelight: return "Soft Candlelight"
-        case .midnightOil: return "Midnight Oil"
-        case .nookLantern: return "Nook Lantern"
-        case .gallerySpot: return "Gallery Spot"
+        case .quietAurora: return L10n.string("Quiet Aurora")
+        case .goldenHour: return L10n.string("Golden Hour")
+        case .softCandlelight: return L10n.string("Soft Candlelight")
+        case .midnightOil: return L10n.string("Midnight Oil")
+        case .nookLantern: return L10n.string("Nook Lantern")
+        case .gallerySpot: return L10n.string("Gallery Spot")
         }
     }
 

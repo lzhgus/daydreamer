@@ -22,30 +22,13 @@ struct BreakOverlayView: View {
     }
 
     private var breakTitle: String {
-        switch Defaults[.breakMessageMode] {
-        case .default_:
-            return "Time to daydream"
-        case .randomQuote:
-            return currentQuote?.text ?? "Time to daydream"
-        case .custom:
-            let t = Defaults[.customBreakTitle]
-            return t.isEmpty ? "Time to daydream" : t
-        }
+        let custom = Defaults[.breakMessageMode] == .custom ? Defaults[.customBreakTitle] : ""
+        return custom.isEmpty ? L10n.string("Time to daydream") : custom
     }
 
     private var breakSubtitle: String {
-        switch Defaults[.breakMessageMode] {
-        case .default_:
-            return "Look outside and let your mind wander"
-        case .randomQuote:
-            guard let q = currentQuote else { return "" }
-            let a = q.author
-            if a.isEmpty || a == "Unknown" || a == "-" { return "" }
-            return "— \(a)"
-        case .custom:
-            let s = Defaults[.customBreakSubtitle]
-            return s.isEmpty ? "Look outside and let your mind wander" : s
-        }
+        let custom = Defaults[.breakMessageMode] == .custom ? Defaults[.customBreakSubtitle] : ""
+        return custom.isEmpty ? L10n.string("Look outside and let your mind wander") : custom
     }
 
     private var remainingSeconds: Int {
@@ -86,7 +69,7 @@ struct BreakOverlayView: View {
                 if let scene {
                     HStack(spacing: 4) {
                         Image(systemName: scene.icon)
-                        Text(scene.name)
+                        Text(scene.localizedName)
                     }
                     .font(.system(size: 11))
                     .foregroundStyle(.white.opacity(0.45))
@@ -97,7 +80,7 @@ struct BreakOverlayView: View {
 
                 Spacer()
 
-                Text("Current time is \(formattedTime)")
+                Text(L10n.format("Current time is %@", formattedTime))
                     .font(.system(size: 15))
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.65))
@@ -128,7 +111,7 @@ struct BreakOverlayView: View {
                 Spacer()
 
                 VStack(spacing: 14) {
-                    Text(isPreview ? "Preview — press Esc to close" : skipController.hint(elapsedInBreak: appState.elapsedInBreak))
+                    Text(isPreview ? L10n.string("Preview — press Esc to close") : skipController.hint(elapsedInBreak: appState.elapsedInBreak))
                         .font(.system(size: 13))
                         .monospacedDigit()
                         .foregroundStyle(.white.opacity(0.5))
@@ -154,48 +137,59 @@ struct BreakOverlayView: View {
     }
 
     @ViewBuilder private var message: some View {
-        if Defaults[.breakMessageMode] == .randomQuote {
-            // Quotes: English text only, author below if available
-            VStack(spacing: 16) {
-                Text(breakTitle)
-                    .font(.system(size: 30, weight: .light, design: .serif))
-                    .foregroundStyle(.white.opacity(0.92))
-                    .lineSpacing(10)
-
-                if !breakSubtitle.isEmpty {
-                    Text(breakSubtitle)
-                        .font(.system(size: 15, design: .serif))
-                        .foregroundStyle(.white.opacity(0.6))
-                }
-            }
-            .multilineTextAlignment(.center)
+        if let currentQuote {
+            quote(currentQuote)
         } else {
-            // Default / Custom: use Great Vibes calligraphy
+            // Default / Custom: use Great Vibes for Latin scripts and serif fonts for CJK glyphs.
             VStack(spacing: 12) {
                 Text(breakTitle)
-                    .font(.custom("GreatVibes-Regular", size: 64))
+                    .font(breakTitle.hasCJK ? .breakSerif(size: 48, for: breakTitle) : .custom("GreatVibes-Regular", size: 64))
                     .foregroundStyle(.white.opacity(0.92))
 
                 Text(breakSubtitle)
-                    .font(.system(size: 18, weight: .light, design: .serif))
+                    .font(breakSubtitle.hasCJK ? .breakSerif(size: 18, for: breakSubtitle) : .system(size: 18, weight: .light, design: .serif))
                     .foregroundStyle(.white.opacity(0.65))
-                    .italic()
+                    .italic(!breakSubtitle.hasCJK)
                     .lineSpacing(6)
             }
             .multilineTextAlignment(.center)
         }
     }
 
+    /// The quote, its English original if that was translated, and its author.
+    private func quote(_ quote: Quote) -> some View {
+        VStack(spacing: 16) {
+            let headline = quote.headline(in: L10n.language)
+            Text(headline)
+                .font(.breakSerif(size: 30, for: headline))
+                .foregroundStyle(.white.opacity(0.92))
+                .lineSpacing(10)
+
+            if let original = quote.original(in: L10n.language) {
+                Text(original)
+                    .font(.system(size: 16, weight: .light, design: .serif))
+                    .foregroundStyle(.white.opacity(0.65))
+                    .lineSpacing(5)
+            }
+            if let attribution = quote.attribution {
+                Text(attribution)
+                    .font(.system(size: 15, design: .serif))
+                    .foregroundStyle(.white.opacity(0.6))
+            }
+        }
+        .multilineTextAlignment(.center)
+    }
+
     private var buttons: some View {
         HStack(spacing: 16) {
             if isPreview {
-                Button(action: onSkip) { Label("Close Preview", systemImage: "xmark") }
+                Button(action: onSkip) { Label(L10n.string("Close Preview"), systemImage: "xmark") }
             } else {
                 if canSkip {
-                    Button(action: onSkip) { Label("Skip Break", systemImage: "forward.fill") }
+                    Button(action: onSkip) { Label(L10n.string("Skip Break"), systemImage: "forward.fill") }
                         .transition(.opacity.combined(with: .scale(scale: 0.9)))
                 }
-                Button(action: onLockScreen) { Label("Lock Screen", systemImage: "lock.fill") }
+                Button(action: onLockScreen) { Label(L10n.string("Lock Screen"), systemImage: "lock.fill") }
             }
         }
         .buttonStyle(BreakButtonStyle())
@@ -213,7 +207,7 @@ struct BreakOverlayView: View {
             }
             .frame(width: 220, height: 2.5)
             .accessibilityElement()
-            .accessibilityLabel("Break progress")
+            .accessibilityLabel(L10n.string("Break progress"))
             .accessibilityValue("\(Int(progress * 100))%")
     }
 
@@ -231,6 +225,30 @@ struct BreakOverlayView: View {
 
     private var formattedTime: String {
         Self.timeFormatter.string(from: Date())
+    }
+}
+
+private extension Font {
+    static func breakSerif(size: CGFloat, for text: String) -> Font {
+        if L10n.language == .ja || L10n.language == .ko {
+            return .system(size: size, weight: .light, design: .serif)
+        }
+        if text.hasChinese {
+            // Songti comes with macOS and avoids wide gaps after Chinese punctuation.
+            return .custom("STSongti-SC-Light", size: size)
+        }
+        return .system(size: size, weight: .light, design: .serif)
+    }
+}
+
+private extension String {
+    var hasChinese: Bool { unicodeScalars.contains { (0x3400...0x9FFF).contains($0.value) } }
+    var hasCJK: Bool {
+        hasChinese || unicodeScalars.contains {
+            (0x1100...0x11FF).contains($0.value) || // Hangul Jamo
+            (0x3040...0x30FF).contains($0.value) || // Hiragana and Katakana
+            (0xAC00...0xD7AF).contains($0.value)    // Hangul syllables
+        }
     }
 }
 

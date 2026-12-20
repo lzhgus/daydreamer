@@ -93,7 +93,7 @@ final class PreBreakNotifier {
                 self?.dismissByUser()
             }
         )
-        let hostingView = NSHostingView(rootView: view)
+        let hostingView = NSHostingView(rootView: view.followsAppLanguage())
         hostingView.wantsLayer = true
         hostingView.layer?.backgroundColor = .clear
         window?.contentView = hostingView

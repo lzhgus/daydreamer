@@ -13,18 +13,18 @@ final class IdleReturnBanner {
 
     static func message(for decision: LastIdleDecision) -> String {
         switch decision.kind {
-        case .countedAsBreak: return "Counted as a natural break (\(formatAway(decision.awayDuration)) away)"
-        case .resumedTimer: return "Welcome back — timer resumed"
+        case .countedAsBreak: return L10n.format("Counted as a natural break (%@ away)", formatAway(decision.awayDuration))
+        case .resumedTimer: return L10n.string("Welcome back — timer resumed")
         }
     }
 
     static func flipTitle(for decision: LastIdleDecision) -> String {
-        decision.kind == .countedAsBreak ? "Undo" : "Count as break"
+        decision.kind == .countedAsBreak ? L10n.string("Undo") : L10n.string("Count as break")
     }
 
     static func formatAway(_ duration: TimeInterval) -> String {
         let minutes = Int(duration / 60)
-        return minutes < 60 ? "\(minutes)m" : "\(minutes / 60)h \(minutes % 60)m"
+        return minutes < 60 ? L10n.format("%lldm", minutes) : L10n.format("%lldh %lldm", minutes / 60, minutes % 60)
     }
 
     func show(_ decision: LastIdleDecision) {

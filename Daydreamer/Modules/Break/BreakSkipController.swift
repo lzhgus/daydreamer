@@ -22,9 +22,9 @@ struct BreakSkipController {
 
     /// The line at the bottom of the break screen.
     func hint(elapsedInBreak: TimeInterval) -> String {
-        if canSkip(elapsedInBreak: elapsedInBreak) { return "Press Esc twice to skip the break" }
-        if isOutOfSkips { return "No skips left today — enjoy a full rest" }
-        if difficulty == .hardcore { return "Strict mode — enjoy a full rest" }
-        return "Skip unlocks in \(Int((skipDelay - elapsedInBreak).rounded(.up)))s..."
+        if canSkip(elapsedInBreak: elapsedInBreak) { return L10n.string("Press Esc twice to skip the break") }
+        if isOutOfSkips { return L10n.string("No skips left today — enjoy a full rest") }
+        if difficulty == .hardcore { return L10n.string("Strict mode — enjoy a full rest") }
+        return L10n.format("Skip unlocks in %llds...", Int((skipDelay - elapsedInBreak).rounded(.up)))
     }
 }

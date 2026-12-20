@@ -30,7 +30,7 @@ struct PreBreakNotifierView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "bolt.fill")
                             .font(.system(size: 9))
-                        Text("\(model.timeSinceBreak) min\(model.timeSinceBreak == 1 ? "" : "s") without a break")
+                        Text(L10n.format(model.timeSinceBreak == 1 ? "%lld min without a break" : "%lld mins without a break", model.timeSinceBreak))
                             .font(.system(size: 11, weight: .medium))
                     }
                     .foregroundStyle(.white.opacity(0.6))
@@ -60,7 +60,7 @@ struct PreBreakNotifierView: View {
                     .contentShape(Circle())
                 }
                 .buttonStyle(PlainFeedbackButtonStyle())
-                .accessibilityLabel("Close")
+                .accessibilityLabel(L10n.string("Close"))
             }
 
             // Countdown
@@ -70,23 +70,23 @@ struct PreBreakNotifierView: View {
                 .monospacedDigit()
 
             // Message
-            Text(model.budgetSummary ?? "Almost time. Your eyes will appreciate a quick rest.")
+            Text(model.budgetSummary ?? L10n.string("Almost time. Your eyes will appreciate a quick rest."))
                 .font(.system(size: 13))
                 .foregroundStyle(DaydreamerTheme.cream.opacity(0.7))
 
             // Action buttons — expand inline on hover
             HStack(spacing: 8) {
-                pillButton("Start this break now", highlighted: true, action: onStartNow)
+                pillButton(L10n.string("Start this break now"), highlighted: true, action: onStartNow)
 
                 if expanded {
-                    pillButton("+1m", enabled: model.canSnooze, action: { onSnooze(60) })
+                    pillButton(L10n.string("+1m"), enabled: model.canSnooze, action: { onSnooze(60) })
                         .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                    pillButton("+5m", enabled: model.canSnooze, action: { onSnooze(5 * 60) })
+                    pillButton(L10n.string("+5m"), enabled: model.canSnooze, action: { onSnooze(5 * 60) })
                         .transition(.opacity.combined(with: .scale(scale: 0.8)))
-                    pillButton("Skip this break", enabled: model.canSkip, action: onSkip)
+                    pillButton(L10n.string("Skip this break"), enabled: model.canSkip, action: onSkip)
                         .transition(.opacity.combined(with: .scale(scale: 0.8)))
                 } else {
-                    pillButton("Snooze  \u{203A}", action: {
+                    pillButton(L10n.string("Snooze") + "  \u{203A}", action: {
                         withAnimation(DaydreamerTheme.spring) { expanded = true }
                     })
                     .onHover { hovering in

@@ -1,0 +1,412 @@
+/* Shared */
+"Cancel" = "Annuler";
+"Delete" = "Supprimer";
+"Close" = "Fermer";
+"Custom" = "Personnalisé";
+"Title" = "Titre";
+"Subtitle" = "Sous-titre";
+"Style" = "Style";
+"Start" = "Démarrer";
+"End" = "Fin";
+"Behavior" = "Comportement";
+"Match system" = "Suivre le système";
+"Add" = "Ajouter";
+"Add App…" = "Ajouter une app…";
+"Choose from Disk…" = "Choisir sur le disque…";
+"Remove %@" = "Supprimer %@";
+"Unknown" = "App inconnue";
+
+/* Durations */
+"1 hour" = "1 heure";
+"1 minute" = "1 minute";
+"%lld minutes" = "%lld minutes";
+"%lld seconds" = "%lld secondes";
+"%lld min" = "%lld min";
+"%lldm" = "%lld min";
+"%lldh %lldm" = "%lld h %lld min";
+"%llds" = "%lld s";
+"%.1fs" = "%.1f s";
+"min" = "min";
+"sec" = "s";
+
+/* Onboarding */
+"Welcome to Daydreamer" = "Bienvenue dans Daydreamer";
+"Paper-soft display · Focus dimming · Smart eye breaks" = "Écran doux comme le papier · Atténuation pour la concentration · Pauses visuelles intelligentes";
+"Continue" = "Continuer";
+"Set your rhythm" = "Définissez votre rythme";
+"Work for" = "Travailler pendant";
+"Then rest for" = "Puis se reposer";
+"Try subtle paper texture" = "Essayez une discrète texture de papier";
+"Enable gentle blink/posture nudges" = "Activer les rappels doux pour les yeux et la posture";
+"You can change all of this later in Settings." = "Vous pourrez modifier tout cela plus tard dans Réglages.";
+"Start Daydreamer" = "Démarrer Daydreamer";
+
+/* Menu bar and Quick Look */
+"Start Break Now" = "Prendre une pause maintenant";
+"Settings..." = "Réglages…";
+"Quit" = "Quitter";
+"Now" = "Maintenant";
+"Stats" = "Statistiques";
+"until your next break" = "avant la prochaine pause";
+"left in this break" = "avant la fin de la pause";
+"Outside office hours" = "En dehors des heures de travail";
+"Timer paused" = "Minuteur en pause";
+"Ignore till next break" = "Ignorer jusqu’à la prochaine pause";
+"Daydreamer is off" = "Daydreamer est arrêté";
+"Less than a minute since your last break" = "Moins d’une minute depuis votre dernière pause";
+"%lld min since your last break" = "%lld min depuis votre dernière pause";
+"%@ away counted as a break" = "Absence de %@ comptabilisée comme pause";
+"%@ away not counted" = "Absence de %@ non comptabilisée";
+"Start Break" = "Prendre une pause";
+"Stop" = "Arrêter";
+"+1m" = "+1 min";
+"+5m" = "+5 min";
+"Postpone the next break by 5 minutes" = "Reporter la prochaine pause de 5 minutes";
+"Postpone 5 minutes" = "Reporter de 5 minutes";
+"Snooze limit reached" = "Limite de reports atteinte";
+"Daily skip limit reached" = "Limite quotidienne d’omissions atteinte";
+"%lld snooze left" = "%lld report restant";
+"%lld snoozes left" = "%lld reports restants";
+"%lld skip left today" = "%lld omission restante aujourd’hui";
+"%lld skips left today" = "%lld omissions restantes aujourd’hui";
+"Paused: %@" = "En pause : %@";
+"Paused: on a call on %@" = "En pause : appel sur %@";
+"Paused: watching video on %@" = "En pause : vidéo sur %@";
+"Paused: playing %@" = "En pause : jeu sur %@";
+"Paused: focusing in %@" = "En pause : concentration dans %@";
+"Paper" = "Papier";
+"Desk Lamp" = "Lampe de bureau";
+"Focus On" = "Concentration";
+"Strength" = "Intensité";
+"Dimming" = "Atténuation";
+"Disable Paper in %@" = "Désactiver Papier dans %@";
+"Enable Paper in %@" = "Activer Papier dans %@";
+
+/* Detected activities */
+"On a Call" = "En appel";
+"Video" = "Vidéo";
+"In a Meeting" = "En réunion";
+"Gaming" = "En jeu";
+"Deep Focus" = "Concentration profonde";
+"Fullscreen" = "Plein écran";
+"Idle" = "Inactif";
+"Screen Locked" = "Écran verrouillé";
+
+/* Stats */
+"Screen Time" = "Temps d’écran";
+"Breaks" = "Pauses";
+"Longest Streak" = "Plus longue série";
+"%lld taken, %lld natural, %lld skipped, %lld postponed" = "%lld effectuées, %lld naturelles, %lld ignorées, %lld reportées";
+"Screen time, last 7 days" = "Temps d’écran des 7 derniers jours";
+"Day" = "Jour";
+"Minutes" = "Minutes";
+"Stored only on this Mac" = "Stocké uniquement sur ce Mac";
+"Clear Stats" = "Effacer";
+"Clear Stats…" = "Effacer les statistiques…";
+"Delete all recorded stats?" = "Supprimer toutes les statistiques enregistrées ?";
+"This can't be undone." = "Cette action est irréversible.";
+"No data yet" = "Aucune donnée";
+"Screen Score" = "Score visuel";
+"%lld out of 100" = "%lld sur 100";
+"Based on breaks taken versus skipped, and on your longest stretch without a break" = "Selon les pauses effectuées ou ignorées, et votre plus longue période sans pause";
+
+/* Break screen */
+"Current time is %@" = "Il est actuellement %@";
+"Time to daydream" = "L'heure de rêver";
+"Look outside and let your mind wander" = "Regardez dehors et laissez votre esprit vagabonder";
+"Skip Break" = "Ignorer la pause";
+"Lock Screen" = "Verrouiller l’écran";
+"Close Preview" = "Fermer l’aperçu";
+"Preview — press Esc to close" = "Aperçu — appuyez sur Échap pour fermer";
+"Press Esc twice to skip the break" = "Appuyez deux fois sur Échap pour ignorer la pause";
+"Skip unlocks in %llds..." = "Attendez %lld s pour ignorer…";
+"Strict mode — enjoy a full rest" = "Mode strict — profitez d’une vraie pause";
+"No skips left today — enjoy a full rest" = "Plus d’omission possible aujourd’hui — profitez d’une vraie pause";
+"Break progress" = "Progression de la pause";
+
+/* Break scenes */
+"Paper Dusk" = "Crépuscule de papier";
+"Aurora Veil" = "Voile d’aurore";
+"Silk Sunset" = "Coucher de soie";
+"Forest Shafts" = "Rayons forestiers";
+"Starry Drift" = "Dérive étoilée";
+"Rainy Glass" = "Vitres sous la pluie";
+
+/* Break reminder */
+"%lld min without a break" = "%lld min sans pause";
+"%lld mins without a break" = "%lld min sans pause";
+"Almost time. Your eyes will appreciate a quick rest." = "C’est presque l’heure. Vos yeux apprécieront une courte pause.";
+"Start this break now" = "Prendre cette pause maintenant";
+"Snooze" = "Reporter";
+"Skip this break" = "Ignorer cette pause";
+
+/* Returning from idle */
+"Counted as a natural break (%@ away)" = "Comptabilisé comme pause naturelle (%@ d’absence)";
+"Welcome back — timer resumed" = "Bon retour — minuteur relancé";
+"Undo" = "Annuler";
+"Count as break" = "Comptabiliser comme pause";
+
+/* Nudges */
+"Done" = "Terminé";
+"Blink" = "Clignez des yeux";
+"A few slow blinks keep your eyes moist" = "Quelques clignements lents gardent vos yeux humides";
+"Check your posture" = "Vérifiez votre posture";
+"Sit tall and drop your shoulders" = "Redressez votre dos et relâchez vos épaules";
+"Drink water" = "Buvez de l’eau";
+"Take a few sips" = "Buvez quelques gorgées";
+"Stretch" = "Étirez-vous";
+"Loosen your neck and wrists" = "Détendez votre nuque et vos poignets";
+"New nudge" = "Nouveau rappel";
+"Bell" = "Cloche";
+"Water" = "Eau";
+"Walk" = "Marche";
+"Hands" = "Mains";
+"Breathe" = "Respiration";
+"Tea" = "Thé";
+"Medicine" = "Médicament";
+"Nature" = "Nature";
+"Heart" = "Cœur";
+
+/* Settings: tabs */
+"General" = "Général";
+"Break Schedule" = "Horaire des pauses";
+"Focus" = "Attention";
+"Smart Pause" = "Pause intelligente";
+"Pause" = "Pause";
+"Wellness" = "Santé";
+"Scenes & Appearance" = "Scènes et apparence";
+"Scenes" = "Scènes";
+
+/* Settings: General */
+"Startup" = "Démarrage";
+"Launch at login" = "Ouvrir à la connexion";
+"Language" = "Language / Langue";
+"Menu Bar" = "Barre des menus";
+"Display" = "Affichage";
+"Icon only" = "Icône uniquement";
+"Icon and text" = "Icône et texte";
+"Timer style" = "Style du minuteur";
+"Keyboard Shortcuts" = "Raccourcis clavier";
+"Start / stop Daydreamer" = "Démarrer ou arrêter Daydreamer";
+"Start break now" = "Prendre une pause maintenant";
+"Toggle Focus On" = "Activer ou désactiver Concentration";
+"Toggle paper texture" = "Activer ou désactiver la texture de papier";
+"Next pinned texture" = "Texture épinglée suivante";
+"Toggle desk lamp" = "Activer ou désactiver la lampe";
+
+/* Settings: Breaks */
+"Take a break every" = "Prendre une pause toutes les";
+"Custom interval" = "Intervalle personnalisé";
+"of focused screen time" = "de temps d’écran en concentration";
+"Rest for" = "Se reposer pendant";
+"Custom duration" = "Durée personnalisée";
+"Delay break while typing or dragging" = "Retarder la pause pendant la saisie ou le glisser";
+"Long Breaks" = "Pauses longues";
+"Enable long breaks" = "Activer les pauses longues";
+"Every" = "Toutes les";
+"Every %lld breaks" = "Toutes les %lld pauses";
+"Duration" = "Durée";
+"Break Skip Difficulty" = "Difficulté pour ignorer une pause";
+"Difficulty" = "Difficulté";
+"Easy — Skip freely" = "Facile — Ignorer librement";
+"Normal — Wait before skipping" = "Normal — Attendre avant d’ignorer";
+"Strict — Cannot skip" = "Strict — Impossible d’ignorer";
+"Daily Budget" = "Limite quotidienne";
+"Snoozes per break" = "Reports par pause";
+"Snoozes per day" = "Reports par jour";
+"Skipped breaks per day" = "Pauses ignorées par jour";
+"Unlimited" = "Illimité";
+"Ending a break early counts as skipping it. Daily limits reset at midnight." = "Terminer une pause plus tôt compte comme une omission. Les limites quotidiennes sont réinitialisées à minuit.";
+"Office Hours" = "Heures de travail";
+"Only run during office hours" = "Fonctionner uniquement pendant les heures de travail";
+"End (next day)" = "Fin (lendemain)";
+"Days" = "Jours";
+"If you stop Daydreamer during office hours, it stays off until the next period starts." = "Si vous arrêtez Daydreamer pendant les heures de travail, il reste arrêté jusqu’au début de la prochaine période.";
+"Break Reminder" = "Rappel de pause";
+"Show a reminder before a break appears" = "Afficher un rappel avant la pause";
+"Show reminder" = "Afficher le rappel";
+"%@ before" = "%@ avant";
+"Play a sound when the reminder appears" = "Émettre un son à l’affichage du rappel";
+
+/* Settings: Focus */
+"Enable Focus On" = "Activer Concentration";
+"Dims background windows so you can focus on the active one." = "Atténue les fenêtres en arrière-plan pour vous concentrer sur la fenêtre active.";
+"Intensity" = "Intensité";
+"Animation speed" = "Vitesse d’animation";
+"Color" = "Couleur";
+"Hex" = "Hexadécimal";
+"Highlight mode" = "Mode de surbrillance";
+"Single window" = "Fenêtre unique";
+"All windows of current app" = "Toutes les fenêtres de l’app active";
+"Multi-monitor" = "Plusieurs écrans";
+"Independent per screen" = "Indépendant sur chaque écran";
+"Primary screen only" = "Écran principal uniquement";
+"Disable dimming when desktop is clicked" = "Désactiver l’atténuation au clic sur le bureau";
+
+/* Settings: Paper and desk lamp */
+"Paper Texture" = "Texture de papier";
+"Enable paper texture" = "Activer la texture de papier";
+"Texture for" = "Texture pour";
+"Light theme" = "Thème clair";
+"Dark theme" = "Thème sombre";
+"Pin up to %lld textures to switch between them from the menu bar or with a shortcut." = "Épinglez jusqu’à %lld textures pour passer de l’une à l’autre depuis la barre des menus ou avec un raccourci.";
+"Pin" = "Épingler";
+"Unpin" = "Désépingler";
+"Pin %@" = "Épingler %@";
+"Unpin %@" = "Désépingler %@";
+"Light and Dark" = "Clair et sombre";
+"Theme" = "Thème";
+"By time of day" = "Selon l’heure";
+"Always light" = "Toujours clair";
+"Always dark" = "Toujours sombre";
+"Light from" = "Clair à partir de";
+"Dark from" = "Sombre à partir de";
+"Enable desk lamp" = "Activer la lampe";
+"Preset" = "Préréglage";
+"Position" = "Position";
+"Warmth" = "Chaleur";
+"Spread" = "Diffusion";
+"Brightness" = "Luminosité";
+"Only in dark theme" = "Thème sombre uniquement";
+"Keep menu bar clean" = "Ne pas recouvrir la barre des menus";
+"Hide in screenshots and recordings" = "Masquer dans les captures et enregistrements";
+"Some recording apps on recent macOS versions capture the overlay anyway." = "Certaines apps d’enregistrement sur les versions récentes de macOS capturent malgré tout la superposition.";
+"Apps" = "Apps";
+"Show paper and lamp" = "Afficher le papier et la lampe";
+"Everywhere except" = "Partout sauf";
+"Only in" = "Uniquement dans";
+"Add an app to see the overlay." = "Ajoutez une app pour voir la superposition.";
+"Classic Matte" = "Mat classique";
+"Fine cotton matte" = "Fin coton mat";
+"Whisper Weave" = "Tissage subtil";
+"Ultra-fine diagonal twill" = "Serge diagonale ultrafine";
+"Saddle Linen" = "Lin naturel";
+"Crossed linen threads" = "Fils de lin entrecroisés";
+"Painter's Press" = "Pressé";
+"Cold-press watercolor tooth" = "Grain d’aquarelle pressée à froid";
+"Vellum Mist" = "Vélin";
+"Soft vellum grain" = "Grain de vélin doux";
+"Sunbaked Parchment" = "Parchemin";
+"Warm parchment fibers" = "Fibres chaleureuses de parchemin";
+"Quiet Aurora" = "Aurore paisible";
+"Golden Hour" = "Heure dorée";
+"Soft Candlelight" = "Douce bougie";
+"Midnight Oil" = "Lueur de minuit";
+"Nook Lantern" = "Lanterne de coin";
+"Gallery Spot" = "Projecteur";
+"Top" = "Haut";
+"Top left" = "En haut à gauche";
+"Top right" = "En haut à droite";
+"Left" = "Gauche";
+"Right" = "Droite";
+
+/* Settings: Smart Pause */
+"Automatically pause during high-engagement activities" = "Mettre automatiquement en pause les activités très absorbantes";
+"Pause During" = "Mettre en pause pendant";
+"Meetings or Calls (camera/microphone active)" = "Réunions ou appels (caméra ou micro actifs)";
+"Fullscreen Apps (gaming, presentations)" = "Apps en plein écran (jeux, présentations)";
+"Video Playback" = "Lecture vidéo";
+"Gaming (fullscreen games)" = "Jeux (jeux en plein écran)";
+"Cooldown" = "Délai de reprise";
+"Resume after activity ends" = "Reprendre à la fin de l’activité";
+"Immediately" = "Immédiatement";
+"Dictation Apps" = "Apps de dictée";
+"Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already." = "La saisie vocale ne compte pas comme un appel. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless et Dictée macOS sont déjà reconnus.";
+"Calendar Meetings" = "Réunions du calendrier";
+"Pause during calendar events" = "Mettre en pause pendant les événements du calendrier";
+"Calendar access" = "Autorisation du calendrier";
+"Allowed" = "Autorisé";
+"Asked when you turn this on" = "Demandé à l’activation";
+"Restricted on this Mac" = "Restreint sur ce Mac";
+"Not allowed" = "Non autorisé";
+"Open System Settings…" = "Ouvrir Réglages Système…";
+"All-day events, events marked as free and invitations you declined are ignored." = "Les événements sur toute la journée, ceux marqués comme libres et les invitations refusées sont ignorés.";
+"Deep Focus Apps" = "Apps de concentration profonde";
+"Pause while using specific apps" = "Mettre en pause avec certaines apps";
+"Pause %@" = "Mettre en pause : %@";
+"When open" = "Quand l’app est ouverte";
+"When frontmost" = "Quand l’app est au premier plan";
+"When fullscreen" = "Quand l’app est en plein écran";
+"Idle Detection" = "Détection d’inactivité";
+"Pause when I step away" = "Mettre en pause quand je m’absente";
+"Pause after" = "Mettre en pause après";
+"Count as a natural break after" = "Comptabiliser comme pause naturelle après";
+"Tell me what happened when I return, with an undo button" = "M’expliquer ce qui s’est passé à mon retour, avec un bouton Annuler";
+"Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "Après une courte absence, le minuteur reprend où il s’était arrêté. Une absence plus courte qu’une pause n’est jamais comptabilisée comme une pause.";
+
+/* Settings: Wellness */
+"Nudges" = "Rappels";
+"Enable nudges" = "Activer les rappels";
+"Small reminders that appear while you work and never interrupt breaks, calls or videos." = "De petits rappels s’affichent pendant votre travail, sans jamais interrompre les pauses, appels ou vidéos.";
+"Eyes and Posture" = "Yeux et posture";
+"Posture" = "Posture";
+"Start intervals over after a break" = "Recommencer les intervalles après une pause";
+"Keep on screen until dismissed" = "Garder à l’écran jusqu’à fermeture";
+"Play a sound" = "Émettre un son";
+"Your Nudges" = "Vos rappels";
+"Icon" = "Icône";
+"Delete Nudge" = "Supprimer le rappel";
+"Add Nudge" = "Ajouter un rappel";
+"Screen time, breaks and your Screen Score are recorded only on this Mac." = "Le temps d’écran, les pauses et votre score visuel sont enregistrés uniquement sur ce Mac.";
+
+/* Settings: Scenes */
+"Break Background" = "Fond de la pause";
+"Animated Scene" = "Scène animée";
+"Desktop Wallpaper" = "Fond d’écran";
+"Custom Image" = "Image personnalisée";
+"Background image" = "Image de fond";
+"Clear" = "Effacer";
+"Choose..." = "Choisir…";
+"Change..." = "Modifier…";
+"See your break screen. Your timer and stats aren't affected." = "Découvrez votre écran de pause. Le minuteur et les statistiques ne sont pas affectés.";
+"Preview Break (%llds)" = "Aperçu de la pause (%lld s)";
+"Break Message" = "Message de la pause";
+"Default — \"Time to daydream\"" = "Par défaut — \"L'heure de rêver\"";
+"Random Quote — A new quote each break" = "Citation aléatoire — Une nouvelle citation à chaque pause";
+"Custom — Your own text" = "Personnalisé — Votre propre texte";
+"Shows a different inspirational quote each time a break starts." = "Affiche une citation inspirante différente au début de chaque pause.";
+"Leave blank to use the default text." = "Laissez vide pour utiliser le texte par défaut.";
+"Break Music" = "Musique de la pause";
+"Play music during break" = "Écouter de la musique pendant la pause";
+"Source" = "Source";
+"Shuffle — Music library" = "Aléatoire — Bibliothèque musicale";
+"Reset to Default" = "Rétablir par défaut";
+"Choose File..." = "Choisir un fichier…";
+"Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them." = "Lit un morceau aléatoire à chaque pause. Ajoutez vos fichiers audio dans ~/Library/Application Support/Daydreamer/Music pour les inclure.";
+"Volume" = "Volume";
+
+/* Automation: refusals and results */
+"Daydreamer is still starting. Try again in a moment." = "Daydreamer est encore en cours de démarrage. Réessayez dans un instant.";
+"There is no break to skip." = "Il n’y a aucune pause à ignorer.";
+"Skipping breaks is turned off in Daydreamer's settings." = "L’omission des pauses est désactivée dans les réglages de Daydreamer.";
+"This break can't be skipped yet. Try again in a few seconds." = "Cette pause ne peut pas encore être ignorée. Réessayez dans quelques secondes.";
+"Daily skip limit reached." = "Limite quotidienne d’omissions atteinte.";
+"Snooze limit reached." = "Limite de reports atteinte.";
+"Breaks can only be postponed while the work countdown is running." = "Les pauses ne peuvent être reportées que pendant le compte à rebours de travail.";
+"Minutes must be between %lld and %lld." = "Les minutes doivent être comprises entre %lld et %lld.";
+"No screen time recorded today." = "Aucun temps d’écran enregistré aujourd’hui.";
+"Today: %@ of screen time, %@, Screen Score %lld." = "Aujourd’hui : %@ de temps d’écran, %@, score visuel %lld.";
+"%lld break" = "%lld pause";
+"%lld breaks" = "%lld pauses";
+
+/* Automation: Shortcuts actions, looked up by the system */
+"Starts a break right away." = "Démarre immédiatement une pause.";
+"Postpone Break" = "Reporter la pause";
+"Postpones the next break, if your snooze limit allows it." = "Reporte la prochaine pause si votre limite de reports le permet.";
+"Postpone break by ${minutes} minutes" = "Reporter la pause de ${minutes} minutes";
+"Start or Stop Daydreamer" = "Démarrer ou arrêter Daydreamer";
+"Starts Daydreamer if it is stopped, and stops it if it is running." = "Démarre Daydreamer s’il est arrêté, et l’arrête s’il est en cours d’exécution.";
+"Toggle Paper Texture" = "Activer ou désactiver la texture de papier";
+"Turns the paper texture on or off." = "Active ou désactive la texture de papier.";
+"Next Paper Texture" = "Texture de papier suivante";
+"Switches to the next paper texture." = "Passe à la texture de papier suivante.";
+"Toggle Desk Lamp" = "Activer ou désactiver la lampe";
+"Turns the desk lamp on or off." = "Active ou désactive la lampe.";
+"Toggle Focus Dimming" = "Activer ou désactiver l’atténuation de concentration";
+"Turns dimming of background windows on or off." = "Active ou désactive l’atténuation des fenêtres en arrière-plan.";
+"Get Today's Eye Health Summary" = "Obtenir le résumé visuel du jour";
+"Returns today's screen time, breaks and Screen Score." = "Renvoie le temps d’écran, les pauses et le score visuel du jour.";
+"Start or Stop" = "Démarrer ou arrêter";
+"Toggle Paper" = "Activer ou désactiver Papier";
+"Toggle Focus" = "Activer ou désactiver Attention";
+"Eye Health Summary" = "Résumé visuel";

@@ -13,7 +13,7 @@ struct NudgeBannerView: View {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(items) { row($0) }
             }
-            Button("Done", action: onDone)
+            Button(L10n.string("Done"), action: onDone)
                 .buttonStyle(WarmButtonStyle(isProminent: true))
             BannerCloseButton(action: onClose)
         }

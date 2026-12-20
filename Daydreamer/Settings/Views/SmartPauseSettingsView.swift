@@ -23,34 +23,34 @@ struct SmartPauseSettingsView: View {
 
     var body: some View {
         Form {
-            Section("Smart Pause") {
-                Toggle("Automatically pause during high-engagement activities", isOn: $smartPauseEnabled)
+            Section(L10n.string("Smart Pause")) {
+                Toggle(L10n.string("Automatically pause during high-engagement activities"), isOn: $smartPauseEnabled)
             }
             if smartPauseEnabled {
-                Section("Pause During") {
-                    Toggle("Meetings or Calls (camera/microphone active)", isOn: $meetingsEnabled)
-                    Toggle("Fullscreen Apps (gaming, presentations)", isOn: $fullscreenEnabled)
-                    Toggle("Video Playback", isOn: $videoEnabled)
-                    Toggle("Gaming (fullscreen games)", isOn: $gamingEnabled)
+                Section(L10n.string("Pause During")) {
+                    Toggle(L10n.string("Meetings or Calls (camera/microphone active)"), isOn: $meetingsEnabled)
+                    Toggle(L10n.string("Fullscreen Apps (gaming, presentations)"), isOn: $fullscreenEnabled)
+                    Toggle(L10n.string("Video Playback"), isOn: $videoEnabled)
+                    Toggle(L10n.string("Gaming (fullscreen games)"), isOn: $gamingEnabled)
                 }
                 if meetingsEnabled { dictationSection }
                 calendarSection
                 deepFocusSection
-                Section("Cooldown") {
-                    Picker("Resume after activity ends", selection: $cooldown) {
-                        Text("Immediately").tag(TimeInterval(0))
-                        Text("5 seconds").tag(TimeInterval(5))
-                        Text("10 seconds").tag(TimeInterval(10))
-                        Text("30 seconds").tag(TimeInterval(30))
-                        Text("1 minute").tag(TimeInterval(60))
-                        Text("2 minutes").tag(TimeInterval(120))
+                Section(L10n.string("Cooldown")) {
+                    Picker(L10n.string("Resume after activity ends"), selection: $cooldown) {
+                        Text(L10n.string("Immediately")).tag(TimeInterval(0))
+                        Text(L10n.duration(5)).tag(TimeInterval(5))
+                        Text(L10n.duration(10)).tag(TimeInterval(10))
+                        Text(L10n.duration(30)).tag(TimeInterval(30))
+                        Text(L10n.duration(60)).tag(TimeInterval(60))
+                        Text(L10n.duration(120)).tag(TimeInterval(120))
                     }
                 }
             }
             idleSection
         }
         .formStyle(.grouped)
-        .navigationTitle("Smart Pause")
+        .navigationTitle(L10n.string("Smart Pause"))
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             calendarStatus = CalendarAccess.status // may have changed in System Settings
         }
@@ -59,8 +59,8 @@ struct SmartPauseSettingsView: View {
     // MARK: - Dictation
 
     private var dictationSection: some View {
-        Section("Dictation Apps") {
-            caption("Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already.")
+        Section(L10n.string("Dictation Apps")) {
+            caption(L10n.string("Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already."))
             ForEach(dictationApps, id: \.self) { bundleID in
                 AppListRow(bundleID: bundleID, onRemove: { dictationApps.removeAll { $0 == bundleID } }) { EmptyView() }
             }
@@ -73,27 +73,27 @@ struct SmartPauseSettingsView: View {
     // MARK: - Calendar
 
     private var calendarSection: some View {
-        Section("Calendar Meetings") {
-            Toggle("Pause during calendar events", isOn: Binding(
+        Section(L10n.string("Calendar Meetings")) {
+            Toggle(L10n.string("Pause during calendar events"), isOn: Binding(
                 get: { calendarEnabled },
                 set: { $0 ? enableCalendar() : (calendarEnabled = false) }
             ))
-            LabeledContent("Calendar access", value: calendarStatusText)
+            LabeledContent(L10n.string("Calendar access"), value: calendarStatusText)
             if calendarStatus == .denied || calendarStatus == .writeOnly {
-                Button("Open System Settings…") {
+                Button(L10n.string("Open System Settings…")) {
                     NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars")!)
                 }
             }
-            caption("All-day events, events marked as free and invitations you declined are ignored.")
+            caption(L10n.string("All-day events, events marked as free and invitations you declined are ignored."))
         }
     }
 
     private var calendarStatusText: String {
         switch calendarStatus {
-        case .fullAccess: return "Allowed"
-        case .notDetermined: return "Asked when you turn this on"
-        case .restricted: return "Restricted on this Mac"
-        default: return "Not allowed"
+        case .fullAccess: return L10n.string("Allowed")
+        case .notDetermined: return L10n.string("Asked when you turn this on")
+        case .restricted: return L10n.string("Restricted on this Mac")
+        default: return L10n.string("Not allowed")
         }
     }
 
@@ -109,17 +109,17 @@ struct SmartPauseSettingsView: View {
     // MARK: - Deep focus
 
     private var deepFocusSection: some View {
-        Section("Deep Focus Apps") {
-            Toggle("Pause while using specific apps", isOn: $deepFocusEnabled)
+        Section(L10n.string("Deep Focus Apps")) {
+            Toggle(L10n.string("Pause while using specific apps"), isOn: $deepFocusEnabled)
             if deepFocusEnabled {
                 ForEach($deepFocusRules) { $rule in
                     AppListRow(bundleID: rule.bundleID, fallbackName: rule.appName, onRemove: { [id = rule.id] in
                         deepFocusRules.removeAll { $0.id == id }
                     }) {
-                        Picker("Pause \(rule.appName)", selection: $rule.condition) {
-                            Text("When open").tag(DeepFocusCondition.whenOpen)
-                            Text("When frontmost").tag(DeepFocusCondition.whenFrontmost)
-                            Text("When fullscreen").tag(DeepFocusCondition.whenFrontmostFullscreen)
+                        Picker(L10n.format("Pause %@", rule.appName), selection: $rule.condition) {
+                            Text(L10n.string("When open")).tag(DeepFocusCondition.whenOpen)
+                            Text(L10n.string("When frontmost")).tag(DeepFocusCondition.whenFrontmost)
+                            Text(L10n.string("When fullscreen")).tag(DeepFocusCondition.whenFrontmostFullscreen)
                         }
                         .labelsHidden()
                         .fixedSize()
@@ -136,24 +136,24 @@ struct SmartPauseSettingsView: View {
     // MARK: - Idle
 
     private var idleSection: some View {
-        Section("Idle Detection") {
-            Toggle("Pause when I step away", isOn: $idlePauseEnabled)
+        Section(L10n.string("Idle Detection")) {
+            Toggle(L10n.string("Pause when I step away"), isOn: $idlePauseEnabled)
             if idlePauseEnabled {
-                Picker("Pause after", selection: $idleThreshold) {
-                    Text("1 minute").tag(TimeInterval(60))
-                    Text("2 minutes").tag(TimeInterval(120))
-                    Text("5 minutes").tag(TimeInterval(300))
-                    Text("10 minutes").tag(TimeInterval(600))
+                Picker(L10n.string("Pause after"), selection: $idleThreshold) {
+                    Text(L10n.duration(60)).tag(TimeInterval(60))
+                    Text(L10n.duration(120)).tag(TimeInterval(120))
+                    Text(L10n.duration(300)).tag(TimeInterval(300))
+                    Text(L10n.duration(600)).tag(TimeInterval(600))
                 }
-                Picker("Count as a natural break after", selection: $idleResetThreshold) {
-                    Text("3 minutes").tag(TimeInterval(180))
-                    Text("5 minutes").tag(TimeInterval(300))
-                    Text("10 minutes").tag(TimeInterval(600))
-                    Text("15 minutes").tag(TimeInterval(900))
-                    Text("30 minutes").tag(TimeInterval(1800))
+                Picker(L10n.string("Count as a natural break after"), selection: $idleResetThreshold) {
+                    Text(L10n.duration(180)).tag(TimeInterval(180))
+                    Text(L10n.duration(300)).tag(TimeInterval(300))
+                    Text(L10n.duration(600)).tag(TimeInterval(600))
+                    Text(L10n.duration(900)).tag(TimeInterval(900))
+                    Text(L10n.duration(1800)).tag(TimeInterval(1800))
                 }
-                Toggle("Tell me what happened when I return, with an undo button", isOn: $askOnReturn)
-                caption("Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length.")
+                Toggle(L10n.string("Tell me what happened when I return, with an undo button"), isOn: $askOnReturn)
+                caption(L10n.string("Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length."))
             }
         }
     }

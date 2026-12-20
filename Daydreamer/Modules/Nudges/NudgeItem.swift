@@ -13,19 +13,19 @@ struct NudgeItem: Codable, Identifiable, Equatable, Defaults.Serializable {
     var isEnabled = true
 
     static func blink(every interval: TimeInterval) -> NudgeItem {
-        NudgeItem(id: "blink", title: "Blink", subtitle: "A few slow blinks keep your eyes moist", symbol: "eye", interval: interval)
+        NudgeItem(id: "blink", title: L10n.string("Blink"), subtitle: L10n.string("A few slow blinks keep your eyes moist"), symbol: "eye", interval: interval)
     }
 
     static func posture(every interval: TimeInterval) -> NudgeItem {
-        NudgeItem(id: "posture", title: "Check your posture", subtitle: "Sit tall and drop your shoulders", symbol: "figure.stand", interval: interval)
+        NudgeItem(id: "posture", title: L10n.string("Check your posture"), subtitle: L10n.string("Sit tall and drop your shoulders"), symbol: "figure.stand", interval: interval)
     }
 
     /// Starting points for custom nudges. Each call makes new items.
     static var templates: [NudgeItem] {
         [
-            NudgeItem(title: "Drink water", subtitle: "Take a few sips", symbol: "drop.fill", interval: 45 * 60),
-            NudgeItem(title: "Stretch", subtitle: "Loosen your neck and wrists", symbol: "figure.flexibility", interval: 60 * 60),
-            NudgeItem(title: "New nudge", subtitle: "", symbol: "bell.fill", interval: 30 * 60),
+            NudgeItem(title: L10n.string("Drink water"), subtitle: L10n.string("Take a few sips"), symbol: "drop.fill", interval: 45 * 60),
+            NudgeItem(title: L10n.string("Stretch"), subtitle: L10n.string("Loosen your neck and wrists"), symbol: "figure.flexibility", interval: 60 * 60),
+            NudgeItem(title: L10n.string("New nudge"), subtitle: "", symbol: "bell.fill", interval: 30 * 60),
         ]
     }
 

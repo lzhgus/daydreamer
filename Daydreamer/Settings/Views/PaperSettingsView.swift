@@ -34,7 +34,7 @@ struct PaperSettingsView: View {
             appsSection
         }
         .formStyle(.grouped)
-        .navigationTitle("Paper")
+        .navigationTitle(L10n.string("Paper"))
         .onChange(of: themeMode) { editing = PaperController.currentAppearance() }
         .onChange(of: colorScheme) { editing = PaperController.currentAppearance() }
     }
@@ -52,11 +52,11 @@ struct PaperSettingsView: View {
     }
 
     private var textureSection: some View {
-        Section("Paper Texture") {
-            Toggle("Enable paper texture", isOn: $paperEnabled)
-            Picker("Texture for", selection: $editing) {
-                Text("Light theme").tag(PaperAppearance.light)
-                Text("Dark theme").tag(PaperAppearance.dark)
+        Section(L10n.string("Paper Texture")) {
+            Toggle(L10n.string("Enable paper texture"), isOn: $paperEnabled)
+            Picker(L10n.string("Texture for"), selection: $editing) {
+                Text(L10n.string("Light theme")).tag(PaperAppearance.light)
+                Text(L10n.string("Dark theme")).tag(PaperAppearance.dark)
             }
             .pickerStyle(.segmented)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
@@ -72,8 +72,8 @@ struct PaperSettingsView: View {
                     )
                 }
             }
-            SettingsSlider(percent: "Strength", value: intensity)
-            Text("Pin up to \(paperMaxPinned) textures to switch between them from the menu bar or with a shortcut.")
+            SettingsSlider(percent: L10n.string("Strength"), value: intensity)
+            Text(L10n.format("Pin up to %lld textures to switch between them from the menu bar or with a shortcut.", paperMaxPinned))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -90,16 +90,16 @@ struct PaperSettingsView: View {
     // MARK: - Theme
 
     private var themeSection: some View {
-        Section("Light and Dark") {
-            Picker("Theme", selection: $themeMode) {
-                Text("Match system").tag(PaperThemeMode.system)
-                Text("By time of day").tag(PaperThemeMode.schedule)
-                Text("Always light").tag(PaperThemeMode.light)
-                Text("Always dark").tag(PaperThemeMode.dark)
+        Section(L10n.string("Light and Dark")) {
+            Picker(L10n.string("Theme"), selection: $themeMode) {
+                Text(L10n.string("Match system")).tag(PaperThemeMode.system)
+                Text(L10n.string("By time of day")).tag(PaperThemeMode.schedule)
+                Text(L10n.string("Always light")).tag(PaperThemeMode.light)
+                Text(L10n.string("Always dark")).tag(PaperThemeMode.dark)
             }
             if themeMode == .schedule {
-                hourPicker("Light from", selection: $lightStartHour)
-                hourPicker("Dark from", selection: $darkStartHour)
+                hourPicker(L10n.string("Light from"), selection: $lightStartHour)
+                hourPicker(L10n.string("Dark from"), selection: $darkStartHour)
             }
         }
     }
@@ -113,20 +113,20 @@ struct PaperSettingsView: View {
     // MARK: - Desk lamp
 
     private var lampSection: some View {
-        Section("Desk Lamp") {
-            Toggle("Enable desk lamp", isOn: $lampEnabled)
+        Section(L10n.string("Desk Lamp")) {
+            Toggle(L10n.string("Enable desk lamp"), isOn: $lampEnabled)
             if lampEnabled {
-                Picker("Preset", selection: lampPreset) {
-                    if lampPreset.wrappedValue == nil { Text("Custom").tag(DeskLampPreset?.none) }
+                Picker(L10n.string("Preset"), selection: lampPreset) {
+                    if lampPreset.wrappedValue == nil { Text(L10n.string("Custom")).tag(DeskLampPreset?.none) }
                     ForEach(DeskLampPreset.allCases) { Text($0.name).tag(DeskLampPreset?.some($0)) }
                 }
-                Picker("Position", selection: $lamp.position) {
+                Picker(L10n.string("Position"), selection: $lamp.position) {
                     ForEach(DeskLampPosition.allCases, id: \.self) { Text($0.name).tag($0) }
                 }
-                SettingsSlider(percent: "Warmth", value: $lamp.warmth)
-                SettingsSlider(percent: "Spread", value: $lamp.spread)
-                SettingsSlider(percent: "Brightness", value: $lamp.intensity)
-                Toggle("Only in dark theme", isOn: $lampDarkModeOnly)
+                SettingsSlider(percent: L10n.string("Warmth"), value: $lamp.warmth)
+                SettingsSlider(percent: L10n.string("Spread"), value: $lamp.spread)
+                SettingsSlider(percent: L10n.string("Brightness"), value: $lamp.intensity)
+                Toggle(L10n.string("Only in dark theme"), isOn: $lampDarkModeOnly)
             }
         }
     }
@@ -141,10 +141,10 @@ struct PaperSettingsView: View {
     // MARK: - Behavior
 
     private var behaviorSection: some View {
-        Section("Behavior") {
-            Toggle("Keep menu bar clean", isOn: $keepMenuBarClean)
-            Toggle("Hide in screenshots and recordings", isOn: $hideInScreenshots)
-            Text("Some recording apps on recent macOS versions capture the overlay anyway.")
+        Section(L10n.string("Behavior")) {
+            Toggle(L10n.string("Keep menu bar clean"), isOn: $keepMenuBarClean)
+            Toggle(L10n.string("Hide in screenshots and recordings"), isOn: $hideInScreenshots)
+            Text(L10n.string("Some recording apps on recent macOS versions capture the overlay anyway."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -153,20 +153,20 @@ struct PaperSettingsView: View {
     private var listedApps: Binding<[String]> { filterMode == .exclude ? $excludedApps : $includedApps }
 
     private var appsSection: some View {
-        Section("Apps") {
-            Picker("Show paper and lamp", selection: $filterMode) {
-                Text("Everywhere except").tag(PaperAppFilterMode.exclude)
-                Text("Only in").tag(PaperAppFilterMode.include)
+        Section(L10n.string("Apps")) {
+            Picker(L10n.string("Show paper and lamp"), selection: $filterMode) {
+                Text(L10n.string("Everywhere except")).tag(PaperAppFilterMode.exclude)
+                Text(L10n.string("Only in")).tag(PaperAppFilterMode.include)
             }
             ForEach(listedApps.wrappedValue, id: \.self) { bundleID in
                 AppListRow(bundleID: bundleID, onRemove: { listedApps.wrappedValue.removeAll { $0 == bundleID } }) { EmptyView() }
             }
             if filterMode == .include && includedApps.isEmpty {
-                Text("Add an app to see the overlay.")
+                Text(L10n.string("Add an app to see the overlay."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Button("Add App…", action: addApps)
+            Button(L10n.string("Add App…"), action: addApps)
         }
     }
 
@@ -175,7 +175,7 @@ struct PaperSettingsView: View {
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add"
+        panel.prompt = L10n.string("Add")
         guard panel.runModal() == .OK else { return }
         for id in panel.urls.compactMap({ Bundle(url: $0)?.bundleIdentifier }) where !listedApps.wrappedValue.contains(id) {
             listedApps.wrappedValue.append(id)
@@ -205,11 +205,13 @@ private struct PaperTextureCard: View {
                 .overlay(alignment: .topTrailing) { pinButton }
             Text(preset.name)
                 .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
+                .lineLimit(1)
             Text(preset.subtitle)
                 .font(.system(size: 10))
                 .foregroundStyle(.secondary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .lineLimit(1)
         .task(id: appearance) { tile = await PaperTextureGenerator.shared.tile(preset, appearance) }
     }
 
@@ -242,7 +244,7 @@ private struct PaperTextureCard: View {
         }
         .buttonStyle(.plain)
         .disabled(!isPinned && !canPin)
-        .help(isPinned ? "Unpin" : "Pin")
-        .accessibilityLabel(isPinned ? "Unpin \(preset.name)" : "Pin \(preset.name)")
+        .help(isPinned ? L10n.string("Unpin") : L10n.string("Pin"))
+        .accessibilityLabel(L10n.format(isPinned ? "Unpin %@" : "Pin %@", preset.name))
     }
 }

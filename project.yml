@@ -5,7 +5,7 @@ options:
     macOS: "14.0"
   xcodeVersion: "16.0"
   generateEmptyDirectories: true
-  defaultLocalizations: [en, zh-Hans]
+  defaultLocalizations: [en, zh-Hans, ja, ko, es, fr]
 
 settings:
   base:
@@ -61,6 +61,10 @@ targets:
       - path: DaydreamerTests
     dependencies:
       - target: Daydreamer
+    postBuildScripts:
+      - name: Copy app source for LocalizationTests
+        script: find "$SRCROOT/Daydreamer" -name '*.swift' -exec cat {} + > "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/AppSource.txt"
+        basedOnDependencyAnalysis: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.awesomemacapp.daydreamer.tests
@@ -77,6 +81,8 @@ schemes:
       config: Debug
     test:
       config: Debug
+      commandLineArguments:
+        "-appLanguage en": true # tests expect English, whatever the developer's own settings
       targets:
         - DaydreamerTests
     profile:

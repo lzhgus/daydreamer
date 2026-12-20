@@ -1,0 +1,412 @@
+/* Shared */
+"Cancel" = "キャンセル";
+"Delete" = "削除";
+"Close" = "閉じる";
+"Custom" = "カスタム";
+"Title" = "タイトル";
+"Subtitle" = "サブタイトル";
+"Style" = "スタイル";
+"Start" = "開始";
+"End" = "終了";
+"Behavior" = "動作";
+"Match system" = "システムに合わせる";
+"Add" = "追加";
+"Add App…" = "Appを追加…";
+"Choose from Disk…" = "ディスクから選択…";
+"Remove %@" = "%@を削除";
+"Unknown" = "不明なApp";
+
+/* Durations */
+"1 hour" = "1時間";
+"1 minute" = "1分";
+"%lld minutes" = "%lld分";
+"%lld seconds" = "%lld秒";
+"%lld min" = "%lld分";
+"%lldm" = "%lld分";
+"%lldh %lldm" = "%lld時間%lld分";
+"%llds" = "%lld秒";
+"%.1fs" = "%.1f秒";
+"min" = "分";
+"sec" = "秒";
+
+/* Onboarding */
+"Welcome to Daydreamer" = "Daydreamerへようこそ";
+"Paper-soft display · Focus dimming · Smart eye breaks" = "紙のような柔らかな表示 · 集中のための減光 · スマートな目の休憩";
+"Continue" = "続ける";
+"Set your rhythm" = "自分のリズムを設定";
+"Work for" = "作業時間";
+"Then rest for" = "休憩時間";
+"Try subtle paper texture" = "さりげない紙の質感を試す";
+"Enable gentle blink/posture nudges" = "まばたきと姿勢のやさしいナッジを有効にする";
+"You can change all of this later in Settings." = "これらは後から設定で変更できます。";
+"Start Daydreamer" = "Daydreamerを始める";
+
+/* Menu bar and Quick Look */
+"Start Break Now" = "今すぐ休憩を開始";
+"Settings..." = "設定…";
+"Quit" = "終了";
+"Now" = "現在";
+"Stats" = "統計";
+"until your next break" = "次の休憩まで";
+"left in this break" = "この休憩の残り";
+"Outside office hours" = "勤務時間外";
+"Timer paused" = "タイマーを一時停止中";
+"Ignore till next break" = "次の休憩まで無視";
+"Daydreamer is off" = "Daydreamerは停止中";
+"Less than a minute since your last break" = "前回の休憩から1分未満";
+"%lld min since your last break" = "前回の休憩から%lld分";
+"%@ away counted as a break" = "%@の離席を休憩として記録";
+"%@ away not counted" = "%@の離席は休憩に未計上";
+"Start Break" = "休憩を開始";
+"Stop" = "停止";
+"+1m" = "+1分";
+"+5m" = "+5分";
+"Postpone the next break by 5 minutes" = "次の休憩を5分延期";
+"Postpone 5 minutes" = "5分延期";
+"Snooze limit reached" = "延期の上限に達しました";
+"Daily skip limit reached" = "今日のスキップ上限に達しました";
+"%lld snooze left" = "あと%lld回延期できます";
+"%lld snoozes left" = "あと%lld回延期できます";
+"%lld skip left today" = "今日はあと%lld回スキップできます";
+"%lld skips left today" = "今日はあと%lld回スキップできます";
+"Paused: %@" = "一時停止中：%@";
+"Paused: on a call on %@" = "一時停止中：%@で通話中";
+"Paused: watching video on %@" = "一時停止中：%@でビデオを再生中";
+"Paused: playing %@" = "一時停止中：%@でゲーム中";
+"Paused: focusing in %@" = "一時停止中：%@で集中作業中";
+"Paper" = "ペーパー";
+"Desk Lamp" = "デスクランプ";
+"Focus On" = "集中モード";
+"Strength" = "強さ";
+"Dimming" = "減光";
+"Disable Paper in %@" = "%@でペーパーを無効にする";
+"Enable Paper in %@" = "%@でペーパーを有効にする";
+
+/* Detected activities */
+"On a Call" = "通話中";
+"Video" = "ビデオ";
+"In a Meeting" = "会議中";
+"Gaming" = "ゲーム中";
+"Deep Focus" = "集中作業";
+"Fullscreen" = "フルスクリーン";
+"Idle" = "離席中";
+"Screen Locked" = "画面をロック中";
+
+/* Stats */
+"Screen Time" = "スクリーンタイム";
+"Breaks" = "休憩";
+"Longest Streak" = "最長継続";
+"%lld taken, %lld natural, %lld skipped, %lld postponed" = "完了%lld、自然な休憩%lld、スキップ%lld、延期%lld";
+"Screen time, last 7 days" = "過去7日間のスクリーンタイム";
+"Day" = "日";
+"Minutes" = "分";
+"Stored only on this Mac" = "このMacにのみ保存";
+"Clear Stats" = "統計を消去";
+"Clear Stats…" = "統計を消去…";
+"Delete all recorded stats?" = "記録された統計をすべて削除しますか？";
+"This can't be undone." = "この操作は取り消せません。";
+"No data yet" = "データはまだありません";
+"Screen Score" = "スクリーンスコア";
+"%lld out of 100" = "100点中%lld点";
+"Based on breaks taken versus skipped, and on your longest stretch without a break" = "休憩の完了とスキップ、および休憩なしの最長継続時間に基づきます";
+
+/* Break screen */
+"Current time is %@" = "現在の時刻は%@です";
+"Time to daydream" = "空想の時間";
+"Look outside and let your mind wander" = "外を眺めて、思いのままに空想しましょう";
+"Skip Break" = "休憩をスキップ";
+"Lock Screen" = "画面をロック";
+"Close Preview" = "プレビューを閉じる";
+"Preview — press Esc to close" = "プレビュー — Escキーで閉じる";
+"Press Esc twice to skip the break" = "Escキーを2回押すと休憩をスキップ";
+"Skip unlocks in %llds..." = "%lld秒後にスキップ可能…";
+"Strict mode — enjoy a full rest" = "厳格モード — しっかり休みましょう";
+"No skips left today — enjoy a full rest" = "今日のスキップは終了 — しっかり休みましょう";
+"Break progress" = "休憩の進行状況";
+
+/* Break scenes */
+"Paper Dusk" = "紙の夕暮れ";
+"Aurora Veil" = "オーロラのヴェール";
+"Silk Sunset" = "シルクの夕日";
+"Forest Shafts" = "森の木漏れ日";
+"Starry Drift" = "星屑の漂流";
+"Rainy Glass" = "雨の窓ガラス";
+
+/* Break reminder */
+"%lld min without a break" = "%lld分間休憩していません";
+"%lld mins without a break" = "%lld分間休憩していません";
+"Almost time. Your eyes will appreciate a quick rest." = "まもなく休憩です。少し目を休めましょう。";
+"Start this break now" = "今すぐこの休憩を開始";
+"Snooze" = "延期";
+"Skip this break" = "この休憩をスキップ";
+
+/* Returning from idle */
+"Counted as a natural break (%@ away)" = "自然な休憩として記録（%@の離席）";
+"Welcome back — timer resumed" = "おかえりなさい — タイマーを再開しました";
+"Undo" = "取り消す";
+"Count as break" = "休憩として記録";
+
+/* Nudges */
+"Done" = "完了";
+"Blink" = "まばたき";
+"A few slow blinks keep your eyes moist" = "ゆっくりまばたきして、目の潤いを保ちましょう";
+"Check your posture" = "姿勢を確認";
+"Sit tall and drop your shoulders" = "背筋を伸ばし、肩の力を抜きましょう";
+"Drink water" = "水分補給";
+"Take a few sips" = "少し水を飲みましょう";
+"Stretch" = "ストレッチ";
+"Loosen your neck and wrists" = "首と手首をほぐしましょう";
+"New nudge" = "新規ナッジ";
+"Bell" = "ベル";
+"Water" = "水";
+"Walk" = "歩く";
+"Hands" = "手";
+"Breathe" = "呼吸";
+"Tea" = "お茶";
+"Medicine" = "薬";
+"Nature" = "自然";
+"Heart" = "ハート";
+
+/* Settings: tabs */
+"General" = "一般";
+"Break Schedule" = "休憩スケジュール";
+"Focus" = "集中";
+"Smart Pause" = "スマート一時停止";
+"Pause" = "一時停止";
+"Wellness" = "ウェルネス";
+"Scenes & Appearance" = "シーンと外観";
+"Scenes" = "シーン";
+
+/* Settings: General */
+"Startup" = "起動";
+"Launch at login" = "ログイン時に起動";
+"Language" = "Language / 言語";
+"Menu Bar" = "メニューバー";
+"Display" = "表示";
+"Icon only" = "アイコンのみ";
+"Icon and text" = "アイコンとテキスト";
+"Timer style" = "タイマーのスタイル";
+"Keyboard Shortcuts" = "キーボードショートカット";
+"Start / stop Daydreamer" = "Daydreamerを開始／停止";
+"Start break now" = "今すぐ休憩を開始";
+"Toggle Focus On" = "集中モードを切り替える";
+"Toggle paper texture" = "紙の質感を切り替える";
+"Next pinned texture" = "次の固定テクスチャ";
+"Toggle desk lamp" = "デスクランプを切り替える";
+
+/* Settings: Breaks */
+"Take a break every" = "休憩の間隔";
+"Custom interval" = "カスタム間隔";
+"of focused screen time" = "集中して画面を使用";
+"Rest for" = "休憩時間";
+"Custom duration" = "カスタム時間";
+"Delay break while typing or dragging" = "入力中またはドラッグ中は休憩を遅らせる";
+"Long Breaks" = "長めの休憩";
+"Enable long breaks" = "長めの休憩を有効にする";
+"Every" = "間隔";
+"Every %lld breaks" = "%lld回の休憩ごと";
+"Duration" = "時間";
+"Break Skip Difficulty" = "休憩スキップの難易度";
+"Difficulty" = "難易度";
+"Easy — Skip freely" = "やさしい — 自由にスキップ";
+"Normal — Wait before skipping" = "標準 — 待ってからスキップ";
+"Strict — Cannot skip" = "厳格 — スキップ不可";
+"Daily Budget" = "1日の上限";
+"Snoozes per break" = "休憩ごとの延期回数";
+"Snoozes per day" = "1日の延期回数";
+"Skipped breaks per day" = "1日のスキップ回数";
+"Unlimited" = "無制限";
+"Ending a break early counts as skipping it. Daily limits reset at midnight." = "休憩を早く終えるとスキップとして記録されます。1日の上限は午前0時にリセットされます。";
+"Office Hours" = "勤務時間";
+"Only run during office hours" = "勤務時間内のみ実行";
+"End (next day)" = "終了（翌日）";
+"Days" = "曜日";
+"If you stop Daydreamer during office hours, it stays off until the next period starts." = "勤務時間中にDaydreamerを停止すると、次の勤務時間が始まるまで停止したままになります。";
+"Break Reminder" = "休憩のリマインダー";
+"Show a reminder before a break appears" = "休憩の前にリマインダーを表示";
+"Show reminder" = "リマインダーを表示";
+"%@ before" = "%@前";
+"Play a sound when the reminder appears" = "リマインダー表示時にサウンドを再生";
+
+/* Settings: Focus */
+"Enable Focus On" = "集中モードを有効にする";
+"Dims background windows so you can focus on the active one." = "背景のウインドウを暗くして、アクティブなウインドウに集中できます。";
+"Intensity" = "強度";
+"Animation speed" = "アニメーション速度";
+"Color" = "カラー";
+"Hex" = "16進数";
+"Highlight mode" = "ハイライトモード";
+"Single window" = "単一ウインドウ";
+"All windows of current app" = "現在のAppのすべてのウインドウ";
+"Multi-monitor" = "マルチモニター";
+"Independent per screen" = "画面ごとに独立";
+"Primary screen only" = "主画面のみ";
+"Disable dimming when desktop is clicked" = "デスクトップをクリックしたら減光を無効にする";
+
+/* Settings: Paper and desk lamp */
+"Paper Texture" = "紙の質感";
+"Enable paper texture" = "紙の質感を有効にする";
+"Texture for" = "テクスチャの適用先";
+"Light theme" = "ライトテーマ";
+"Dark theme" = "ダークテーマ";
+"Pin up to %lld textures to switch between them from the menu bar or with a shortcut." = "最大%lld個のテクスチャを固定し、メニューバーまたはショートカットで切り替えられます。";
+"Pin" = "固定";
+"Unpin" = "固定を解除";
+"Pin %@" = "%@を固定";
+"Unpin %@" = "%@の固定を解除";
+"Light and Dark" = "ライトとダーク";
+"Theme" = "テーマ";
+"By time of day" = "時刻に合わせる";
+"Always light" = "常にライト";
+"Always dark" = "常にダーク";
+"Light from" = "ライトの開始";
+"Dark from" = "ダークの開始";
+"Enable desk lamp" = "デスクランプを有効にする";
+"Preset" = "プリセット";
+"Position" = "位置";
+"Warmth" = "色温度";
+"Spread" = "広がり";
+"Brightness" = "明るさ";
+"Only in dark theme" = "ダークテーマのみ";
+"Keep menu bar clean" = "メニューバーを覆わない";
+"Hide in screenshots and recordings" = "スクリーンショットと録画で非表示";
+"Some recording apps on recent macOS versions capture the overlay anyway." = "最近のmacOSでは、一部の録画Appがオーバーレイを記録する場合があります。";
+"Apps" = "App";
+"Show paper and lamp" = "ペーパーとランプを表示";
+"Everywhere except" = "次以外のすべて";
+"Only in" = "次でのみ";
+"Add an app to see the overlay." = "オーバーレイを表示するAppを追加してください。";
+"Classic Matte" = "クラシック";
+"Fine cotton matte" = "コットンの細かなマット質感";
+"Whisper Weave" = "ささやき織り";
+"Ultra-fine diagonal twill" = "非常に細かな綾織り";
+"Saddle Linen" = "サドルリネン";
+"Crossed linen threads" = "交差するリネンの糸";
+"Painter's Press" = "画家のプレス";
+"Cold-press watercolor tooth" = "コールドプレス水彩紙の肌理";
+"Vellum Mist" = "ベラムの霧";
+"Soft vellum grain" = "柔らかなベラムの粒子";
+"Sunbaked Parchment" = "日向の羊皮紙";
+"Warm parchment fibers" = "温かみのある羊皮紙の繊維";
+"Quiet Aurora" = "静寂の極光";
+"Golden Hour" = "ゴールデンアワー";
+"Soft Candlelight" = "柔らかなキャンドルの光";
+"Midnight Oil" = "真夜中の灯り";
+"Nook Lantern" = "片隅のランタン";
+"Gallery Spot" = "ギャラリーのスポットライト";
+"Top" = "上";
+"Top left" = "左上";
+"Top right" = "右上";
+"Left" = "左";
+"Right" = "右";
+
+/* Settings: Smart Pause */
+"Automatically pause during high-engagement activities" = "集中を要する操作中は自動で一時停止";
+"Pause During" = "一時停止する操作";
+"Meetings or Calls (camera/microphone active)" = "会議または通話（カメラ／マイク使用中）";
+"Fullscreen Apps (gaming, presentations)" = "フルスクリーンApp（ゲーム、プレゼンテーション）";
+"Video Playback" = "ビデオ再生";
+"Gaming (fullscreen games)" = "ゲーム（フルスクリーンゲーム）";
+"Cooldown" = "クールダウン";
+"Resume after activity ends" = "操作終了後に再開";
+"Immediately" = "すぐに";
+"Dictation Apps" = "音声入力App";
+"Voice typing doesn't count as a call. Wispr Flow, superwhisper, VoiceInk, MacWhisper, Aqua Voice, Spokenly, Typeless and macOS Dictation are recognized already." = "音声入力は通話として扱いません。Wispr Flow、superwhisper、VoiceInk、MacWhisper、Aqua Voice、Spokenly、Typeless、macOS音声入力は認識済みです。";
+"Calendar Meetings" = "カレンダーの会議";
+"Pause during calendar events" = "カレンダーの予定中に一時停止";
+"Calendar access" = "カレンダーへのアクセス";
+"Allowed" = "許可されています";
+"Asked when you turn this on" = "有効にする際に確認";
+"Restricted on this Mac" = "このMacでは制限されています";
+"Not allowed" = "許可されていません";
+"Open System Settings…" = "システム設定を開く…";
+"All-day events, events marked as free and invitations you declined are ignored." = "終日の予定、空き時間としてマークされた予定、辞退した出席依頼は無視されます。";
+"Deep Focus Apps" = "集中作業App";
+"Pause while using specific apps" = "特定のApp使用中に一時停止";
+"Pause %@" = "一時停止：%@";
+"When open" = "開いているとき";
+"When frontmost" = "最前面にあるとき";
+"When fullscreen" = "フルスクリーンのとき";
+"Idle Detection" = "離席の検出";
+"Pause when I step away" = "離席したら一時停止";
+"Pause after" = "一時停止までの時間";
+"Count as a natural break after" = "自然な休憩として記録するまでの時間";
+"Tell me what happened when I return, with an undo button" = "戻ったときに状況を通知し、取り消せるようにする";
+"Shorter absences resume the timer where it stopped. An absence never counts as a break if it's shorter than your break length." = "短い離席の場合、タイマーは停止した位置から再開します。離席が休憩時間より短い場合は、休憩として記録されません。";
+
+/* Settings: Wellness */
+"Nudges" = "ナッジ";
+"Enable nudges" = "ナッジを有効にする";
+"Small reminders that appear while you work and never interrupt breaks, calls or videos." = "作業中に表示される小さなリマインダーです。休憩、通話、ビデオを中断することはありません。";
+"Eyes and Posture" = "目と姿勢";
+"Posture" = "姿勢";
+"Start intervals over after a break" = "休憩後に間隔をリセット";
+"Keep on screen until dismissed" = "閉じるまで画面に表示";
+"Play a sound" = "サウンドを再生";
+"Your Nudges" = "自分のナッジ";
+"Icon" = "アイコン";
+"Delete Nudge" = "ナッジを削除";
+"Add Nudge" = "ナッジを追加";
+"Screen time, breaks and your Screen Score are recorded only on this Mac." = "スクリーンタイム、休憩、スクリーンスコアはこのMacにのみ記録されます。";
+
+/* Settings: Scenes */
+"Break Background" = "休憩画面の背景";
+"Animated Scene" = "アニメーションシーン";
+"Desktop Wallpaper" = "デスクトップピクチャ";
+"Custom Image" = "カスタムイメージ";
+"Background image" = "背景イメージ";
+"Clear" = "消去";
+"Choose..." = "選択…";
+"Change..." = "変更…";
+"See your break screen. Your timer and stats aren't affected." = "休憩画面を確認できます。タイマーと統計には影響しません。";
+"Preview Break (%llds)" = "休憩画面をプレビュー（%lld秒）";
+"Break Message" = "休憩メッセージ";
+"Default — \"Time to daydream\"" = "デフォルト — \"空想の時間\"";
+"Random Quote — A new quote each break" = "ランダムな引用 — 休憩ごとに新しい言葉";
+"Custom — Your own text" = "カスタム — 自分のテキスト";
+"Shows a different inspirational quote each time a break starts." = "休憩のたびに、心に響く別の引用を表示します。";
+"Leave blank to use the default text." = "空欄の場合はデフォルトのテキストを使用します。";
+"Break Music" = "休憩中のミュージック";
+"Play music during break" = "休憩中にミュージックを再生";
+"Source" = "ソース";
+"Shuffle — Music library" = "シャッフル — ミュージックライブラリ";
+"Reset to Default" = "デフォルトに戻す";
+"Choose File..." = "ファイルを選択…";
+"Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them." = "休憩ごとにランダムな曲を再生します。~/Library/Application Support/Daydreamer/Musicにオーディオファイルを追加すると、再生対象に含められます。";
+"Volume" = "音量";
+
+/* Automation: refusals and results */
+"Daydreamer is still starting. Try again in a moment." = "Daydreamerはまだ起動中です。しばらくしてからもう一度お試しください。";
+"There is no break to skip." = "スキップできる休憩はありません。";
+"Skipping breaks is turned off in Daydreamer's settings." = "Daydreamerの設定で休憩のスキップが無効になっています。";
+"This break can't be skipped yet. Try again in a few seconds." = "この休憩はまだスキップできません。数秒後にもう一度お試しください。";
+"Daily skip limit reached." = "今日のスキップ上限に達しました。";
+"Snooze limit reached." = "延期の上限に達しました。";
+"Breaks can only be postponed while the work countdown is running." = "休憩を延期できるのは、作業のカウントダウン中のみです。";
+"Minutes must be between %lld and %lld." = "分数は%lldから%lldの間で指定してください。";
+"No screen time recorded today." = "今日のスクリーンタイムはまだ記録されていません。";
+"Today: %@ of screen time, %@, Screen Score %lld." = "今日：スクリーンタイム%@、%@、スクリーンスコア%lld。";
+"%lld break" = "%lld回の休憩";
+"%lld breaks" = "%lld回の休憩";
+
+/* Automation: Shortcuts actions, looked up by the system */
+"Starts a break right away." = "すぐに休憩を開始します。";
+"Postpone Break" = "休憩を延期";
+"Postpones the next break, if your snooze limit allows it." = "延期の上限内であれば、次の休憩を延期します。";
+"Postpone break by ${minutes} minutes" = "休憩を${minutes}分延期";
+"Start or Stop Daydreamer" = "Daydreamerを開始または停止";
+"Starts Daydreamer if it is stopped, and stops it if it is running." = "停止中ならDaydreamerを開始し、実行中なら停止します。";
+"Toggle Paper Texture" = "紙の質感を切り替える";
+"Turns the paper texture on or off." = "紙の質感をオンまたはオフにします。";
+"Next Paper Texture" = "次の紙の質感";
+"Switches to the next paper texture." = "次の紙の質感に切り替えます。";
+"Toggle Desk Lamp" = "デスクランプを切り替える";
+"Turns the desk lamp on or off." = "デスクランプをオンまたはオフにします。";
+"Toggle Focus Dimming" = "集中のための減光を切り替える";
+"Turns dimming of background windows on or off." = "背景ウインドウの減光をオンまたはオフにします。";
+"Get Today's Eye Health Summary" = "今日の目の健康サマリーを取得";
+"Returns today's screen time, breaks and Screen Score." = "今日のスクリーンタイム、休憩、スクリーンスコアを返します。";
+"Start or Stop" = "開始または停止";
+"Toggle Paper" = "ペーパーを切り替える";
+"Toggle Focus" = "集中を切り替える";
+"Eye Health Summary" = "目の健康サマリー";

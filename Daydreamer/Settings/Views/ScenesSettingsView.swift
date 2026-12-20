@@ -18,13 +18,13 @@ struct ScenesSettingsView: View {
     var body: some View {
         Form {
             // MARK: - Background
-            Section("Break Background") {
-                Picker("Style", selection: $backgroundMode) {
-                    Label("Animated Scene", systemImage: "sparkles")
+            Section(L10n.string("Break Background")) {
+                Picker(L10n.string("Style"), selection: $backgroundMode) {
+                    Label(L10n.string("Animated Scene"), systemImage: "sparkles")
                         .tag(BreakBackgroundMode.scene)
-                    Label("Desktop Wallpaper", systemImage: "photo")
+                    Label(L10n.string("Desktop Wallpaper"), systemImage: "photo")
                         .tag(BreakBackgroundMode.wallpaper)
-                    Label("Custom Image", systemImage: "photo.on.rectangle")
+                    Label(L10n.string("Custom Image"), systemImage: "photo.on.rectangle")
                         .tag(BreakBackgroundMode.customImage)
                 }
                 .pickerStyle(.radioGroup)
@@ -49,7 +49,7 @@ struct ScenesSettingsView: View {
 
                 if backgroundMode == .customImage {
                     HStack {
-                        Text("Background image")
+                        Text(L10n.string("Background image"))
                             .foregroundStyle(.secondary)
                             .font(.caption)
                         Spacer()
@@ -60,10 +60,10 @@ struct ScenesSettingsView: View {
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                                 .frame(maxWidth: 140)
-                            Button("Clear") { customBgPath = nil }
+                            Button(L10n.string("Clear")) { customBgPath = nil }
                                 .font(.caption)
                         }
-                        Button(customBgPath == nil ? "Choose..." : "Change...") {
+                        Button(customBgPath == nil ? L10n.string("Choose...") : L10n.string("Change...")) {
                             chooseImageFile()
                         }
                         .font(.caption)
@@ -71,50 +71,50 @@ struct ScenesSettingsView: View {
                 }
 
                 HStack {
-                    Text("See your break screen. Your timer and stats aren't affected.")
+                    Text(L10n.string("See your break screen. Your timer and stats aren't affected."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button("Preview Break (\(Int(BreakPreviewController.duration))s)", action: onPreviewBreak)
+                    Button(L10n.format("Preview Break (%llds)", Int(BreakPreviewController.duration)), action: onPreviewBreak)
                         .buttonStyle(WarmButtonStyle(isProminent: true))
                 }
             }
 
             // MARK: - Break Message
-            Section("Break Message") {
-                Picker("Style", selection: $messageMode) {
-                    Text("Default — \"Time to daydream\"").tag(BreakMessageMode.default_)
-                    Text("Random Quote — A new quote each break").tag(BreakMessageMode.randomQuote)
-                    Text("Custom — Your own text").tag(BreakMessageMode.custom)
+            Section(L10n.string("Break Message")) {
+                Picker(L10n.string("Style"), selection: $messageMode) {
+                    Text(L10n.string("Default — \"Time to daydream\"")).tag(BreakMessageMode.default_)
+                    Text(L10n.string("Random Quote — A new quote each break")).tag(BreakMessageMode.randomQuote)
+                    Text(L10n.string("Custom — Your own text")).tag(BreakMessageMode.custom)
                 }
 
                 if messageMode == .randomQuote {
-                    Text("Shows a different inspirational quote each time a break starts.")
+                    Text(L10n.string("Shows a different inspirational quote each time a break starts."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
 
                 if messageMode == .custom {
-                    TextField("Title", text: $customTitle, prompt: Text("Time to daydream"))
-                    TextField("Subtitle", text: $customSubtitle, prompt: Text("Look outside and let your mind wander"))
-                    Text("Leave blank to use the default text.")
+                    TextField(L10n.string("Title"), text: $customTitle, prompt: Text(L10n.string("Time to daydream")))
+                    TextField(L10n.string("Subtitle"), text: $customSubtitle, prompt: Text(L10n.string("Look outside and let your mind wander")))
+                    Text(L10n.string("Leave blank to use the default text."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             // MARK: - Music
-            Section("Break Music") {
-                Toggle("Play music during break", isOn: $musicEnabled)
+            Section(L10n.string("Break Music")) {
+                Toggle(L10n.string("Play music during break"), isOn: $musicEnabled)
 
                 if musicEnabled {
                     HStack {
-                        Text("Source")
+                        Text(L10n.string("Source"))
                             .foregroundStyle(.secondary)
                             .font(.caption)
                         Spacer()
                         if customMusicPath == nil || customMusicPath?.isEmpty == true {
-                            Text("Shuffle — Music library")
+                            Text(L10n.string("Shuffle — Music library"))
                                 .font(.caption)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
@@ -128,27 +128,27 @@ struct ScenesSettingsView: View {
                                 .truncationMode(.middle)
                                 .frame(maxWidth: 140)
 
-                            Button("Reset to Default") {
+                            Button(L10n.string("Reset to Default")) {
                                 customMusicPath = nil
                             }
                             .font(.caption)
                         }
-                        Button("Choose File...") {
+                        Button(L10n.string("Choose File...")) {
                             chooseMusicFile()
                         }
                         .font(.caption)
                     }
 
-                    Text("Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them.")
+                    Text(L10n.string("Plays a random track each break. Add your own audio files to ~/Library/Application Support/Daydreamer/Music to include them."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
 
-                    SettingsSlider(percent: "Volume", value: $musicVolume, step: 0.05)
+                    SettingsSlider(percent: L10n.string("Volume"), value: $musicVolume, step: 0.05)
                 }
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Scenes & Appearance")
+        .navigationTitle(L10n.string("Scenes & Appearance"))
     }
 
     private func chooseImageFile() {
@@ -202,7 +202,7 @@ struct SceneCard: View {
         Button(action: onSelect) {
             VStack(spacing: 7) {
                 preview
-                Label(scene.name, systemImage: scene.icon)
+                Label(scene.localizedName, systemImage: scene.icon)
                     .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? .primary : .secondary)
             }

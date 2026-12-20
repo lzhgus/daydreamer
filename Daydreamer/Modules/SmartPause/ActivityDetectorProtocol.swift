@@ -2,7 +2,7 @@
 import Foundation
 import Combine
 
-/// The type of activity a detector monitors.
+/// The type of activity a detector monitors. Raw values are English, for logs; show `displayName`.
 enum ActivityType: String, CaseIterable {
     case meeting = "On a Call"
     case videoPlayback = "Video"
@@ -12,6 +12,8 @@ enum ActivityType: String, CaseIterable {
     case fullscreen = "Fullscreen"
     case idle = "Idle"
     case screenLock = "Screen Locked"
+
+    var displayName: String { L10n.string(rawValue) }
 
     /// Activities where the user looks at the screen without touching the keyboard or mouse,
     /// so being idle doesn't mean resting.

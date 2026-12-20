@@ -25,6 +25,10 @@ DEVELOPMENT_TEAM = YOURTEAMID
 
 A new automation command goes into `AppCommandRouter` first. Then expose it in `Daydreamer.sdef` with a class in `AppleScriptCommands.swift`, or as an intent in `DaydreamerIntents.swift`.
 
+## Text and translations
+
+Daydreamer is in English and Simplified Chinese. Show text with `L10n.string("English text")` or `L10n.format("%lld breaks", count)`, and add it to `Localizable.strings` in both `en.lproj` and `zh-Hans.lproj`. The tests fail if a translation is missing.
+
 ## Pull requests
 
 - Keep each one to a single change, and follow the style of the code around it.

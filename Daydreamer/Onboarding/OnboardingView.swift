@@ -56,11 +56,11 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
             choices.save()
             self?.window?.close()
         }
-        let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+        let window = NSWindow(contentViewController: NSHostingController(rootView: view.followsAppLanguage()))
         window.styleMask = [.titled, .closable, .fullSizeContentView]
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
-        window.title = "Welcome to Daydreamer"
+        window.title = L10n.string("Welcome to Daydreamer")
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
         window.delegate = self
@@ -117,37 +117,37 @@ struct OnboardingView: View {
                 .shadow(color: .black.opacity(0.35), radius: 16, y: 8)
                 .accessibilityHidden(true)
             Text("Daydreamer").font(.largeTitle.weight(.semibold))
-            Text("Paper-soft display · Focus dimming · Smart eye breaks")
+            Text(L10n.string("Paper-soft display · Focus dimming · Smart eye breaks"))
                 .foregroundStyle(.secondary)
             Spacer()
-            mainButton("Continue") { withAnimation(DaydreamerTheme.spring) { isChoosing = true } }
+            mainButton(L10n.string("Continue")) { withAnimation(DaydreamerTheme.spring) { isChoosing = true } }
         }
     }
 
     private var schedule: some View {
         VStack(spacing: 18) {
-            Text("Set your rhythm").font(.title.weight(.semibold))
+            Text(L10n.string("Set your rhythm")).font(.title.weight(.semibold))
             Form {
-                Picker("Work for", selection: $choices.workDuration) {
-                    ForEach([15, 20, 25, 30, 45, 60], id: \.self) { Text("\($0) minutes").tag(TimeInterval($0 * 60)) }
+                Picker(L10n.string("Work for"), selection: $choices.workDuration) {
+                    ForEach([15, 20, 25, 30, 45, 60], id: \.self) { Text(L10n.duration(TimeInterval($0 * 60))).tag(TimeInterval($0 * 60)) }
                 }
-                Picker("Then rest for", selection: $choices.breakDuration) {
-                    Text("20 seconds").tag(TimeInterval(20))
-                    Text("30 seconds").tag(TimeInterval(30))
-                    Text("1 minute").tag(TimeInterval(60))
-                    Text("2 minutes").tag(TimeInterval(120))
-                    Text("5 minutes").tag(TimeInterval(300))
+                Picker(L10n.string("Then rest for"), selection: $choices.breakDuration) {
+                    Text(L10n.duration(20)).tag(TimeInterval(20))
+                    Text(L10n.duration(30)).tag(TimeInterval(30))
+                    Text(L10n.duration(60)).tag(TimeInterval(60))
+                    Text(L10n.duration(120)).tag(TimeInterval(120))
+                    Text(L10n.duration(300)).tag(TimeInterval(300))
                 }
-                Toggle("Try subtle paper texture", isOn: $choices.usesPaper)
-                Toggle("Enable gentle blink/posture nudges", isOn: $choices.usesNudges)
+                Toggle(L10n.string("Try subtle paper texture"), isOn: $choices.usesPaper)
+                Toggle(L10n.string("Enable gentle blink/posture nudges"), isOn: $choices.usesNudges)
             }
             .formStyle(.grouped)
             .scrollContentBackground(.hidden)
             .scrollDisabled(true)
-            Text("You can change all of this later in Settings.")
+            Text(L10n.string("You can change all of this later in Settings."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            mainButton("Start Daydreamer") { onFinish(choices) }
+            mainButton(L10n.string("Start Daydreamer")) { onFinish(choices) }
         }
     }
 
