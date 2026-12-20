@@ -191,8 +191,14 @@ final class LocalizationTests: XCTestCase {
             use(language)
             for tab in SettingsTab.allCases { XCTAssertLessThanOrEqual(width(tab.shortName, 10), 68, tab.shortName) }
         }
-        // Three pills share a Quick Look card: 320 - 2 * 14 - 2 * 12 - 2 * 6 wide, each padded by 2 * 6.
-        use(.zhHans)
-        for preset in PaperTexturePreset.allCases { XCTAssertLessThanOrEqual(width(preset.name, 11), 256 / 3 - 12, preset.name) }
+        // Three pills share a Quick Look card: 320 - 2 * 14 - 2 * 12 wide. Their text may shrink to 75%.
+        for language in AppLanguage.concreteLanguages {
+            use(language)
+            let longest = PaperTexturePreset.allCases.map { width($0.name, 11) }.sorted().suffix(paperMaxPinned)
+            let padding = 2 * ProportionalRow.labelPadding
+            let pills = ProportionalRow.widths(ideal: longest.map { $0 + padding }, in: 268)
+            XCTAssertEqual(pills.reduce(0, +) + 2 * ProportionalRow.spacing, 268, accuracy: 0.001)
+            for (pill, text) in zip(pills, longest) { XCTAssertGreaterThan((pill - padding) / text, 0.78, "\(language)") }
+        }
     }
 }

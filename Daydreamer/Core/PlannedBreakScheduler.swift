@@ -76,11 +76,16 @@ final class PlannedBreakScheduler {
     func snoozeNext(by seconds: TimeInterval) {
         guard let next = upcoming(after: now()) else { return }
         takeNext()
-        snoozed = Occurrence(plannedBreak: next.plannedBreak, date: next.date.addingTimeInterval(seconds))
+        snooze(next.plannedBreak, until: next.date.addingTimeInterval(seconds))
+    }
+
+    func snooze(_ plannedBreak: PlannedBreak, until date: Date) {
+        snoozed = Occurrence(plannedBreak: plannedBreak, date: date)
         refresh()
     }
 
-    private func upcoming(after date: Date) -> Occurrence? {
+    /// Like `nextOccurrence`, but with the user's changes: started early, skipped or snoozed.
+    func upcoming(after date: Date) -> Occurrence? {
         let postponed = snoozed.flatMap { snoozed in
             snoozed.date > date && breaks().contains { $0.id == snoozed.plannedBreak.id && $0.isEnabled } ? snoozed : nil
         }
@@ -96,8 +101,9 @@ final class PlannedBreakScheduler {
         self.timer = timer
     }
 
-    private func fire(_ occurrence: Occurrence) {
+    func fire(_ occurrence: Occurrence) {
         handledThrough = max(handledThrough, occurrence.date)
+        if snoozed == occurrence { snoozed = nil } // or it would fire again if the clock is set back
         refresh()
         if now().timeIntervalSince(occurrence.date) <= Self.maxLateness { onDue?(occurrence.plannedBreak) }
     }
@@ -105,7 +111,7 @@ final class PlannedBreakScheduler {
 
 /// Decides what a due planned break does, depending on what the user is doing.
 final class PlannedBreakCoordinator {
-    /// How long a planned break waits for a call or video to end.
+    /// How long a planned break waits for a call or video to end, or for the user to return.
     static let gracePeriod: TimeInterval = 15 * 60
 
     private(set) var pendingPlannedBreak: PlannedBreakScheduler.Occurrence?
@@ -124,26 +130,39 @@ final class PlannedBreakCoordinator {
         timerService.upcomingPlannedBreak = { [weak scheduler] date, workDuration in
             scheduler?.upcomingBreakAbsorbingDynamicBreak(at: date, workDuration: workDuration)?.date
         }
+        timerService.nextPlannedBreak = { [weak scheduler] in scheduler?.upcoming(after: $0)?.date }
+        timerService.startPendingPlannedBreak = { [weak self] in self?.startPendingBreak() ?? false }
+        timerService.onNaturalBreak = { [weak self] in self?.clearPending() }
     }
 
     func breakDue(_ plannedBreak: PlannedBreak) {
-        pendingPlannedBreak = nil
-        // Already resting. The absence itself is credited as a natural break on return.
-        guard !timerService.isUserAway else { return }
         switch appState.timerState {
-        case .working, .preBreak:
-            start(plannedBreak)
         case .paused(reason: .officeHours), .stopped:
-            break
-        case .paused, .onBreak:
+            clearPending()
+        case .working, .preBreak, .paused, .onBreak:
             pendingPlannedBreak = .init(plannedBreak: plannedBreak, date: now())
+            startPendingBreak() // right away, if nothing is in the way
         }
     }
 
     /// Work carries on after a pause or break: start the break that came due meanwhile, unless it's too late.
-    func workResumed() {
-        guard appState.isWorking, let plannedBreak = takePending() else { return }
-        start(plannedBreak)
+    func workResumed() { startPendingBreak() }
+
+    /// Start the waiting break once the user is working, at the screen and not typing.
+    /// Returns whether there is one, started or not.
+    @discardableResult
+    private func startPendingBreak() -> Bool {
+        guard let pending = pendingPlannedBreak else { return false }
+        guard now().timeIntervalSince(pending.date) <= Self.gracePeriod else {
+            clearPending()
+            return false
+        }
+        // Someone who stays away long enough gets a natural break instead, which clears this one.
+        if appState.isWorking, !timerService.isUserAway, !timerService.shouldDelayForInput(since: pending.date) {
+            clearPending()
+            start(pending.plannedBreak)
+        }
+        return true
     }
 
     func clearPending() { pendingPlannedBreak = nil }
@@ -151,7 +170,7 @@ final class PlannedBreakCoordinator {
     /// Start whichever break is next: a planned one that is waiting or about to start, or else a regular one.
     func startNextBreak() {
         guard !appState.isOnBreak else { return }
-        if let plannedBreak = takePending() ?? (timerService.isAwaitingPlannedBreak ? scheduler.takeNext() : nil) {
+        if let plannedBreak = takePending() ?? (isAwaitedBreakAhead ? scheduler.takeNext() : nil) {
             start(plannedBreak)
         } else {
             timerService.startBreakNow()
@@ -160,13 +179,20 @@ final class PlannedBreakCoordinator {
 
     /// Call before postponing the timer, so the planned break it waits for moves along.
     func snoozeAwaitedBreak(by seconds: TimeInterval) {
-        if timerService.isAwaitingPlannedBreak { scheduler.snoozeNext(by: seconds) }
+        if let plannedBreak = takePending() {
+            scheduler.snooze(plannedBreak, until: now().addingTimeInterval(seconds))
+        } else if isAwaitedBreakAhead {
+            scheduler.snoozeNext(by: seconds)
+        }
     }
 
     /// Call before skipping the upcoming break.
     func skipAwaitedBreak() {
-        if timerService.isAwaitingPlannedBreak { scheduler.takeNext() }
+        if takePending() == nil, isAwaitedBreakAhead { scheduler.takeNext() }
     }
+
+    /// Once its time has come, the scheduler's next break is already a later one.
+    private var isAwaitedBreakAhead: Bool { timerService.awaitedPlannedBreak.map { $0 > now() } ?? false }
 
     private func takePending() -> PlannedBreak? {
         defer { pendingPlannedBreak = nil }

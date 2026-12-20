@@ -20,7 +20,7 @@ final class PaperOverlayManager {
         let wasHidden = self.content == nil
         self.content = content
         // Hidden overlays aren't kept in step with screen and setting changes.
-        if wasHidden { syncScreens() }
+        if wasHidden { syncScreens(duration: duration) }
         for overlay in overlays.values {
             overlay.apply(content, duration: duration)
             overlay.setVisible(true, duration: duration)
@@ -33,7 +33,8 @@ final class PaperOverlayManager {
     }
 
     /// Add, remove and refit overlays to match the current screens and window settings.
-    func syncScreens() {
+    /// New overlays show their content at once, unless a duration is given.
+    func syncScreens(duration: TimeInterval = 0) {
         guard let content else { return }
         let screens = NSScreen.screens
         let keepMenuBarClean = Defaults[.paperKeepMenuBarClean]
@@ -50,7 +51,7 @@ final class PaperOverlayManager {
                 overlays[id]?.orderOut(nil)
                 let overlay = PaperOverlayWindow(for: screen, keepMenuBarClean: keepMenuBarClean, hideInScreenshots: hideInScreenshots)
                 overlays[id] = overlay
-                overlay.apply(content, duration: 0)
+                overlay.apply(content, duration: duration)
                 overlay.setVisible(true, duration: 0.3)
             }
         }

@@ -48,7 +48,7 @@ final class AppCoordinator {
         paperController = PaperController()
         menuBarManager = MenuBarManager(appState: appState, paperController: paperController, budget: budget, stats: stats)
         breakWindowManager = BreakWindowManager(appState: appState, eventBus: eventBus)
-        settingsWindowController = SettingsWindowController(appState: appState) { [weak self] in
+        settingsWindowController = SettingsWindowController(appState: appState, paperController: paperController) { [weak self] in
             guard let self, !self.appState.isOnBreak else { return }
             self.breakPreview.show()
         }
@@ -135,7 +135,7 @@ final class AppCoordinator {
     }
 
     private func everySecond() {
-        if appState.isRunning && !appState.isPausedForOfficeHours { appState.timeSinceLastBreak += 1 }
+        appState.countTimeSinceLastBreak()
         if timerService.isUserAtScreen {
             unsavedActiveSeconds += 1
             if unsavedActiveSeconds >= 60 { saveActiveTime() }
@@ -328,7 +328,10 @@ final class AppCoordinator {
                 focusController.disable()
             }
             paperController.isSuspended = true
-            currentSkipController = BreakSkipController(difficulty: Defaults[.skipDifficulty], isOutOfSkips: !budget.canSkip)
+            currentSkipController = BreakSkipController(
+                difficulty: Defaults[.skipDifficulty], isOutOfSkips: !budget.canSkip,
+                isLongPlannedBreak: appState.isOnLongPlannedBreak
+            )
             breakWindowManager.audioService.playBreakStart()
             breakWindowManager.showBreakScreen(skipController: currentSkipController) { [weak self] in
                 self?.skipBreak()
@@ -379,7 +382,6 @@ final class AppCoordinator {
 
         case .naturalBreakTaken:
             recordStat(.naturalBreak)
-            plannedBreaks.clearPending()
             nudgeScheduler.breakFinished()
             preBreakNotifier.dismiss()
             preBreakNotifier.resetDismissFlag()

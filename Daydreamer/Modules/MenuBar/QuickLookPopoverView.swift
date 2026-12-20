@@ -139,7 +139,7 @@ private struct QuickLookStatusSection: View {
             case .stopped:
                 headline(L10n.string("Daydreamer is off"))
             }
-            if appState.isRunning && !appState.isOnBreak && !appState.isPausedForOfficeHours {
+            if appState.isRunning && !appState.isOnBreak && !appState.isSuspended {
                 let minutes = Int(appState.timeSinceLastBreak / 60)
                 Text(minutes == 0 ? L10n.string("Less than a minute since your last break") : L10n.format("%lld min since your last break", minutes))
                     .font(.caption)
@@ -248,11 +248,13 @@ private struct PaperQuickCard: View {
                     if $0 > 0 && !paperEnabled { paperEnabled = true } // dragging switches it on
                 }
             ))
-            HStack(spacing: 6) {
+            ProportionalRow {
                 ForEach(pinned.isEmpty ? Array(PaperTexturePreset.allCases.prefix(paperMaxPinned)) : pinned) { option in
                     pill(option, isSelected: option == preset) { PaperController.setPreset(option, for: appearance) }
+                        .onHover { paperController.hover(.texture(option, appearance), isHovering: $0) }
                 }
             }
+            .onDisappear { paperController.setPreview(nil) }
             QuickLookToggle(title: L10n.string("Desk Lamp"), symbol: "lamp.desk", isOn: $lampEnabled)
             if let app = paperController.frontmostApp, let id = app.bundleIdentifier, let name = app.localizedName {
                 let isAllowed = PaperController.isAllowed(id, mode: filterMode, excluded: excludedApps, included: includedApps)
@@ -268,7 +270,7 @@ private struct PaperQuickCard: View {
                 .font(.system(size: 11, weight: isSelected ? .semibold : .regular))
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
-                .padding(.horizontal, 6)
+                .padding(.horizontal, ProportionalRow.labelPadding)
                 .padding(.vertical, 5)
                 .frame(maxWidth: .infinity)
                 .background(Capsule().fill(isSelected ? DaydreamerTheme.accentAmber.opacity(0.32) : Color.secondary.opacity(0.12)))
@@ -277,6 +279,36 @@ private struct PaperQuickCard: View {
         .buttonStyle(PlainFeedbackButtonStyle())
         .help(preset.subtitle)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// Fills the width, giving each pill a share that matches its label, so a long name isn't cut off
+/// while short ones next to it have room to spare.
+struct ProportionalRow: Layout {
+    static let spacing: CGFloat = 4
+    /// On either side of each label.
+    static let labelPadding: CGFloat = 5
+
+    static func widths(ideal: [CGFloat], in width: CGFloat) -> [CGFloat] {
+        let total = ideal.reduce(0, +)
+        guard total > 0 else { return ideal }
+        let available = max(0, width - spacing * CGFloat(ideal.count - 1))
+        return ideal.map { $0 / total * available }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let ideal = sizes.map(\.width).reduce(0, +) + Self.spacing * CGFloat(max(0, sizes.count - 1))
+        return CGSize(width: proposal.replacingUnspecifiedDimensions(by: CGSize(width: ideal, height: 0)).width, height: sizes.map(\.height).max() ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        let widths = Self.widths(ideal: subviews.map { $0.sizeThatFits(.unspecified).width }, in: bounds.width)
+        for (subview, width) in zip(subviews, widths) {
+            subview.place(at: CGPoint(x: x, y: bounds.minY), proposal: ProposedViewSize(width: width, height: bounds.height))
+            x += width + Self.spacing
+        }
     }
 }
 

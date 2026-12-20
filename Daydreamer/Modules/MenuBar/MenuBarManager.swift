@@ -96,6 +96,7 @@ final class MenuBarManager: NSObject, NSPopoverDelegate {
     func popoverDidClose(_ notification: Notification) {
         outsideClickMonitor.map(NSEvent.removeMonitor)
         outsideClickMonitor = nil
+        paperController.setPreview(nil)
         popover?.contentViewController = nil
         popover = nil
         popoverClosedAt = ProcessInfo.processInfo.systemUptime
