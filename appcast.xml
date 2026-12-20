@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>Daydreamer Updates</title>
+    <link>https://lzhgus.github.io/daydreamer/appcast.xml</link>
+    <description>Open-source macOS eye-care and focus suite</description>
+    <language>en</language>
+    <item>
+      <title>Version 2.0.0</title>
+      <pubDate>Sun, 20 Dec 2026 08:46:56 +0000</pubDate>
+      <sparkle:version>2.0.0</sparkle:version>
+      <sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description>&lt;style&gt;
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; line-height: 1.5; margin: 12px 16px; color: #1d1d1f; overflow-wrap: break-word; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  h3 { font-size: 13px; margin: 14px 0 4px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0 12px; padding-left: 18px; }
+  li { margin: 5px 0; }
+  a { color: #0066cc; text-decoration: none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: rgba(128,128,128,0.14); padding: 1px 4px; border-radius: 4px; }
+  .footer { margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(128,128,128,0.22); font-size: 12px; color: #6e6e73; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; }
+    a { color: #4da6ff; }
+    .footer { color: #a1a1a6; }
+  }
+&lt;/style&gt;
+&lt;h2&gt;What&amp;#x27;s Changed&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;feat: planned breaks, Focus Filter, pre-break visual cues &amp;amp; reading-rhythm idle by @lzhgus in &lt;a href="https://github.com/lzhgus/daydreamer/pull/1"&gt;#1&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: live paper/lamp hover previews, soft reveal transitions &amp;amp; planned break polish by @lzhgus in &lt;a href="https://github.com/lzhgus/daydreamer/pull/2"&gt;#2&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;feat: automated release pipeline, Sparkle auto-updates &amp;amp; multilingual README by @lzhgus in &lt;a href="https://github.com/lzhgus/daydreamer/pull/3"&gt;#3&lt;/a&gt;
+&lt;/li&gt;&lt;/ul&gt;
+&lt;h2&gt;New Contributors&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;@lzhgus made their first contribution in &lt;a href="https://github.com/lzhgus/daydreamer/pull/1"&gt;#1&lt;/a&gt;
+&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Full Changelog&lt;/strong&gt;: &lt;a href="https://github.com/lzhgus/daydreamer/commits/v2.0.0"&gt;https://github.com/lzhgus/daydreamer/commits/v2.0.0&lt;/a&gt;&lt;/p&gt;
+&lt;div class="footer"&gt;More native Mac apps by the author: &lt;a href="https://github.com/lzhgus/Capso"&gt;Capso&lt;/a&gt; · &lt;a href="https://lzhgus.com/app/macquit"&gt;MacQuit&lt;/a&gt; · &lt;a href="https://shiguang.lzhgus.com/"&gt;Shiguang 拾光&lt;/a&gt; · &lt;a href="https://lzhgus.com/"&gt;lzhgus.com&lt;/a&gt;&lt;/div&gt;</description>
+      <enclosure url="https://github.com/lzhgus/daydreamer/releases/download/v2.0.0/Daydreamer-2.0.0.dmg" type="application/octet-stream" sparkle:edSignature="nx+YdXtMl97r19Qh+qjsqhkCAelAhQmFBMgx64vl9n0P9olY+bag6BAG5SRO0MFy7JMj7vlACgXG3CZ6TVbFAA==" length="10570500" />
+    </item>
+  </channel>
+</rss>
