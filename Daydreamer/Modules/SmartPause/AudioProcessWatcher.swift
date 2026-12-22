@@ -1,8 +1,6 @@
 // Daydreamer/Modules/SmartPause/AudioProcessWatcher.swift
 import Foundation
-import AppKit
 import CoreAudio
-import Defaults
 
 /// Identifies which process is currently using audio input devices.
 final class AudioProcessWatcher {
@@ -47,63 +45,5 @@ final class AudioProcessWatcher {
         guard AudioObjectGetPropertyData(process, &address, 0, nil, &size, &value) == noErr,
               let id = value?.takeRetainedValue() as String?, !id.isEmpty else { return nil }
         return id
-    }
-
-    struct ActiveProcess {
-        let pid: pid_t
-        let name: String
-        let bundleID: String?
-    }
-
-    /// Find the app using audio input: the recording process if the system reports one,
-    /// otherwise a running known meeting app, otherwise the frontmost app.
-    func findActiveMicProcess(recordingBundleIDs: [String?]?) -> ActiveProcess? {
-        for id in (recordingBundleIDs ?? []).compactMap({ $0 }) where !DictationFilter.isDictationApp(id, userBundleIDs: Defaults[.dictationAppBundleIDs]) {
-            // Browsers and Electron apps record from a helper, e.g. "com.google.Chrome.helper".
-            let app = NSWorkspace.shared.runningApplications
-                .filter { $0.activationPolicy == .regular }
-                .first { app in app.bundleIdentifier.map { id == $0 || id.hasPrefix($0 + ".") } ?? false }
-            if let app {
-                return ActiveProcess(pid: app.processIdentifier, name: app.localizedName ?? L10n.string("Unknown"), bundleID: app.bundleIdentifier)
-            }
-        }
-
-        let knownMeetingBundleIDs: Set<String> = [
-            "us.zoom.xos",
-            "com.microsoft.teams",
-            "com.microsoft.teams2",
-            "com.apple.FaceTime",
-            "com.google.Chrome",
-            "com.brave.Browser",
-            "com.apple.Safari",
-            "com.tinyspeck.slackmacgap",
-            "com.skype.skype",
-            "com.cisco.webexmeetingsapp",
-            "com.discord.Discord",
-            "com.hnc.Discord",
-            "com.loom.desktop",
-        ]
-
-        let runningApps = NSWorkspace.shared.runningApplications
-        for app in runningApps {
-            guard let bundleID = app.bundleIdentifier,
-                  knownMeetingBundleIDs.contains(bundleID),
-                  !app.isTerminated
-            else { continue }
-            return ActiveProcess(
-                pid: app.processIdentifier,
-                name: app.localizedName ?? L10n.string("Unknown"),
-                bundleID: bundleID
-            )
-        }
-
-        if let front = NSWorkspace.shared.frontmostApplication {
-            return ActiveProcess(
-                pid: front.processIdentifier,
-                name: front.localizedName ?? L10n.string("Unknown"),
-                bundleID: front.bundleIdentifier
-            )
-        }
-        return nil
     }
 }

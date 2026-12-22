@@ -1,5 +1,5 @@
 // Daydreamer/Modules/SmartPause/MicrophoneDetector.swift
-import Foundation
+import AppKit
 import CoreAudio
 import Combine
 import Defaults
@@ -53,18 +53,26 @@ final class MicrophoneDetector: ActivityDetector {
         watched.formUnion(processes.map(AudioProcessWatcher.isRunningInput))
         listeners.watch(watched)
 
-        var recording: [String?]?
         var inMeeting = false
+        var appName: String?
         if microphones.contains(where: isDeviceRunning) {
-            recording = processWatcher.recordingBundleIDs(among: processes)
-            inMeeting = DictationFilter.isMeeting(recordingBundleIDs: recording, userBundleIDs: Defaults[.dictationAppBundleIDs])
+            if let recording = processWatcher.recordingBundleIDs(among: processes) {
+                let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && !$0.isTerminated }
+                let calling = DictationFilter.callingApps(
+                    recordingBundleIDs: recording, regularAppBundleIDs: apps.compactMap(\.bundleIdentifier),
+                    userBundleIDs: Defaults[.dictationAppBundleIDs]
+                )
+                inMeeting = !calling.isEmpty
+                appName = calling.first.flatMap { id in apps.first { $0.bundleIdentifier == id }?.localizedName }
+            } else {
+                inMeeting = true // before macOS 14.2, the system doesn't say who is recording
+            }
         }
 
         let wasActive = isActive
         isActive = inMeeting
         if inMeeting {
-            if currentActivity == nil {
-                let appName = processWatcher.findActiveMicProcess(recordingBundleIDs: recording)?.name
+            if currentActivity == nil || currentActivity?.appName != appName {
                 log.info("Microphone active — app: \(appName ?? "unknown")")
                 currentActivity = DetectedActivity(
                     type: .meeting,
