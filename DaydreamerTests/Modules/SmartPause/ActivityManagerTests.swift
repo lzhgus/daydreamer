@@ -99,6 +99,44 @@ final class ActivityManagerTests: XCTestCase {
         XCTAssertFalse(appState.isWorking)
     }
 
+    /// Set like a launch argument, which wins over the stored setting without overwriting it.
+    private func withCooldown(_ seconds: TimeInterval, _ body: () -> Void) {
+        let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        UserDefaults.standard.setVolatileDomain(arguments.merging(["smartPauseCooldown": seconds]) { $1 }, forName: UserDefaults.argumentDomain)
+        defer { UserDefaults.standard.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain) }
+        body()
+    }
+
+    func test_callEnding_resumesTimer_whileARealCallKeepsItPaused() {
+        withCooldown(0) {
+            let mic = FakeDetector(.meeting)
+            detectors = [mic]
+            manager.start()
+            mic.subject.send(DetectedActivity(type: .meeting, appName: "Zoom", startedAt: clock))
+            flushMainQueue()
+            flushMainQueue()
+            XCTAssertFalse(appState.isWorking, "Paused during the call")
+            XCTAssertEqual(appState.currentActivity?.appName, "Zoom")
+
+            mic.set(active: false) // e.g. only a system audio tap is left recording
+            flushMainQueue()
+            flushMainQueue() // the cooldown timer
+            XCTAssertTrue(appState.isWorking)
+            XCTAssertNil(appState.currentActivity)
+        }
+    }
+
+    func test_callMovingToAnotherApp_updatesItsName() {
+        let mic = FakeDetector(.meeting)
+        detectors = [mic]
+        manager.start()
+        mic.subject.send(DetectedActivity(type: .meeting, appName: "Dia", startedAt: clock))
+        mic.subject.send(DetectedActivity(type: .meeting, appName: "Zoom", startedAt: clock))
+        flushMainQueue()
+        XCTAssertEqual(appState.currentActivity?.appName, "Zoom")
+        XCTAssertFalse(appState.isWorking)
+    }
+
     func test_meeting_lastsUntilBothMicAndCameraAreInactive() {
         let mic = FakeDetector(.meeting)
         let camera = FakeDetector(.meeting)

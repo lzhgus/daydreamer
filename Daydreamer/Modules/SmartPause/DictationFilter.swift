@@ -16,22 +16,31 @@ enum DictationFilter {
         "com.apple.corespeechd_system",
     ]
 
-    /// Matches the app itself and its helper processes (e.g. "app.spokenly.helper").
+    /// Processes that record for an app without being named after it.
+    static let recorderOwners: [String: String] = [
+        "com.apple.WebKit": "com.apple.Safari",
+        "org.mozilla.plugincontainer": "org.mozilla.firefox",
+    ]
+
     static func isDictationApp(_ bundleID: String, userBundleIDs: [String] = []) -> Bool {
-        let id = bundleID.lowercased()
-        return builtInBundleIDs.union(userBundleIDs).contains {
-            let app = $0.lowercased()
-            return !app.isEmpty && (id == app || id.hasPrefix(app + "."))
+        builtInBundleIDs.union(userBundleIDs).contains { belongs(bundleID, to: $0) }
+    }
+
+    /// The apps on a call: the regular apps (the ones in the Dock) that the processes using audio input
+    /// belong to. Background services, such as a system audio tap, and processes without a bundle ID
+    /// can't be on a call.
+    static func callingApps(recordingBundleIDs: [String?], regularAppBundleIDs: [String], userBundleIDs: [String] = []) -> [String] {
+        recordingBundleIDs.compactMap { id in
+            guard let id, !isDictationApp(id, userBundleIDs: userBundleIDs) else { return nil }
+            let owner = recorderOwners.first { belongs(id, to: $0.key) }?.value
+            return regularAppBundleIDs.first { belongs(id, to: $0) || $0 == owner }
         }
     }
 
-    /// Whether a running microphone means a call. `recordingBundleIDs` are the processes
-    /// using audio input; nil elements have no bundle ID, and a nil list means it's unknown.
-    static func isMeeting(recordingBundleIDs: [String?]?, userBundleIDs: [String] = []) -> Bool {
-        guard let recordingBundleIDs else { return true }
-        return recordingBundleIDs.contains { bundleID in
-            guard let bundleID else { return true }
-            return !isDictationApp(bundleID, userBundleIDs: userBundleIDs)
-        }
+    /// The app itself or one of its helper processes (e.g. "app.spokenly.helper").
+    private static func belongs(_ bundleID: String, to app: String) -> Bool {
+        let id = bundleID.lowercased()
+        let app = app.lowercased()
+        return !app.isEmpty && (id == app || id.hasPrefix(app + "."))
     }
 }
