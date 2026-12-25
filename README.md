@@ -18,7 +18,7 @@ A native menu bar app that reminds you to look away, softens your screen, and ke
 </p>
 
 <p align="center">
-  <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>Download &rarr;</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://dl.lzhgus.com/daydreamer/latest?src=readme"><strong>Download &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#features">Features</a> &nbsp;&bull;&nbsp;
   <a href="https://www.awesomemacapp.com/app/daydreamer">Website</a> &nbsp;&bull;&nbsp;
   <a href="#automation">Automation</a> &nbsp;&bull;&nbsp;
@@ -29,7 +29,7 @@ A native menu bar app that reminds you to look away, softens your screen, and ke
 
 ## Download
 
-Get the latest signed and notarized DMG from [**GitHub Releases →**](https://github.com/lzhgus/daydreamer/releases/latest)
+Get the latest signed and notarized DMG from [**GitHub Releases →**](https://dl.lzhgus.com/daydreamer/latest?src=readme)
 
 Or install it with Homebrew:
 

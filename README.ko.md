@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>다운로드 &rarr;</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://dl.lzhgus.com/daydreamer/latest?src=readme"><strong>다운로드 &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#기능">기능</a> &nbsp;&bull;&nbsp;
   <a href="https://www.awesomemacapp.com/app/daydreamer">웹사이트</a> &nbsp;&bull;&nbsp;
   <a href="#자동화">자동화</a> &nbsp;&bull;&nbsp;
@@ -29,7 +29,7 @@
 
 ## 다운로드
 
-서명과 공증을 마친 최신 DMG를 [**GitHub Releases →**](https://github.com/lzhgus/daydreamer/releases/latest)에서 받으세요
+서명과 공증을 마친 최신 DMG를 [**GitHub Releases →**](https://dl.lzhgus.com/daydreamer/latest?src=readme)에서 받으세요
 
 Homebrew로도 설치할 수 있습니다.
 

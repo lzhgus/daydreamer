@@ -31,7 +31,7 @@
     <key>NSCalendarsFullAccessUsageDescription</key>
     <string>Daydreamer checks your calendar for ongoing meetings so it can pause break reminders. Events never leave your Mac.</string>
     <key>SUFeedURL</key>
-    <string>https://lzhgus.github.io/daydreamer/appcast.xml</string>
+    <string>https://dl.lzhgus.com/appcast/daydreamer.xml</string>
     <key>SUPublicEDKey</key>
     <string>c3xaKUJIOJ3qF9+51iLr1/CxskdbxDaHDjeU5Wqx9aE=</string>
     <key>SUEnableAutomaticChecks</key>
