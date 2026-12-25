@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>下载 &rarr;</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://dl.lzhgus.com/daydreamer/latest?src=readme"><strong>下载 &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#功能">功能</a> &nbsp;&bull;&nbsp;
   <a href="#自动化">自动化</a> &nbsp;&bull;&nbsp;
   <a href="#从源码构建">从源码构建</a>
@@ -28,7 +28,7 @@
 
 ## 下载
 
-从 [**GitHub Releases →**](https://github.com/lzhgus/daydreamer/releases/latest) 下载最新的已签名、已公证 DMG
+从 [**GitHub Releases →**](https://dl.lzhgus.com/daydreamer/latest?src=readme) 下载最新的已签名、已公证 DMG
 
 或者用 Homebrew 安装：
 

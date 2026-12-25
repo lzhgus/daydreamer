@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>ダウンロード &rarr;</strong></a> &nbsp;&bull;&nbsp;
+  <a href="https://dl.lzhgus.com/daydreamer/latest?src=readme"><strong>ダウンロード &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#機能">機能</a> &nbsp;&bull;&nbsp;
   <a href="#自動化">自動化</a> &nbsp;&bull;&nbsp;
   <a href="#ソースからビルド">ソースからビルド</a>
@@ -28,7 +28,7 @@
 
 ## ダウンロード
 
-署名・公証済みの最新DMGは [**GitHub Releases →**](https://github.com/lzhgus/daydreamer/releases/latest) から入手できます
+署名・公証済みの最新DMGは [**GitHub Releases →**](https://dl.lzhgus.com/daydreamer/latest?src=readme) から入手できます
 
 Homebrewでもインストールできます。
 
