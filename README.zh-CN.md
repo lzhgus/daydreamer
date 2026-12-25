@@ -20,6 +20,7 @@
 <p align="center">
   <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>下载 &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#功能">功能</a> &nbsp;&bull;&nbsp;
+  <a href="https://www.awesomemacapp.com/app/daydreamer">官网</a> &nbsp;&bull;&nbsp;
   <a href="#自动化">自动化</a> &nbsp;&bull;&nbsp;
   <a href="#从源码构建">从源码构建</a>
 </p>
@@ -41,9 +42,9 @@ brew install --cask lzhgus/tap/daydreamer
 ### 作者的其他 Mac App
 
 - **[Capso](https://github.com/lzhgus/Capso)**：开源的截图与录屏工具
-- **[MacQuit](https://lzhgus.com/app/macquit)**：在菜单栏退出、强制退出和管理正在运行的 App
+- **[MacQuit](https://www.awesomemacapp.com/app/macquit)**：在菜单栏退出、强制退出和管理正在运行的 App
 - **[Shiguang 拾光](https://shiguang.lzhgus.com/)**：看图工具，压缩图片而肉眼看不出差别
-- **[lzhgus.com](https://lzhgus.com/)**：作者的全部原生 macOS App
+- **[Awesome Mac App](https://www.awesomemacapp.com/)**：作者的全部原生 macOS App
 
 ---
 
