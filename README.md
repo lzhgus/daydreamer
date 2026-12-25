@@ -20,6 +20,7 @@ A native menu bar app that reminds you to look away, softens your screen, and ke
 <p align="center">
   <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>Download &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#features">Features</a> &nbsp;&bull;&nbsp;
+  <a href="https://www.awesomemacapp.com/app/daydreamer">Website</a> &nbsp;&bull;&nbsp;
   <a href="#automation">Automation</a> &nbsp;&bull;&nbsp;
   <a href="#build-from-source">Build from Source</a>
 </p>
@@ -41,9 +42,9 @@ Requires macOS 14 Sonoma or later, on Apple silicon or Intel. Daydreamer keeps i
 ### More Mac Apps by the Author
 
 - **[Capso](https://github.com/lzhgus/Capso)**: Open-source screenshot and screen recording
-- **[MacQuit](https://lzhgus.com/app/macquit)**: Quit, force quit, and manage running apps from the menu bar
+- **[MacQuit](https://www.awesomemacapp.com/app/macquit)**: Quit, force quit, and manage running apps from the menu bar
 - **[Shiguang 拾光](https://shiguang.lzhgus.com/)**: Photo viewer that shrinks images with no visible difference
-- **[lzhgus.com](https://lzhgus.com/)**: All native macOS apps by the author
+- **[Awesome Mac App](https://www.awesomemacapp.com/)**: All native macOS apps by the author
 
 ---
 

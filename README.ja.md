@@ -20,6 +20,7 @@
 <p align="center">
   <a href="https://github.com/lzhgus/daydreamer/releases/latest"><strong>ダウンロード &rarr;</strong></a> &nbsp;&bull;&nbsp;
   <a href="#機能">機能</a> &nbsp;&bull;&nbsp;
+  <a href="https://www.awesomemacapp.com/app/daydreamer">公式サイト</a> &nbsp;&bull;&nbsp;
   <a href="#自動化">自動化</a> &nbsp;&bull;&nbsp;
   <a href="#ソースからビルド">ソースからビルド</a>
 </p>
@@ -41,9 +42,9 @@ macOS 14 Sonoma以降が必要です。AppleシリコンとIntelの両方に対�
 ### 作者のほかのMacアプリ
 
 - **[Capso](https://github.com/lzhgus/Capso)**：オープンソースのスクリーンショット・画面収録ツール
-- **[MacQuit](https://lzhgus.com/app/macquit)**：実行中のアプリをメニューバーから終了、強制終了、管理
+- **[MacQuit](https://www.awesomemacapp.com/app/macquit)**：実行中のアプリをメニューバーから終了、強制終了、管理
 - **[Shiguang 拾光](https://shiguang.lzhgus.com/)**：見た目を変えずに画像を軽くできる写真ビューア
-- **[lzhgus.com](https://lzhgus.com/)**：作者のネイティブmacOSアプリ一覧
+- **[Awesome Mac App](https://www.awesomemacapp.com/)**：作者のネイティブmacOSアプリ一覧
 
 ---
 
