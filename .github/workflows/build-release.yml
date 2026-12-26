@@ -255,7 +255,7 @@ jobs:
             version "$VERSION"
             sha256 "$SHA256"
 
-            url "https://github.com/lzhgus/daydreamer/releases/download/v#{version}/Daydreamer-#{version}.dmg"
+            url "https://dl.lzhgus.com/daydreamer/v#{version}/Daydreamer-#{version}.dmg?src=brew"
             name "Daydreamer"
             desc "Eye-care breaks and focus suite"
             homepage "https://github.com/lzhgus/daydreamer"
